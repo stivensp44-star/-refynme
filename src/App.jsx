@@ -19,6 +19,7 @@ import TermsAndConditions from './pages/TermsAndConditions'
 import BlogIndex from './pages/BlogIndex'
 import Article from './pages/Article'
 import { ZANDA_BOOKING_URL } from './bookingUrl'
+import LiquidRings from './components/LiquidRings'
 
 /* ── useInView hook ─────────────────────────────────────── */
 function useInView(threshold = 0.15) {
@@ -204,6 +205,7 @@ function MissionStrip() {
         <div className="mission__circle mission__circle--1" />
         <div className="mission__circle mission__circle--2" />
       </div>
+      <LiquidRings />
 
       <div className="mission__inner">
         {/* Label row */}
