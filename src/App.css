@@ -3600,3 +3600,30 @@ p {
 @media (max-width: 768px) {
   .mission__stats { padding: 18px 16px; }
 }
+
+/* ══ GLASS NAV (2026-12-08, additive — owner request) ═════════════════
+   DESKTOP ONLY (≥1081px, where the hamburger overlay does not exist).
+   The scrolled nav — and the bannerless nav on inner pages — becomes
+   frosted glass: page content shows through, blurred. Tint 0.8 keeps nav
+   text readable over cream sections (the 2026-08-07 "bleed" problem was
+   thin tint without real blur).
+   ⚠ Do NOT extend below 1081px: a backdrop-filter on .nav makes it the
+   containing block for the fixed full-screen menu overlay and clips the
+   menu to the bar (measured 80px tall instead of full height). Putting
+   the glass on a ::before layer avoids the clip but then nothing blurs.
+   Phones keep the opaque espresso bar. Matched to the NAV BREAKPOINTS
+   pair (1080 / 1081). */
+@media (min-width: 1081px) {
+  @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+    .nav--solid,
+    .nav--no-banner {
+      background: rgba(44, 24, 16, 0.8);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      backdrop-filter: blur(18px) saturate(160%);
+      box-shadow: inset 0 -1px 0 rgba(212, 168, 83, 0.18);
+    }
+  }
+}
+@media (max-width: 1080px) {
+  .nav--solid { -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
