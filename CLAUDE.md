@@ -4,6 +4,51 @@
 
 ---
 
+## STATUS @ 2026-12-08 — HOMEPAGE MOTION PASS (read first)
+
+Owner (Stivo) approved go-live in chat 2026-12-08 ("let's go live") after
+previewing branch staging-hero-stage on his own machine. What shipped:
+
+1. HERO — EXPLODED-VIEW R MARK. The R is drawn as 40 clipped shards of the
+   SAME untouched refynme-r-mark-v2.svg (MD5 5c0dff8b… unchanged). Shards
+   assemble when the mark enters view and separate in 3D as it scrolls up
+   (--ex set by Hero in App.jsx). Keyframe heroShardIn in index.css.
+2. HERO — REAL WATERFALL in the monogram card (components/HeroFalls.jsx):
+   a real photograph as <picture> + a WebGL layer that makes the water flow
+   and sends mist past the card edges onto the page. PHOTO: Seljalandsfoss,
+   Robert Lukeman / Unsplash, CC0 (via Wikimedia Commons); original in
+   assets-source/seljalandsfoss-unsplash-cc0.jpg; Rule 18 check = no brand
+   marks. Served files public/images/hero/waterfall-v1.webp/.jpg.
+   ⚠ The canvas overhangs the card: the negative insets on .hero__falls
+   MUST match PAD in HeroFalls.jsx. .hero__monogram is now overflow:visible
+   and .hero-wrapper is overflow-x:clip (keeps phones from side-scrolling).
+3. MISSION — LIQUID RINGS (components/LiquidRings.jsx): WebGL layer that
+   redraws the gold rings under a swell + pointer ripples. It flags itself
+   with a DATA ATTRIBUTE (data-liquid), not a class — React rewrites
+   className on that section and wipes any class added by hand.
+4. MISSION — GLASS STATS PANEL (.mission__stats, backdrop blur).
+5. GLASS NAV — DESKTOP ONLY (≥1081px). ⚠ Never extend below 1081: a
+   backdrop-filter on .nav makes it the containing block for the fixed menu
+   overlay and clips the phone menu to the bar (measured 80px). Phones keep
+   the opaque bar; ≤1080 the scrolled nav has backdrop-filter:none.
+
+All three WebGL/motion layers fall back to the previous still design under
+prefers-reduced-motion, without WebGL, or on context loss, and pause off
+screen. GLSL note: smoothstep(edge0, edge1) with edge0 > edge1 is undefined
+— write 1. - smoothstep(lo, hi, x).
+
+DESIGN-SYSTEM NOTES (owner-requested deviations, recorded not hidden):
+- The waterfall photo brings green/violet into the hero. No CSS colour
+  variable was added (Rules 1–2 intact); it is image content.
+- New animation tokens: heroShardIn. heroOrbit/heroRingPulse unchanged.
+- A first version with four floating service chips was REJECTED by the
+  owner and removed; do not bring it back.
+
+OPEN after this pass:
+  [ ] Mydwine: OK the waterfall photo + its colours in the hero (brand call)
+  [ ] Stivo: real-phone check of smoothness (two WebGL layers on Home)
+  [ ] Bundle is 584 kB minified — code-split candidate
+
 ## STATUS @ 2026-10-20 — MYDOU AI ASSISTANT IS LIVE (read first)
 
 **🎉 Mydou — RefynMe's AI website assistant — is LIVE on refynme.com + www.**

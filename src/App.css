@@ -3525,3 +3525,154 @@ p {
 }
 /* (no .about-photo-pic override: its existing 260px / 340px widths
    already sit under the 525px native cap at every breakpoint) */
+
+
+/* ══ HERO EXPLODED VIEW (2026-12-08, additive) ════════════════════════
+   The R mark is rendered as clipped shards of the same SVG. They fly in
+   and assemble on load (heroShardIn), separate in 3D as the visitor
+   scrolls (--ex from Hero in App.jsx), and loosen slightly on hover.
+   The SVG file itself is untouched. Off under prefers-reduced-motion. */
+.hero-wrapper { overflow-x: clip; }
+.hero__monogram { overflow: visible; }
+.hero__shatter {
+  --ex: 0; --hv: 0; --amp: 1;
+  position: relative;
+  width: 40%;
+  aspect-ratio: 704 / 832;
+  transform-style: preserve-3d;
+  transition: --hv 0.5s;
+}
+.hero__shard {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  --e: calc(var(--ex) + var(--hv));
+  opacity: calc(1 - var(--ex) * 0.15);
+  transform:
+    translate3d(calc(var(--dx) * var(--e) * var(--amp)), calc(var(--dy) * var(--e) * var(--amp)), calc(var(--dz) * var(--e)))
+    rotateX(calc(var(--rx) * var(--e))) rotateY(calc(var(--ry) * var(--e))) rotateZ(calc(var(--rz) * var(--e)));
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s linear;
+  will-change: transform;
+  backface-visibility: visible;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero__shatter:not(.is-in) .hero__shard { opacity: 0; }
+  .hero__shatter.is-in .hero__shard {
+    animation: heroShardIn 1.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .hero__monogram:hover .hero__shatter { --hv: 0.14; }
+}
+@media (max-width: 900px) {
+  .hero__shatter { --amp: 0.55; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero__shard { animation: none; transform: none; opacity: 1; }
+}
+
+
+/* ══ MISSION LIQUID DISTORTION (2026-12-08, additive) ═════════════════
+   WebGL layer behind the Mission text (components/LiquidRings.jsx).
+   When it is running, the static circles hide; otherwise they stay. */
+.mission__liquid {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: none;
+  pointer-events: none;
+}
+.mission[data-liquid] .mission__liquid { display: block; }
+.mission[data-liquid] .mission__circles { display: none; }
+
+/* Glass panel (2026-12-08): the Mission stats float on frosted glass over
+   the liquid layer. Falls back to a plain tinted panel without blur. */
+.mission__stats {
+  padding: 22px 32px;
+  border: 1px solid rgba(212, 168, 83, 0.22);
+  border-radius: 12px;
+  background: rgba(250, 246, 240, 0.045);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
+}
+@media (max-width: 768px) {
+  .mission__stats { padding: 18px 16px; }
+}
+
+/* ══ GLASS NAV (2026-12-08, additive — owner request) ═════════════════
+   DESKTOP ONLY (≥1081px, where the hamburger overlay does not exist).
+   The scrolled nav — and the bannerless nav on inner pages — becomes
+   frosted glass: page content shows through, blurred. Tint 0.8 keeps nav
+   text readable over cream sections (the 2026-08-07 "bleed" problem was
+   thin tint without real blur).
+   ⚠ Do NOT extend below 1081px: a backdrop-filter on .nav makes it the
+   containing block for the fixed full-screen menu overlay and clips the
+   menu to the bar (measured 80px tall instead of full height). Putting
+   the glass on a ::before layer avoids the clip but then nothing blurs.
+   Phones keep the opaque espresso bar. Matched to the NAV BREAKPOINTS
+   pair (1080 / 1081). */
+@media (min-width: 1081px) {
+  @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+    .nav--solid,
+    .nav--no-banner {
+      background: rgba(44, 24, 16, 0.8);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      backdrop-filter: blur(18px) saturate(160%);
+      box-shadow: inset 0 -1px 0 rgba(212, 168, 83, 0.18);
+    }
+  }
+}
+@media (max-width: 1080px) {
+  .nav--solid { -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+
+
+/* ══ HERO WATERFALL (2026-12-08, additive — owner request) ════════════
+   A real waterfall photograph fills the monogram card. The still <img>
+   is the base and the fallback; the WebGL canvas above it
+   (components/HeroFalls.jsx) makes the water flow and lets mist spill
+   past the card onto the page. The canvas overhangs the card — these
+   negative insets MUST match PAD in HeroFalls.jsx. */
+.hero__falls-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+}
+.hero__falls {
+  position: absolute;
+  top: -8%;
+  right: -30%;
+  bottom: -34%;
+  left: -30%;
+  width: 160%;
+  height: 142%;
+  display: none;
+  pointer-events: none;
+}
+.hero__monogram[data-falls] .hero__falls { display: block; }
+/* still-photo fallback: shade the middle and the foot so the gold mark
+   and the credential read (the live layer does this itself) */
+.hero__monogram:not([data-falls])::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  background:
+    radial-gradient(closest-side at 50% 50%, rgba(28, 15, 10, 0.55), transparent),
+    linear-gradient(to top, rgba(28, 15, 10, 0.6), transparent 26%);
+  pointer-events: none;
+}
+/* everything else in the card sits above the photo and the shading */
+.hero__monogram-ring,
+.hero__shatter,
+.hero__orbit-tilt,
+.hero__monogram-cred { z-index: 1; }
+.hero__monogram-cred {
+  text-shadow: 0 1px 10px var(--espresso-dark), 0 0 2px var(--espresso-dark);
+}
+.hero__monogram-cred-sub { color: rgba(250, 246, 240, 0.85); }
