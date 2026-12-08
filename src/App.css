@@ -3527,105 +3527,47 @@ p {
    already sit under the 525px native cap at every breakpoint) */
 
 
-/* ══ HERO STAGE (2026-12-08, additive) ═══════════════════════════════
-   Wraps the existing monogram card. The card itself is unchanged; this
-   adds an entrance, pointer tilt, a slow sheen, and four floating
-   service chips that drift apart as the visitor scrolls ("exploded
-   view"). Driven by --ex / --px / --py set in Hero (App.jsx).
-   Design tokens only. Off under prefers-reduced-motion. */
-.hero__stage {
-  --ex: 0; --px: 0; --py: 0;
+/* ══ HERO EXPLODED VIEW (2026-12-08, additive) ════════════════════════
+   The R mark is rendered as clipped shards of the same SVG. They fly in
+   and assemble on load (heroShardIn), separate in 3D as the visitor
+   scrolls (--ex from Hero in App.jsx), and loosen slightly on hover.
+   The SVG file itself is untouched. Off under prefers-reduced-motion. */
+.hero-wrapper { overflow-x: clip; }
+.hero__monogram { overflow: visible; }
+.hero__shatter {
+  --ex: 0; --hv: 0; --amp: 1;
   position: relative;
-  width: 100%;
-  max-width: 460px;
-  perspective: 1100px;
-  animation: heroStageIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+  width: 40%;
+  aspect-ratio: 704 / 832;
+  transform-style: preserve-3d;
+  transition: --hv 0.5s;
 }
-.hero__stage .hero__monogram {
-  transform: rotateY(calc(var(--px) * 7deg)) rotateX(calc(var(--py) * -7deg))
-             scale(calc(1 - var(--ex) * 0.05));
-  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: transform;
-}
-.hero__stage .hero__monogram-r {
-  transform: scale(calc(1 + var(--ex) * 0.14));
-  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.hero__stage-glow {
-  position: absolute;
-  inset: -12%;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(212, 168, 83, 0.16), transparent);
-  transform: translate(calc(var(--px) * 40px), calc(var(--py) * 40px));
-  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-  pointer-events: none;
-}
-.hero__monogram-sheen {
-  position: absolute;
-  top: 0; bottom: 0; left: 0;
-  width: 34%;
-  background: linear-gradient(100deg, transparent, rgba(250, 246, 240, 0.07), transparent);
-  animation: heroSheen 9s ease-in-out 1.4s infinite both;
-  pointer-events: none;
-}
-.hero__chips {
-  list-style: none;
-  margin: 0; padding: 0;
+.hero__shard {
   position: absolute;
   inset: 0;
-  pointer-events: none;
-}
-.hero__chip {
-  --dx: 0px; --dy: 0px; --k: 14px;
-  position: absolute;
-  transform: translate(
-    calc(var(--ex) * var(--dx) + var(--px) * var(--k)),
-    calc(var(--ex) * var(--dy) + var(--py) * var(--k)));
-  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  width: 100%;
+  height: 100%;
+  --e: calc(var(--ex) + var(--hv));
+  opacity: calc(1 - var(--ex) * 0.15);
+  transform:
+    translate3d(calc(var(--dx) * var(--e) * var(--amp)), calc(var(--dy) * var(--e) * var(--amp)), calc(var(--dz) * var(--e)))
+    rotateX(calc(var(--rx) * var(--e))) rotateY(calc(var(--ry) * var(--e))) rotateZ(calc(var(--rz) * var(--e)));
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s linear;
   will-change: transform;
+  backface-visibility: visible;
 }
-.hero__chip-in {
-  display: inline-block;
-  padding: 10px 14px;
-  font-family: var(--font-sans);
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  white-space: nowrap;
-  color: var(--cream);
-  background: var(--espresso-mid);
-  border: 1px solid rgba(212, 168, 83, 0.45);
-  border-radius: 3px;
-  animation: heroChipPop 0.6s cubic-bezier(0.22, 1, 0.36, 1) both,
-             heroChipFloat 5s ease-in-out infinite alternate;
+@media (prefers-reduced-motion: no-preference) {
+  .hero__shatter:not(.is-in) .hero__shard { opacity: 0; }
+  .hero__shatter.is-in .hero__shard {
+    animation: heroShardIn 1.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
 }
-.hero__chip--1 { top: 9%;  left: -64px;  --dx: -46px; --dy: -34px; --k: 22px; }
-.hero__chip--2 { top: 27%; right: -52px; --dx: 44px;  --dy: -22px; --k: 30px; }
-.hero__chip--3 { top: 60%; left: -44px;  --dx: -40px; --dy: 26px;  --k: 26px; }
-.hero__chip--4 { top: 74%; right: -58px; --dx: 48px;  --dy: 36px;  --k: 18px; }
-.hero__chip--1 .hero__chip-in { animation-delay: 0.9s, 1.5s; }
-.hero__chip--2 .hero__chip-in { animation-delay: 1.05s, 2.2s; }
-.hero__chip--3 .hero__chip-in { animation-delay: 1.2s, 1.9s; }
-.hero__chip--4 .hero__chip-in { animation-delay: 1.35s, 2.6s; }
-
-/* Narrow desktop: less room beside the card — pull the chips in */
-@media (max-width: 1240px) {
-  .hero__chip--1 { left: -28px; }
-  .hero__chip--2 { right: -24px; }
-  .hero__chip--3 { left: -20px; }
-  .hero__chip--4 { right: -26px; }
+@media (hover: hover) and (pointer: fine) {
+  .hero__monogram:hover .hero__shatter { --hv: 0.14; }
 }
-/* Stacked layout: chips sit inside the card edges, smaller moves */
 @media (max-width: 900px) {
-  .hero__stage { max-width: 100%; }
-  .hero__stage-glow { inset: 0; transform: none; }
-  .hero__chip-in { font-size: 12px; padding: 8px 11px; }
-  .hero__chip--1 { left: 10px;  --dx: -4px; --dy: -22px; }
-  .hero__chip--2 { right: 10px; --dx: 4px;  --dy: -14px; }
-  .hero__chip--3 { left: 10px;  --dx: -4px; --dy: 16px; }
-  .hero__chip--4 { right: 10px; --dx: 4px;  --dy: 24px; }
+  .hero__shatter { --amp: 0.55; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero__stage, .hero__chip-in, .hero__monogram-sheen { animation: none; }
-  .hero__monogram-sheen { display: none; }
+  .hero__shard { animation: none; transform: none; opacity: 1; }
 }

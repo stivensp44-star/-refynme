@@ -60,40 +60,78 @@ function Banner() {
    rest over the hero); all other pages render <Nav /> via PageShell. ── */
 
 /* ── HERO ───────────────────────────────────────────────── */
+/* Hero exploded view — shard geometry (deterministic, built once).
+   A jittered 4×5 grid over the mark, each cell split into two triangles.
+   Every shard carries its own clip polygon + flight path as CSS variables;
+   all motion lives in App.css / index.css. */
+const HERO_SHARDS = (() => {
+  let seed = 7
+  const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647 }
+  const COLS = 4, ROWS = 5
+  const pts = []
+  for (let y = 0; y <= ROWS; y++) for (let x = 0; x <= COLS; x++) {
+    const edgeX = x === 0 || x === COLS, edgeY = y === 0 || y === ROWS
+    pts.push([
+      (x / COLS) * 100 + (edgeX ? 0 : (rnd() - 0.5) * 14),
+      (y / ROWS) * 100 + (edgeY ? 0 : (rnd() - 0.5) * 12),
+    ])
+  }
+  const at = (x, y) => pts[y * (COLS + 1) + x]
+  const shards = []
+  const add = (tri) => {
+    const cx = (tri[0][0] + tri[1][0] + tri[2][0]) / 3
+    const cy = (tri[0][1] + tri[1][1] + tri[2][1]) / 3
+    // grow each shard 4% about its centre so neighbours overlap (no seams)
+    const poly = tri.map(([px, py]) => `${(cx + (px - cx) * 1.04).toFixed(2)}% ${(cy + (py - cy) * 1.04).toFixed(2)}%`).join(',')
+    const ang = Math.atan2(cy - 50, cx - 50) + (rnd() - 0.5) * 0.9
+    const dist = 70 + rnd() * 130
+    shards.push({
+      clipPath: `polygon(${poly})`,
+      transformOrigin: `${cx.toFixed(1)}% ${cy.toFixed(1)}%`,
+      '--dx': `${(Math.cos(ang) * dist).toFixed(0)}px`,
+      '--dy': `${(Math.sin(ang) * dist).toFixed(0)}px`,
+      '--dz': `${(rnd() * 240 - 40).toFixed(0)}px`,
+      '--rx': `${((rnd() - 0.5) * 120).toFixed(0)}deg`,
+      '--ry': `${((rnd() - 0.5) * 120).toFixed(0)}deg`,
+      '--rz': `${((rnd() - 0.5) * 110).toFixed(0)}deg`,
+      animationDelay: `${(0.35 + rnd() * 0.55).toFixed(2)}s`,
+    })
+  }
+  for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) {
+    const a = at(x, y), b = at(x + 1, y), c = at(x + 1, y + 1), d = at(x, y + 1)
+    if ((x + y) % 2) { add([a, b, c]); add([a, c, d]) } else { add([a, b, d]); add([b, c, d]) }
+  }
+  return shards
+})()
+
 function Hero() {
   const { t } = useTranslation()
-  const stageRef = useRef(null)
+  const shatterRef = useRef(null)
 
-  /* Hero stage motion (2026-12-08): writes three CSS variables only —
-     --ex (0→1 scroll "explode"), --px/--py (pointer tilt, desktop mouse).
-     All visuals live in App.css. Skipped under prefers-reduced-motion. */
+  /* Writes ONE CSS variable, --ex (0 → 1), from the mark's scroll position. Skipped
+     under prefers-reduced-motion (the mark then simply stays assembled). */
   useEffect(() => {
-    const el = stageRef.current
+    const el = shatterRef.current
     if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    /* Assemble when the mark first comes into view (on phones it sits
+       below the fold), then explode as it travels up the screen. */
+    const io = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) { el.classList.add('is-in'); io.disconnect() }
+    }, { threshold: 0.35 })
+    io.observe(el)
+    const anchor = Math.min(el.getBoundingClientRect().top + window.scrollY, window.innerHeight * 0.3)
     let raf = 0
     const onScroll = () => {
       if (raf) return
       raf = requestAnimationFrame(() => {
         raf = 0
-        const ex = Math.min(1, Math.max(0, window.scrollY / (window.innerHeight * 0.7)))
+        const ex = Math.min(1, Math.max(0, (anchor - el.getBoundingClientRect().top) / 320))
         el.style.setProperty('--ex', ex.toFixed(3))
       })
     }
     window.addEventListener('scroll', onScroll, { passive: true })
     onScroll()
-    const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches
-    const onMove = (e) => {
-      const r = el.getBoundingClientRect()
-      el.style.setProperty('--px', ((e.clientX - r.left) / r.width - 0.5).toFixed(3))
-      el.style.setProperty('--py', ((e.clientY - r.top) / r.height - 0.5).toFixed(3))
-    }
-    const onLeave = () => { el.style.setProperty('--px', 0); el.style.setProperty('--py', 0) }
-    if (fine) { el.addEventListener('pointermove', onMove); el.addEventListener('pointerleave', onLeave) }
-    return () => {
-      window.removeEventListener('scroll', onScroll)
-      if (raf) cancelAnimationFrame(raf)
-      if (fine) { el.removeEventListener('pointermove', onMove); el.removeEventListener('pointerleave', onLeave) }
-    }
+    return () => { io.disconnect(); window.removeEventListener('scroll', onScroll); if (raf) cancelAnimationFrame(raf) }
   }, [])
   return (
     <div className="hero-wrapper">
@@ -127,12 +165,16 @@ function Hero() {
 
         {/* RIGHT — animated monogram panel (same footprint as the old photo) */}
         <div className="hero__right">
-          <div className="hero__stage" ref={stageRef}>
-          <div className="hero__stage-glow" aria-hidden="true" />
           <div className="hero__monogram" role="img" aria-label="RefynMe monogram">
-            <div className="hero__monogram-sheen" aria-hidden="true" />
             <div className="hero__monogram-ring" aria-hidden="true" />
-            <img src="/images/refynme-r-mark-v2.svg" alt="" className="hero__monogram-r" />
+            {/* Exploded view (2026-12-08): the R mark is drawn as SHARD_COUNT clipped
+                copies of the SAME untouched SVG file. They fly in and assemble on
+                load, and separate in 3D as the visitor scrolls (--ex). */}
+            <div className="hero__shatter" ref={shatterRef} aria-hidden="true">
+              {HERO_SHARDS.map((sh, i) => (
+                <img key={i} src="/images/refynme-r-mark-v2.svg" alt="" className="hero__shard" style={sh} />
+              ))}
+            </div>
             <div className="hero__orbit-tilt" aria-hidden="true">
               <div className="hero__orbit-spin">
                 {['R','e','f','y','n','M','e','✦','','R','e','f','y','n','M','e','✦','','R','e','f','y','n','M','e','✦',''].map((ch, i) => (
@@ -144,14 +186,6 @@ function Hero() {
               <span className="hero__monogram-cred-title">{t('home.hero.badgeTitle')}</span>
               <span className="hero__monogram-cred-sub">{t('home.hero.badgeSub')}</span>
             </div>
-          </div>
-          {/* Floating service chips — pop out of the card, drift apart on scroll */}
-          <ul className="hero__chips" aria-hidden="true">
-            <li className="hero__chip hero__chip--1"><span className="hero__chip-in">✦ {t('home.services.panel1.tag1')}</span></li>
-            <li className="hero__chip hero__chip--2"><span className="hero__chip-in">✦ {t('home.services.panel2.tag1')}</span></li>
-            <li className="hero__chip hero__chip--3"><span className="hero__chip-in">✦ {t('nav.dotExams')}</span></li>
-            <li className="hero__chip hero__chip--4"><span className="hero__chip-in">✦ {t('home.services.panel1.tag4')}</span></li>
-          </ul>
           </div>
         </div>
       </section>
