@@ -20,6 +20,7 @@ import BlogIndex from './pages/BlogIndex'
 import Article from './pages/Article'
 import { ZANDA_BOOKING_URL } from './bookingUrl'
 import LiquidRings from './components/LiquidRings'
+import HeroFalls from './components/HeroFalls'
 
 /* ── useInView hook ─────────────────────────────────────── */
 function useInView(threshold = 0.15) {
@@ -167,6 +168,7 @@ function Hero() {
         {/* RIGHT — animated monogram panel (same footprint as the old photo) */}
         <div className="hero__right">
           <div className="hero__monogram" role="img" aria-label="RefynMe monogram">
+            <HeroFalls />
             <div className="hero__monogram-ring" aria-hidden="true" />
             {/* Exploded view (2026-12-08): the R mark is drawn as SHARD_COUNT clipped
                 copies of the SAME untouched SVG file. They fly in and assemble on

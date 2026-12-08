@@ -3627,3 +3627,24 @@ p {
 @media (max-width: 1080px) {
   .nav--solid { -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
+
+
+/* ══ HERO WATERFALL (2026-12-08, additive — owner request) ════════════
+   WebGL waterfall filling the monogram card (components/HeroFalls.jsx),
+   behind the ring, the exploded mark and the credential. When it is not
+   running the card is the plain espresso panel it always was. */
+.hero__falls {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  display: none;
+  pointer-events: none;
+}
+.hero__monogram[data-falls] .hero__falls { display: block; }
+/* a little shade under the credential so it reads over the mist */
+.hero__monogram[data-falls] .hero__monogram-cred {
+  text-shadow: 0 1px 10px var(--espresso-dark), 0 0 2px var(--espresso-dark);
+}
+.hero__monogram[data-falls] .hero__monogram-cred-sub { color: rgba(250, 246, 240, 0.8); }
