@@ -62,6 +62,39 @@ function Banner() {
 /* ── HERO ───────────────────────────────────────────────── */
 function Hero() {
   const { t } = useTranslation()
+  const stageRef = useRef(null)
+
+  /* Hero stage motion (2026-12-08): writes three CSS variables only —
+     --ex (0→1 scroll "explode"), --px/--py (pointer tilt, desktop mouse).
+     All visuals live in App.css. Skipped under prefers-reduced-motion. */
+  useEffect(() => {
+    const el = stageRef.current
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    let raf = 0
+    const onScroll = () => {
+      if (raf) return
+      raf = requestAnimationFrame(() => {
+        raf = 0
+        const ex = Math.min(1, Math.max(0, window.scrollY / (window.innerHeight * 0.7)))
+        el.style.setProperty('--ex', ex.toFixed(3))
+      })
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    onScroll()
+    const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches
+    const onMove = (e) => {
+      const r = el.getBoundingClientRect()
+      el.style.setProperty('--px', ((e.clientX - r.left) / r.width - 0.5).toFixed(3))
+      el.style.setProperty('--py', ((e.clientY - r.top) / r.height - 0.5).toFixed(3))
+    }
+    const onLeave = () => { el.style.setProperty('--px', 0); el.style.setProperty('--py', 0) }
+    if (fine) { el.addEventListener('pointermove', onMove); el.addEventListener('pointerleave', onLeave) }
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      if (raf) cancelAnimationFrame(raf)
+      if (fine) { el.removeEventListener('pointermove', onMove); el.removeEventListener('pointerleave', onLeave) }
+    }
+  }, [])
   return (
     <div className="hero-wrapper">
       <section className="hero">
@@ -94,7 +127,10 @@ function Hero() {
 
         {/* RIGHT — animated monogram panel (same footprint as the old photo) */}
         <div className="hero__right">
+          <div className="hero__stage" ref={stageRef}>
+          <div className="hero__stage-glow" aria-hidden="true" />
           <div className="hero__monogram" role="img" aria-label="RefynMe monogram">
+            <div className="hero__monogram-sheen" aria-hidden="true" />
             <div className="hero__monogram-ring" aria-hidden="true" />
             <img src="/images/refynme-r-mark-v2.svg" alt="" className="hero__monogram-r" />
             <div className="hero__orbit-tilt" aria-hidden="true">
@@ -108,6 +144,14 @@ function Hero() {
               <span className="hero__monogram-cred-title">{t('home.hero.badgeTitle')}</span>
               <span className="hero__monogram-cred-sub">{t('home.hero.badgeSub')}</span>
             </div>
+          </div>
+          {/* Floating service chips — pop out of the card, drift apart on scroll */}
+          <ul className="hero__chips" aria-hidden="true">
+            <li className="hero__chip hero__chip--1"><span className="hero__chip-in">✦ {t('home.services.panel1.tag1')}</span></li>
+            <li className="hero__chip hero__chip--2"><span className="hero__chip-in">✦ {t('home.services.panel2.tag1')}</span></li>
+            <li className="hero__chip hero__chip--3"><span className="hero__chip-in">✦ {t('nav.dotExams')}</span></li>
+            <li className="hero__chip hero__chip--4"><span className="hero__chip-in">✦ {t('home.services.panel1.tag4')}</span></li>
+          </ul>
           </div>
         </div>
       </section>

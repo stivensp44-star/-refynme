@@ -119,3 +119,20 @@ img {
   0%, 100% { opacity: 0.2; }
   50%      { opacity: 0.45; }
 }
+
+/* Hero stage (2026-12-08) — keyframes only */
+@keyframes heroStageIn {
+  from { opacity: 0; transform: scale(0.94) translateY(24px); }
+}
+@keyframes heroChipPop {
+  0%   { opacity: 0; transform: scale(0.6) translateY(14px); }
+  70%  { opacity: 1; transform: scale(1.06) translateY(0); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+@keyframes heroChipFloat {
+  to { transform: translateY(-8px); }
+}
+@keyframes heroSheen {
+  0%, 62%  { transform: translateX(-140%) skewX(-18deg); }
+  88%, 100% { transform: translateX(340%) skewX(-18deg); }
+}
