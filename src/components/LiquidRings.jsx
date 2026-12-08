@@ -20,7 +20,7 @@ uniform vec3 uGold;
 uniform float uDpr;
 
 float ring(float d, float r, float w){
-  return smoothstep(w, 0., abs(d - r));
+  return (1. - smoothstep(0., w, abs(d - r)));
 }
 void main(){
   vec2 px = gl_FragCoord.xy;

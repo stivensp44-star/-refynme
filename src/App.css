@@ -3630,21 +3630,49 @@ p {
 
 
 /* ══ HERO WATERFALL (2026-12-08, additive — owner request) ════════════
-   WebGL waterfall filling the monogram card (components/HeroFalls.jsx),
-   behind the ring, the exploded mark and the credential. When it is not
-   running the card is the plain espresso panel it always was. */
-.hero__falls {
+   A real waterfall photograph fills the monogram card. The still <img>
+   is the base and the fallback; the WebGL canvas above it
+   (components/HeroFalls.jsx) makes the water flow and lets mist spill
+   past the card onto the page. The canvas overhangs the card — these
+   negative insets MUST match PAD in HeroFalls.jsx. */
+.hero__falls-img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+  object-fit: cover;
   border-radius: 8px;
+}
+.hero__falls {
+  position: absolute;
+  top: -8%;
+  right: -30%;
+  bottom: -34%;
+  left: -30%;
+  width: 160%;
+  height: 142%;
   display: none;
   pointer-events: none;
 }
 .hero__monogram[data-falls] .hero__falls { display: block; }
-/* a little shade under the credential so it reads over the mist */
-.hero__monogram[data-falls] .hero__monogram-cred {
+/* still-photo fallback: shade the middle and the foot so the gold mark
+   and the credential read (the live layer does this itself) */
+.hero__monogram:not([data-falls])::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  background:
+    radial-gradient(closest-side at 50% 50%, rgba(28, 15, 10, 0.55), transparent),
+    linear-gradient(to top, rgba(28, 15, 10, 0.6), transparent 26%);
+  pointer-events: none;
+}
+/* everything else in the card sits above the photo and the shading */
+.hero__monogram-ring,
+.hero__shatter,
+.hero__orbit-tilt,
+.hero__monogram-cred { z-index: 1; }
+.hero__monogram-cred {
   text-shadow: 0 1px 10px var(--espresso-dark), 0 0 2px var(--espresso-dark);
 }
-.hero__monogram[data-falls] .hero__monogram-cred-sub { color: rgba(250, 246, 240, 0.8); }
+.hero__monogram-cred-sub { color: rgba(250, 246, 240, 0.85); }
