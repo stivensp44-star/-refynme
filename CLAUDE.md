@@ -4,10 +4,13 @@
 
 ---
 
-## STATUS @ 2026-12-08 — HOMEPAGE MOTION PASS (read first)
+## STATUS @ 2026-12-08 — HOMEPAGE MOTION PASS (🎉 MERGED + LIVE-VERIFIED)
 
-Owner (Stivo) approved go-live in chat 2026-12-08 ("let's go live") after
-previewing branch staging-hero-stage on his own machine. What shipped:
+🎉 SHIPPED 2026-12-08: Stivo previewed branch staging-hero-stage on his
+own machine, approved go-live in chat ("let's go live"), and confirmed the
+live site afterwards ("yes it is live", "this look good"). Merge `04c76bf`
+(--no-ff); deploy run 48191022814 GREEN in 36s (CI dist commit `b93a619`).
+LIVE on refynme.com. What shipped:
 
 1. HERO — EXPLODED-VIEW R MARK. The R is drawn as 40 clipped shards of the
    SAME untouched refynme-r-mark-v2.svg (MD5 5c0dff8b… unchanged). Shards
@@ -44,9 +47,34 @@ DESIGN-SYSTEM NOTES (owner-requested deviations, recorded not hidden):
 - A first version with four floating service chips was REJECTED by the
   owner and removed; do not bring it back.
 
+LIVE VERIFICATION (post-deploy, cache DISABLED per the standing rule —
+headless Chromium + curl from the box, 2026-12-08):
+- Served bundle index-wTA0Xrfc.js + index-6M-Y-yyt.css carry hero__shard,
+  hero__falls, mission__liquid, heroShardIn, the ≥1081 glass-nav media
+  query (minified to range syntax) and backdrop-filter.
+- Home MOUNTS at 1440 + 390: zero console errors, zero page overflow.
+- Hero card data-falls="on" and 40 shards present at BOTH widths.
+- Mission data-liquid="on" at both widths.
+- Nav backdrop-filter = blur(18px) saturate(1.6) at 1440, NONE at 390.
+- Phone menu (390): overlay computed display flex, visible, full 844px
+  height, focus lands inside — the clip failure mode did NOT occur.
+- Assets 200 + correct Content-Type; waterfall-v1.webp MD5 matches the
+  repo copy byte-for-byte; refynme-r-mark-v2.svg MD5 still
+  5c0dff8bf3ad22c26e1bc30c85926431 (untouched, as designed).
+- assets-source/seljalandsfoss-unsplash-cc0.jpg stays OUT of public/ per
+  the standing convention (not publicly served).
+
 OPEN after this pass:
-  [ ] Mydwine: OK the waterfall photo + its colours in the hero (brand call)
-  [ ] Stivo: real-phone check of smoothness (two WebGL layers on Home)
+  [ ] Mydwine: OK the waterfall photo + its colours in the hero (brand
+      call — green/violet in a brown-and-gold hero). If she says no, the
+      swap is: new crop into public/images/hero/waterfall-v1.{webp,jpg}
+      (960×1280) + re-tune fallX / pool in HeroFalls.jsx FRAG, which are
+      hand-fitted to THIS crop.
+  [ ] Stivo: real-phone smoothness check (two WebGL layers on Home). The
+      box has no GPU, so frame rate was never measurable here — this is
+      the one thing live verification could not prove.
+  [ ] staging-hero-stage still exists local + origin — deletion is its own
+      gated step (owner-instructed, per the 2026-10-16 precedent).
   [ ] Bundle is 584 kB minified — code-split candidate
 
 ## STATUS @ 2026-10-20 — MYDOU AI ASSISTANT IS LIVE (read first)
@@ -265,6 +293,11 @@ src/
                    to useTranslation() (CoverageSignal + Testimonials REMOVED
                    2026-08-07; Nav moved to components/Nav.jsx 2026-08-07)
   components/
+    HeroFalls.jsx        ← hero waterfall: <picture> photo + WebGL flow/mist
+                           (2026-12-08). PAD here MUST match .hero__falls
+                           insets in App.css
+    LiquidRings.jsx      ← mission liquid distortion, WebGL (2026-12-08).
+                           Flags itself with data-liquid, NOT a class
     Nav.jsx              ← THE shared Nav (unified 2026-08-07): hamburger +
                            full-screen overlay on EVERY page. banner prop —
                            homepage renders <Nav banner /> (top: 40px, clear
@@ -344,7 +377,10 @@ fadeUp: opacity 0→1, translateY 32px→0
 pulse:  opacity 1→0.4→1, 2s infinite loop
 heroOrbit: rotateY 0→360deg, 20s linear infinite (hero monogram orbit, 2026-07-17)
 heroRingPulse: opacity 0.2→0.45→0.2, 7s ease-in-out infinite (monogram ring)
+heroShardIn: exploded-view shards fly in and assemble (2026-12-08)
 All keyframes defined in index.css ONLY.
+WebGL layers (hero waterfall, mission liquid rings) are NOT keyframes —
+they live in components/ and are documented in the 2026-12-08 STATUS block.
 All sections except Hero use fadeUp on scroll via useInView hook
 useInView threshold: 0.15
 
@@ -412,11 +448,16 @@ Mobile: 11px text
       you can look, feel, and live your best."
 - Left buttons: rose primary "Book a Consultation →" + cream outline secondary "Our Services"
 - RIGHT: hero__monogram panel in the OLD PHOTO FOOTPRINT (max-width 460px,
-  aspect-ratio 3:4, radius 8px, espresso bg, 1px gold-20 border):
+  aspect-ratio 3:4, radius 8px, 1px gold-20 border; espresso bg UNTIL
+  2026-12-08 — now filled by the waterfall photo, and overflow:visible so
+  the mist can spill past it):
   · hero__monogram-ring — 78% circle, gold-30 border, heroRingPulse 7s
     (opacity 0.2→0.45)
-  · hero__monogram-r — /images/refynme-r-mark-v2.svg at 40% width (see ASSET
-    note below)
+  · hero__monogram-r — SUPERSEDED 2026-12-08: the mark now renders as
+    hero__shatter + 40 .hero__shard copies of the SAME svg (exploded
+    view). Same asset, same 40% width. See the 2026-12-08 STATUS block.
+  · hero__falls-img + hero__falls — ADDED 2026-12-08: real waterfall
+    photograph fills the card, WebGL layer animates it (STATUS block)
   · hero__orbit — 27 spans "RefynMe✦·" ×3 on a 3D ring (rotateY steps,
     translateZ 160px), heroOrbit 20s linear, rotateX(-12deg) tilt,
     backface-visibility hidden, DM Sans 17px gold
@@ -1766,3 +1807,17 @@ NEXT BUILD WORK:
 18. Any image sourced from outside the repo must be checked for legible
     third-party brand marks, trademarks, and logos before placement.
     AI-generated imagery frequently reproduces real brand marks.
+19. Never put backdrop-filter on .nav below 1081px. It makes .nav the
+    containing block for the FIXED full-screen menu overlay and clips the
+    phone menu to the bar (measured 80px tall, no console error). Glass
+    nav is desktop-only; the ≤1080 rule that sets backdrop-filter:none
+    exists for this reason — do not "clean it up".
+20. In GLSL, smoothstep(edge0, edge1, x) with edge0 > edge1 is UNDEFINED
+    behaviour — it renders on some GPUs and not others. Always write
+    1. - smoothstep(lo, hi, x) instead. (Caught 2026-12-08 after the
+    reversed form silently dropped the dark pocket behind the R mark.)
+21. Every WebGL/canvas layer added to this site must: fall back to the
+    previous still design (prefers-reduced-motion, no context, context
+    loss), pause when off screen (IntersectionObserver), cap DPR, and
+    read its colours from the CSS tokens — never hardcode hex in a
+    shader. Rules 1 and 2 apply inside shaders too.
