@@ -72,9 +72,25 @@ heroBirdFlap. No new colours, no new libraries.
 Verified in headless Chrome at 1920/1536/1440/1024/768/390 × WebGL on /
 off / reduced motion. NOT yet checked on a real iPhone / Safari.
 
+MERGED + LIVE 2026-12-11: merge bbef021, deploy run 48720292465 green,
+CI dist 0bb8841, live-checked at 1440/390 (Mydou opens).
+
 OPEN:
-  [ ] Stivo: merge staging-hero-frameless → main
   [ ] Stivo: real-phone check (Safari)
+
+FOLLOW-UP 2026-12-11 — branch fix-nav-mydou (NOT merged):
+- NAV FLUSH ON SCROLL: the homepage nav was fixed at top: 40px, so once
+  the gold banner (position: relative) scrolled away a 40px strip of page
+  content showed above it. Nav.jsx now sets the banner nav's top to
+  max(0, 40 − scrollY) on scroll (written to the element, no re-render),
+  so it rides up with the banner and sits flush at 0. Bannerless pages
+  unchanged (top 0). Verified scroll 0/20/40/100/300 at 1920/1440/1024/390
+  (nav top always = banner bottom, floor 0); Rule 16: overlay computed
+  display flex + focus inside at 390 and 1024, scrolled and not.
+- MYDOU TEASER vs phone caption: NOT fixable in this repo. stivo.js reads
+  only data-client; the teaser fires setTimeout(showTeaser, 4000) whenever
+  cfg.teaser is set, with no mobile delay/disable option. Fix belongs on
+  stivens.io (engine/config), per the Mydou rule above.
 
 ---
 

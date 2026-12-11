@@ -20,12 +20,25 @@ export default function Nav({ banner = false }) {
   const [menuOpen, setMenuOpen] = useState(false)
   const hamburgerRef = useRef(null)
   const overlayRef = useRef(null)
+  const navRef = useRef(null)
 
+  /* Banner pages (2026-12-11): the 40px gold banner scrolls away with the
+     page, so the fixed nav follows it up — top = 40px minus the scroll, down
+     to 0 — and sits flush at the viewport top once the banner is gone. Before
+     this it stayed at top: 40px and page content showed in the strip above
+     it. Written straight to the element (no re-render per scroll event). */
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40)
+    const onScroll = () => {
+      const y = window.scrollY
+      setScrolled(y > 40)
+      if (banner && navRef.current) {
+        navRef.current.style.top = `${Math.max(0, 40 - y)}px`
+      }
+    }
+    onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
-  }, [])
+  }, [banner])
 
   /* Open state: lock background scroll, trap focus in the overlay,
      close on Escape with focus returned to the hamburger */
@@ -82,7 +95,7 @@ export default function Nav({ banner = false }) {
   const close = () => setMenuOpen(false)
 
   return (
-    <nav className={`nav${banner ? '' : ' nav--no-banner'}${scrolled ? ' nav--solid' : ''}`}>
+    <nav ref={navRef} className={`nav${banner ? '' : ' nav--no-banner'}${scrolled ? ' nav--solid' : ''}`}>
       <div
         id="nav-overlay-menu"
         ref={overlayRef}
