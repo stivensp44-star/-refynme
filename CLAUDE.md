@@ -4,7 +4,81 @@
 
 ---
 
-## STATUS @ 2026-12-08 — HOMEPAGE MOTION PASS (read first)
+## STATUS @ 2026-12-11 — FRAMELESS WATERFALL HERO (read first)
+
+Branch staging-hero-frameless (from main b93a619), code commit 83d68c1.
+Owner (Stivo) approved in chat 2026-12-11 ("ship it") after previewing on
+his own machine. PUSHED TO THE BRANCH ONLY — NOT MERGED. Stivo merges to
+main himself. This REPLACES the waterfall-in-a-card design of 2026-12-08
+(item 2 below) and the RIGHT-column spec in "Hero" further down.
+
+Files: src/App.jsx, src/App.css (additive block at the end),
+src/components/HeroFalls.jsx, src/index.css (keyframes only) + six images.
+
+1. NO CARD. The waterfall photo is full-bleed on the hero's right
+   (.hero__stage, behind the copy), cut by a soft organic diagonal mask
+   (blurred SVG data-URL mask, built by layoutHeroStage in App.jsx from the
+   measured copy). ≤900px: stacked, photo under the copy with a wavy top.
+   layoutHeroStage re-runs on resize, on the copy's animationend and on
+   fonts.ready. All geometry (falls line, lip, splash, ridge) is in
+   full-photo uv constants above it — change the photo, re-measure them.
+2. PHOTO v2 — sharp re-export of the same CC0 original (3840×2323), in
+   public/images/hero/:
+     waterfall-v2-1280.webp  02c6fcba5c07db9c5b536a42211c069d
+     waterfall-v2-1280.jpg   2da81d58283e657f7159a84bf40c54c3
+     waterfall-v2-1920.webp  e402c2d01486d1fdff375dc1ace4db50
+     waterfall-v2-1920.jpg   92c17c1c0e52ce188c687cfe90bce5bd
+     waterfall-v2-2880.webp  2bc474dd38be59f4b68962d2fdfc22c5  (q80, 758 KB — owner's call)
+     waterfall-v2-2880.jpg   d0efdd57824a5f4c912c865b7910d20a
+   <picture>: phone sources (max-width: 900px) offer 1280 + 1920 ONLY —
+   the 2880 file must never load on a phone, even at 3x. The WebGL texture
+   follows the still's currentSrc (≤ 4096). waterfall-v1.* are no longer
+   referenced; still in the repo, MD5s unchanged.
+3. FALLS + LOGO. Desktop: the crop puts the falls ~72% across the visible
+   photo (FALLS_AT). The exploded R sits LEFT of the water, over the
+   meadow, sized to 50% of the drop (LOGO_OF_DROP; steps down only if the
+   solid R would not fit: measured 50% at 1920/1536/1440, 42% at 1024).
+   RULE: the solid R never covers the water column; the orbit letters and
+   faint ring may run over the water's edge. ≤900px: R centred ON the
+   falls at 37% of the drop, orbit ≥16px inside the screen.
+   The R SVG is untouched (MD5 5c0dff8b… unchanged).
+4. CAPTION (.hero__cap, the ParticleCaption component in App.jsx — its own
+   layer in .hero-wrapper, above band and fog). Desktop: directly under
+   the R; "Board-Certified" serif gold 34px, "Nurse Practitioner"
+   uppercase cream 16px (both × --cap-k where the gap is narrow: ~27/13px
+   at 1024), over a wide soft espresso feather (centre 84% — the minimum
+   for 4.5:1; measured ≥4.7:1). ≤900px: ON the cream band at the hero
+   floor, centred, espresso, 22/12px, no backing.
+   PARTICLES: after the R assembles, particles sampled from the rendered
+   text gather into the two lines, then crossfade to the real DOM text
+   (data-pc wait → run → done). Desktop hover scatters and reforms them.
+   ≤1500 particles (≤600 on phones), rAF stops when settled. Reduced
+   motion: no particles, crisp text at once. Real text is always in the
+   DOM; the canvas is aria-hidden.
+5. CREAM BAND at the hero floor (.hero-wrapper::after) is UNCHANGED from
+   main — never shrink it. On short split-layout windows the hero gets
+   padding-bottom 126px instead, so the buttons clear it.
+6. FOG: drifting blobs along the diagonal (.hero__fog) + a heavy bank on
+   top of the band (.hero__bank), heaviest under the falls, thinning left,
+   stopping under the buttons. ≤6% fog over text and buttons.
+7. BIRDS: 2 small gulls in the sky, never at the same time (1 on phones,
+   none under reduced motion). Lanes are computed to stay clear of the R,
+   caption and orbit letters; they may cross the faint ring.
+8. ONE IntersectionObserver in Hero pauses WebGL, fog, birds and
+   particles off screen.
+New keyframes (index.css): heroMistDrift, heroBirdX, heroBirdY,
+heroBirdFlap. No new colours, no new libraries.
+
+Verified in headless Chrome at 1920/1536/1440/1024/768/390 × WebGL on /
+off / reduced motion. NOT yet checked on a real iPhone / Safari.
+
+OPEN:
+  [ ] Stivo: merge staging-hero-frameless → main
+  [ ] Stivo: real-phone check (Safari)
+
+---
+
+## STATUS @ 2026-12-08 — HOMEPAGE MOTION PASS
 
 Owner (Stivo) approved go-live in chat 2026-12-08 ("let's go live") after
 previewing branch staging-hero-stage on his own machine. What shipped:
@@ -13,7 +87,8 @@ previewing branch staging-hero-stage on his own machine. What shipped:
    SAME untouched refynme-r-mark-v2.svg (MD5 5c0dff8b… unchanged). Shards
    assemble when the mark enters view and separate in 3D as it scrolls up
    (--ex set by Hero in App.jsx). Keyframe heroShardIn in index.css.
-2. HERO — REAL WATERFALL in the monogram card (components/HeroFalls.jsx):
+2. [SUPERSEDED 2026-12-11 — see the status block above] HERO — REAL
+   WATERFALL in the monogram card (components/HeroFalls.jsx):
    a real photograph as <picture> + a WebGL layer that makes the water flow
    and sends mist past the card edges onto the page. PHOTO: Seljalandsfoss,
    Robert Lukeman / Unsplash, CC0 (via Wikimedia Commons); original in
@@ -103,7 +178,7 @@ added to index.html just before `</body>` (merge fd8cf24; the ONLY change):
   pre-merge index.html right after a deploy and read as "not
   deployed" — proven 2026-10-16.
 - PHONE PREVIEW METHOD: `npx vite preview --host` on the home Wi-Fi
-  (http://192.168.86.21:4173; Node already allowed through the
+  (http://192.168.86.46:4173 as of 2026-12-11; Node already allowed through the
   firewall). Stivo verifies on his phone BEFORE every merge.
 - PAGE TRANSITION = Build Studio standard ported from
   chikelagency.com /styles.css (vt-out .22s cubic-bezier(.4,0,1,1) /
@@ -411,7 +486,10 @@ Mobile: 11px text
       We combine compassion, clinical expertise, and evidence-based medicine so
       you can look, feel, and live your best."
 - Left buttons: rose primary "Book a Consultation →" + cream outline secondary "Our Services"
-- RIGHT: hero__monogram panel in the OLD PHOTO FOOTPRINT (max-width 460px,
+- RIGHT (2026-12-11): the card below is GONE — frameless waterfall stage,
+  see "STATUS @ 2026-12-11" at the top for the current spec. The ring,
+  orbit and R parts listed here still exist, without the panel.
+  Historic: hero__monogram panel in the OLD PHOTO FOOTPRINT (max-width 460px,
   aspect-ratio 3:4, radius 8px, espresso bg, 1px gold-20 border):
   · hero__monogram-ring — 78% circle, gold-30 border, heroRingPulse 7s
     (opacity 0.2→0.45)
