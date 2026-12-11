@@ -3676,3 +3676,293 @@ p {
   text-shadow: 0 1px 10px var(--espresso-dark), 0 0 2px var(--espresso-dark);
 }
 .hero__monogram-cred-sub { color: rgba(250, 246, 240, 0.85); }
+
+
+/* ══ HERO WATERFALL STAGE (2026-12-10, additive — owner request) ═════
+   The waterfall is no longer a card: it is a full-bleed layer behind the
+   hero (.hero__stage), filling the right side to the viewport edge, from
+   just below the nav to the hero floor. Its left boundary is a soft,
+   organic diagonal measured from the copy by layoutHeroStage (App.jsx):
+   level with headline line 1 just past the text column, right of the
+   paragraph, below both buttons, down to the floor. That edge is a
+   blurred SVG path set as the CSS mask of .hero__stage-photo, so it
+   shapes the still photo and the WebGL canvas identically (WebGL on /
+   off / reduced motion match). The exploded R mark sits on the fall.
+   Fog rolls right→left below the diagonal and merges into the existing
+   cream band (.hero-wrapper::after). Phones (≤900, stacked): the
+   waterfall is a full-width block under the copy.
+   Supersedes the 2026-12-08 card rules above (.hero__monogram frame,
+   .hero__falls overhang, overflow-x clip). */
+.hero-wrapper { overflow: hidden; overflow: clip; isolation: isolate; }  /* hidden = pre-Safari-16 fallback; isolate lets the stage sit at z -1 */
+.hero { pointer-events: none; }               /* the stage behind takes hover (R mark) … */
+.hero__left { pointer-events: auto; z-index: 3; }  /* … the copy and buttons stay fully interactive, above every layer */
+.hero__stage {
+  position: absolute;
+  top: 72px;                                    /* nav bottom (banner 40 + nav 72 = 112px viewport; the wrapper starts at 40) */
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: -1;                                  /* under the copy and under the cream band */
+  pointer-events: none;
+}
+.hero__stage-photo {
+  position: absolute;                           /* box, mask and object-position set by layoutHeroStage */
+  visibility: hidden;                           /* until laid out — no flash of an unmasked photo */
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+.hero__stage[data-laid] .hero__stage-photo { visibility: visible; }
+.hero__falls-img { border-radius: 0; }
+.hero__falls { top: 0; right: 0; bottom: 0; left: 0; width: 100%; height: 100%; }
+.hero__stage-photo[data-falls] .hero__falls { display: block; }
+.hero__stage-photo[data-falls] .hero__falls-img { visibility: hidden; }  /* the canvas draws the photo itself */
+
+/* The R mark's frame: same 460px width as the original card (so the R,
+   ring and orbit keep their size), shorter so the credential sits closer.
+   Centred on the fall by layoutHeroStage. Transparent — no card edges. */
+.hero__stage .hero__monogram {
+  position: absolute;
+  left: 75%;
+  top: 50%;
+  width: min(460px, calc(100vw - 40px));
+  max-width: none;
+  aspect-ratio: 460 / 520;
+  margin: 0;
+  /* --r-scale: the whole mark group (R, ring, orbit) is sized to the falls'
+     drop by layoutHeroStage; the assemble/explode animation is untouched */
+  transform: translate(-50%, -50%) scale(var(--r-scale, 1));
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  pointer-events: auto;                         /* keeps the hover loosen on the R */
+}
+/* a soft dark pocket so the gold mark and credential read over the bright
+   water (all states; closest-side ellipse — no straight edges) */
+.hero__stage .hero__monogram::after {
+  content: '';
+  position: absolute;
+  top: 10%;                                     /* hugs the mark: it scales with the group, so it */
+  right: 4%;                                    /* must not grow into a shade over the whole fall */
+  bottom: 10%;
+  left: 4%;
+  border-radius: 0;
+  background: radial-gradient(closest-side, rgba(28, 15, 10, 0.5), rgba(28, 15, 10, 0.22) 62%, transparent);
+  pointer-events: none;
+}
+/* Caption ("Board-Certified / Nurse Practitioner"): its own layer in the
+   hero wrapper, above the cream band (1) and the fog bank (2), placed by
+   layoutHeroStage (left/top = centre-x / top, in wrapper px).
+   Desktop: directly under the mark, off the water; --cap-k (≤1) steps the
+   type down where the gap beside the falls is narrow; a wide, soft
+   espresso feather behind it (no box, no border) — only as dark as the
+   gold line needs for 4.5:1 over bright grass.
+   Phones/tablets (≤900): on the cream band at the hero floor, in
+   espresso, no backing. */
+.hero__cap {
+  top: 0;
+  right: auto;
+  bottom: auto;
+  left: 50%;
+  z-index: 3;
+  gap: 6px;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+.hero__cap::before {
+  content: '';
+  position: absolute;
+  top: -150%;
+  bottom: -150%;
+  left: 50%;
+  width: calc(640px * var(--cap-k, 1));
+  transform: translateX(-50%);
+  background: radial-gradient(closest-side, rgba(28, 15, 10, 0.84), rgba(28, 15, 10, 0.82) 30%, rgba(28, 15, 10, 0.58) 50%, rgba(28, 15, 10, 0.28) 70%, rgba(28, 15, 10, 0.1) 86%, transparent);
+  pointer-events: none;
+}
+.hero__cap .hero__monogram-cred-title,
+.hero__cap .hero__monogram-cred-sub {
+  position: relative;
+  transition: opacity 0.45s ease;
+}
+.hero__cap .hero__monogram-cred-title { font-size: calc(34px * var(--cap-k, 1)); line-height: 1.15; }
+.hero__cap .hero__monogram-cred-sub {
+  font-size: calc(16px * var(--cap-k, 1));
+  letter-spacing: 0.16em;
+  color: var(--cream);
+}
+@media (max-width: 900px) {
+  .hero__cap { text-shadow: none; }
+  .hero__cap::before { display: none; }
+  .hero__cap .hero__monogram-cred-title { font-size: 22px; color: var(--espresso); --pc: var(--gold); }
+  .hero__cap .hero__monogram-cred-sub { font-size: 12px; color: var(--espresso); }
+}
+/* particle canvas: the caption's box plus 48px all round (PC_PAD) */
+.hero__cred-particles {
+  position: absolute;
+  top: -48px;
+  left: 50%;
+  width: calc(100% + 96px);
+  height: calc(100% + 96px);
+  transform: translateX(-50%);
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  pointer-events: none;
+}
+/* wait = before the particles arrive, run = particles on, done = crisp text */
+.hero__monogram-cred[data-pc='wait'] span,
+.hero__monogram-cred[data-pc='run'] span { opacity: 0; }
+.hero__monogram-cred[data-pc='run'] .hero__cred-particles { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .hero__monogram-cred[data-pc] span { opacity: 1; transition: none; }
+  .hero__cred-particles { display: none; }
+}
+/* Phones/tablets (stacked): the grid's right cell reserves the waterfall
+   block under the copy. */
+@media (max-width: 900px) {
+  .hero__right { min-height: min(120vw, 760px); }
+}
+
+/* Fog: closest-side ellipses (transparent at their own box edges — no
+   rectangle can show), each with its own drift so none move in lockstep.
+   Diagonal blobs anchor to points layoutHeroStage writes (--fog-*). */
+.hero__fog {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.hero__fog-blob {
+  position: absolute;
+  pointer-events: none;
+  animation: heroMistDrift 20s ease-in-out infinite alternate;
+}
+/* bank under the falls — the densest fog in the hero */
+.hero__fog-blob--f1 { left: 46%; width: 66%; bottom: -12%; height: 40%; --mx: 16px; --my: 6px; animation-duration: 19s; animation-delay: -3s;
+  background: radial-gradient(closest-side, rgba(250, 246, 240, 0.55), rgba(250, 246, 240, 0.248) 55%, transparent); }
+/* bank, middle — rolling left, thinner */
+.hero__fog-blob--f2 { left: 22%; width: 48%; bottom: -12%; top: max(82%, calc(var(--fog-cy, 0px) - 24px)); --mx: -18px; --my: 5px; animation-duration: 24s; animation-delay: -11s;
+  background: radial-gradient(closest-side, rgba(250, 246, 240, 0.38), rgba(250, 246, 240, 0.171) 55%, transparent); }
+/* bank, left — thinnest, stays below the buttons */
+.hero__fog-blob--f3 { left: -8%; width: 42%; bottom: -12%; top: max(88%, calc(var(--fog-cy, 0px) + 10px)); --mx: 14px; --my: 7px; animation-duration: 28s; animation-delay: -17s;
+  background: radial-gradient(closest-side, rgba(250, 246, 240, 0.24), rgba(250, 246, 240, 0.108) 55%, transparent); }
+/* diagonal: rolling left just below the buttons */
+.hero__fog-blob--f4 { left: calc(var(--fog-cx, 40%) - 260px); top: calc(var(--fog-cy, 80%) - 40px); width: 420px; height: 170px; --mx: -14px; --my: 6px; animation-duration: 22s; animation-delay: -7s;
+  background: radial-gradient(closest-side, rgba(250, 246, 240, 0.2), rgba(250, 246, 240, 0.09) 55%, transparent); }
+/* diagonal: a wisp right of the paragraph */
+.hero__fog-blob--f5 { left: calc(var(--fog-bx, 45%) + 10px); top: calc(var(--fog-by, 60%) - 60px); width: 300px; height: 220px; --mx: 10px; --my: -6px; animation-duration: 30s; animation-delay: -21s;
+  background: radial-gradient(closest-side, rgba(250, 246, 240, 0.14), rgba(250, 246, 240, 0.063) 55%, transparent); }
+/* under the falls, drifting down toward the bank */
+.hero__fog-blob--f6 { right: 2%; top: 52%; width: 34%; height: 26%; --mx: -12px; --my: -5px; animation-duration: 26s; animation-delay: -13s;
+  background: radial-gradient(closest-side, rgba(250, 246, 240, 0.16), rgba(250, 246, 240, 0.072) 55%, transparent); }
+/* Phones (stacked): the bank only, lighter. */
+@media (max-width: 900px) {
+  .hero__fog-blob--f4,
+  .hero__fog-blob--f5,
+  .hero__fog-blob--f6 { display: none; }
+}
+@media (max-width: 768px) {
+  .hero__fog { opacity: 0.8; }
+}
+/* Fog bank ON TOP of the cream band (the band itself is untouched — the
+   .hero-wrapper::after rule from main). A row of closest-side ellipses
+   whose centres sit inside the band and whose tops rise out of it, so
+   the band reads as the base the fog rolls on; cream on cream, so there
+   is no seam. z-index 2 = above the band (1). Right of the buttons it
+   rises 120–180px above the band; left of --bank-x it stops under the
+   buttons (--bank-h). Same drift keyframes as the rest of the fog. */
+.hero__bank {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 0;                                    /* blobs hang off the hero floor */
+  z-index: 2;
+  pointer-events: none;
+}
+/* under the waterfall — the heaviest billow, about 180px above the band */
+.hero__bank-blob--k1 { left: 52%; width: 56%; height: 460px; bottom: -120px; --mx: 14px; --my: -8px; animation-duration: 23s; animation-delay: -4s;
+  background: radial-gradient(closest-side, rgba(250, 246, 240, 0.8), rgba(250, 246, 240, 0.4) 55%, transparent); }
+/* centre — rolling left, about 115px above the band */
+.hero__bank-blob--k2 { left: max(30%, var(--bank-x, 30%)); width: 44%; height: 380px; bottom: -110px; --mx: -16px; --my: -6px; animation-duration: 27s; animation-delay: -12s;
+  background: radial-gradient(closest-side, rgba(250, 246, 240, 0.6), rgba(250, 246, 240, 0.3) 55%, transparent); }
+/* right edge — a second, lower billow so the top is uneven */
+.hero__bank-blob--k3 { left: 72%; width: 40%; height: 400px; bottom: -100px; --mx: -12px; --my: -10px; animation-duration: 19s; animation-delay: -9s;
+  background: radial-gradient(closest-side, rgba(250, 246, 240, 0.55), rgba(250, 246, 240, 0.275) 55%, transparent); }
+/* a low roll between the two big billows */
+.hero__bank-blob--k4 { left: max(44%, calc(var(--bank-x, 30%) + 8%)); width: 30%; height: 300px; bottom: -90px; --mx: 18px; --my: -5px; animation-duration: 31s; animation-delay: -20s;
+  background: radial-gradient(closest-side, rgba(250, 246, 240, 0.45), rgba(250, 246, 240, 0.225) 55%, transparent); }
+/* left, under the copy — never taller than the space below the buttons */
+.hero__bank-blob--l1 { left: -10%; width: 46%; height: calc(min(var(--bank-h, 200px), 250px) + 110px); bottom: -110px; --mx: 12px; --my: -4px; animation-duration: 29s; animation-delay: -15s;
+  background: radial-gradient(closest-side, rgba(250, 246, 240, 0.42), rgba(250, 246, 240, 0.21) 55%, transparent); }
+/* left-centre — thinner still */
+.hero__bank-blob--l2 { left: 12%; width: min(36%, calc(var(--bank-x, 36%) - 4%)); height: calc(calc(min(var(--bank-h, 200px), 250px) + 110px) * 0.86); bottom: -100px; --mx: -10px; --my: -4px; animation-duration: 24s; animation-delay: -6s;
+  background: radial-gradient(closest-side, rgba(250, 246, 240, 0.36), rgba(250, 246, 240, 0.18) 55%, transparent); }
+@media (max-width: 900px) {                     /* phones/tablets: two blobs, lighter, lower */
+  .hero__bank { opacity: 0.8; }
+  .hero__bank-blob--k2,
+  .hero__bank-blob--k3,
+  .hero__bank-blob--k4,
+  .hero__bank-blob--l2 { display: none; }
+  .hero__bank-blob--k1 { left: 18%; width: 100%; height: 320px; bottom: -100px; }
+  .hero__bank-blob--l1 { left: -30%; width: 90%; height: 280px; bottom: -100px; }
+}
+/* Birds: two small gull silhouettes ("M" strokes) crossing the sky of the
+   photo, one at a time, on a shared 30s loop (13s crossing each, the
+   second starts 15s after the first). Outer span = sideways travel +
+   fade in/out; inner span = the rise/dip (eased, so the path curves);
+   wings = rotate about the body. transform + opacity only. Lanes
+   (--bx0/--by0 → --bx1/--by1) come from layoutHeroStage. */
+.hero__birds {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.hero__bird {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  pointer-events: none;
+  animation: heroBirdX 30s linear 2s infinite backwards;
+}
+.hero__bird-rise {
+  display: block;
+  animation: heroBirdY 30s ease-out 2s infinite backwards;
+}
+.hero__bird--2,
+.hero__bird--2 .hero__bird-rise { animation-delay: 17s; }
+.hero__bird--2 .hero__bird-rise { animation-timing-function: ease-in; }
+.hero__bird-svg {
+  display: block;
+  width: 20px;
+  height: 9px;
+  margin: -4.5px 0 0 -10px;                     /* centred on its lane */
+  overflow: visible;
+  fill: none;
+  stroke: var(--espresso);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  opacity: 0.72;
+}
+.hero__bird--2 .hero__bird-svg { width: 15px; height: 6.75px; margin: -3.4px 0 0 -7.5px; opacity: 0.62; }
+.hero__bird-wing {
+  transform-box: fill-box;
+  transform-origin: 100% 100%;                  /* the body end of the wing */
+  animation: heroBirdFlap 4.6s ease-in-out infinite;
+}
+.hero__bird--2 .hero__bird-wing { animation-duration: 5.2s; }
+@media (max-width: 900px) {                     /* phones: one bird, smaller */
+  .hero__bird--2 { display: none; }
+  .hero__bird--1 .hero__bird-svg { width: 13px; height: 5.85px; margin: -2.9px 0 0 -6.5px; }
+}
+/* hero off screen (one IntersectionObserver in App.jsx): fog and birds hold still */
+.hero__stage[data-paused] .hero__fog-blob,
+.hero__bank[data-paused] .hero__fog-blob,
+.hero__stage[data-paused] .hero__bird,
+.hero__stage[data-paused] .hero__bird-rise,
+.hero__stage[data-paused] .hero__bird-wing { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .hero__fog-blob { animation: none; opacity: 0.85; }
+  .hero__birds { display: none; }
+}

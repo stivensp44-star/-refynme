@@ -106,9 +106,455 @@ const HERO_SHARDS = (() => {
   return shards
 })()
 
+/* ── PARTICLE CAPTION (2026-12-10) ───────────────────────────────────
+   "Board-Certified / Nurse Practitioner" under the R mark. The two lines
+   are real DOM text (always there for screen readers). On load, once the
+   R has assembled, gold/cream particles drift in from a loose scatter and
+   settle into the exact shapes of the two lines (the rendered text is
+   sampled on an offscreen canvas), then crossfade to the crisp DOM text.
+   Desktop hover: the particles return, part gently around the cursor,
+   reform, and crossfade back. One 2D canvas the size of the caption
+   (aria-hidden, pointer-events none); the loop stops when settled and
+   while the hero is off screen. Reduced motion: no particles at all.
+   data-pc on the wrapper: wait → run → done (CSS does the crossfade). */
+const PC_PAD = 48
+function ParticleCaption({ title, sub, start, paused }) {
+  const boxRef = useRef(null)
+  const canvasRef = useRef(null)
+  const api = useRef({ paused, begin: null, resume: null })
+
+  useEffect(() => {
+    const el = boxRef.current, canvas = canvasRef.current
+    const done = () => { el.dataset.pc = 'done' }
+    const ctx = canvas.getContext('2d')
+    if (!ctx || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { done(); return }
+    const A = api.current
+    let parts = [], raf = 0, mode = 'idle', t = 0, last = 0, dead = false, pointer = null, calm = 0, dpr = 1
+
+    // rebuild the particle targets from the text exactly as it is drawn now
+    const sample = () => {
+      const r = el.getBoundingClientRect()
+      dpr = Math.min(window.devicePixelRatio || 1, 2)
+      const w = Math.ceil(r.width + PC_PAD * 2), h = Math.ceil(r.height + PC_PAD * 2)
+      canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr)
+      const off = document.createElement('canvas')
+      off.width = canvas.width; off.height = canvas.height
+      const o = off.getContext('2d', { willReadFrequently: true })
+      if (!o) return false
+      o.scale(dpr, dpr)
+      const lines = [...el.querySelectorAll('span')].map((span) => {
+        const cs = getComputedStyle(span), rg = document.createRange()
+        rg.selectNodeContents(span)
+        const tr = rg.getBoundingClientRect()
+        const text = cs.textTransform === 'uppercase' ? span.textContent.toUpperCase() : span.textContent
+        o.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`
+        o.textBaseline = 'alphabetic'
+        const m = o.measureText(text), asc = m.fontBoundingBoxAscent ?? m.actualBoundingBoxAscent, desc = m.fontBoundingBoxDescent ?? m.actualBoundingBoxDescent
+        const y = tr.top - r.top + PC_PAD + (tr.height - (asc + desc)) / 2 + asc
+        let x = tr.left - r.left + PC_PAD
+        const gap = parseFloat(cs.letterSpacing) || 0
+        for (const ch of text) { o.fillText(ch, x, y); x += o.measureText(ch).width + gap }
+        return { bottom: (tr.bottom - r.top + PC_PAD) * dpr, color: cs.getPropertyValue('--pc').trim() || cs.color }   // --pc: particle colour, when it differs from the text
+      })
+      const data = o.getImageData(0, 0, off.width, off.height).data, hits = []
+      const step = Math.max(1, Math.round(dpr))
+      for (let y = 0; y < off.height; y += step) for (let x = 0; x < off.width; x += step) if (data[(y * off.width + x) * 4 + 3] > 120) hits.push(x, y)
+      const max = window.innerWidth <= 900 ? 600 : 1500, n = Math.min(max, hits.length / 2)
+      if (!n) return false
+      parts = []
+      for (let i = 0; i < n; i++) {
+        const k = Math.floor((i * (hits.length / 2)) / n) * 2, tx = hits[k], ty = hits[k + 1]
+        const ang = Math.random() * 6.283, far = (12 + Math.random() * 34) * dpr   // loose scatter, kept inside the canvas
+        parts.push({ tx, ty, sx: tx + Math.cos(ang) * far, sy: ty + Math.sin(ang) * far, x: tx, y: ty, vx: 0, vy: 0,
+          delay: Math.random() * 0.45, dur: 0.85 + Math.random() * 0.5, c: ty <= lines[0].bottom ? lines[0].color : lines[lines.length - 1].color })
+      }
+      return true
+    }
+    const paint = (alphaOf) => {
+      ctx.clearRect(0, 0, canvas.width, canvas.height)
+      const sz = 1.5 * dpr
+      for (const p of parts) { ctx.globalAlpha = alphaOf(p); ctx.fillStyle = p.c; ctx.fillRect(p.x - sz / 2, p.y - sz / 2, sz, sz) }
+      ctx.globalAlpha = 1
+    }
+    const finish = () => { mode = 'idle'; raf = 0; done() }
+    const frame = (now) => {
+      raf = 0
+      if (dead || mode === 'idle') return
+      if (A.paused) { last = 0; return }               // off screen: hold; resume() restarts the loop
+      const dt = last ? Math.min(0.05, (now - last) / 1000) : 0.016
+      last = now; t += dt
+      if (mode === 'in') {
+        let settled = true
+        for (const p of parts) {
+          const u = Math.min(1, Math.max(0, (t - p.delay) / p.dur)), e = 1 - Math.pow(1 - u, 3)
+          p.x = p.sx + (p.tx - p.sx) * e; p.y = p.sy + (p.ty - p.sy) * e; p.a = u
+          if (u < 1) settled = false
+        }
+        paint((p) => Math.min(1, p.a * 1.6))
+        if (settled && t > 1.5) return finish()        // ~1.3–1.8s in all; CSS crossfades to the DOM text
+      } else {
+        // hover: particles part around the cursor, then spring home
+        let moving = false
+        for (const p of parts) {
+          if (pointer) { const dx = p.x - pointer.x, dy = p.y - pointer.y, d2 = dx * dx + dy * dy, R = 46 * dpr
+            if (d2 < R * R) { const d = Math.sqrt(d2) || 1, f = (1 - d / R) * 900 * dpr; p.vx += (dx / d) * f * dt; p.vy += (dy / d) * f * dt } }
+          p.vx += (p.tx - p.x) * 26 * dt; p.vy += (p.ty - p.y) * 26 * dt
+          p.vx *= 0.9; p.vy *= 0.9
+          p.x += p.vx * dt * 8; p.y += p.vy * dt * 8
+          if (Math.abs(p.x - p.tx) > 0.6 || Math.abs(p.y - p.ty) > 0.6) moving = true
+        }
+        paint(() => 1)
+        calm = pointer || moving ? 0 : calm + dt
+        if (calm > 0.35) return finish()
+      }
+      raf = requestAnimationFrame(frame)
+    }
+    const run = (m) => {
+      if (dead || !sample()) return done()
+      mode = m; t = 0; last = 0; calm = 0
+      if (m === 'hover') for (const p of parts) { p.x = p.tx; p.y = p.ty }
+      el.dataset.pc = 'run'
+      if (!raf) raf = requestAnimationFrame(frame)
+    }
+    A.begin = () => { if (el.dataset.pc === 'wait') (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => run('in')) }
+    A.resume = () => { if (mode !== 'idle' && !raf) raf = requestAnimationFrame(frame) }
+
+    // desktop hover only
+    const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches
+    const onMove = (e) => {
+      if (el.dataset.pc === 'wait' || mode === 'in') return
+      const r = canvas.getBoundingClientRect()
+      pointer = { x: (e.clientX - r.left) * dpr, y: (e.clientY - r.top) * dpr }
+      if (mode === 'idle') run('hover')
+    }
+    const onLeave = () => { pointer = null }
+    if (canHover) { el.addEventListener('pointermove', onMove); el.addEventListener('pointerleave', onLeave) }
+    // if the caption's size changes mid-flight, just show the real text
+    const ro = new ResizeObserver(() => { if (mode !== 'idle') { if (raf) cancelAnimationFrame(raf); finish() } })
+    ro.observe(el)
+    return () => {
+      dead = true; A.begin = null; A.resume = null
+      if (raf) cancelAnimationFrame(raf)
+      ro.disconnect()
+      el.removeEventListener('pointermove', onMove); el.removeEventListener('pointerleave', onLeave)
+    }
+  }, [])
+
+  // start once the R mark has finished assembling (its shards' own timing)
+  useEffect(() => {
+    if (!start) return
+    // each shard's own delay + duration (read from the DOM, not re-tuned here)
+    const secs = (v) => Math.max(0, ...String(v).split(',').map((x) => (x.trim().endsWith('ms') ? parseFloat(x) / 1000 : parseFloat(x)) || 0))
+    const shards = [...document.querySelectorAll('.hero__shard')]
+    const wait = shards.reduce((mx, sh) => { const cs = getComputedStyle(sh); return Math.max(mx, secs(cs.animationDelay) + secs(cs.animationDuration)) }, 0)
+    const id = setTimeout(() => api.current.begin && api.current.begin(), Math.max(wait, 0.2) * 1000 + 60)
+    return () => clearTimeout(id)
+  }, [start])
+
+  useEffect(() => {
+    api.current.paused = paused
+    if (!paused && api.current.resume) api.current.resume()
+  }, [paused])
+
+  return (
+    <div className="hero__monogram-cred hero__cap" ref={boxRef} data-pc="wait">
+      <span className="hero__monogram-cred-title">{title}</span>
+      <span className="hero__monogram-cred-sub">{sub}</span>
+      <canvas ref={canvasRef} className="hero__cred-particles" aria-hidden="true" />
+    </div>
+  )
+}
+
+/* ── HERO STAGE (2026-12-10) ─────────────────────────────────────────
+   The waterfall is a full-bleed layer behind the hero's right side. Its
+   left boundary is a soft organic diagonal measured from the copy: it
+   starts level with the first headline line just past the text column,
+   passes right of the paragraph and below both buttons, and runs down to
+   the hero floor. The edge is drawn as a blurred SVG path used as the CSS
+   mask of .hero__stage-photo, so the still photo AND the WebGL canvas are
+   shaped by the same mask (WebGL on / off / reduced motion all match).
+   Re-laid out on resize, font load and copy changes (ResizeObserver). */
+const PHOTO_W = 3840, PHOTO_H = 2323           // waterfall-v2 aspect (the full original; same in HeroFalls.jsx)
+const FALL_TOP = 0.04                           // photo v shown at the stage top (keeps the lip in)
+/* The main water column, measured in the photo itself (u = centre of the
+   bright water at each height v). The R mark is placed and sized from
+   these, through the same crop numbers that position the photo — so the
+   mark cannot drift off the water when the crop changes. */
+const FALL_LINE = [[0.1, 0.8], [0.2, 0.775], [0.3, 0.757], [0.33, 0.743], [0.45, 0.7275], [0.6, 0.7085], [0.74, 0.694], [0.8, 0.665]]
+const FALL_LIP = 0.085, FALL_SPLASH = 0.76      // the drop: top lip → where it breaks into spray
+const LOGO_OF_DROP = 0.5                        // desktop: R mark height as a share of the drop (steps down to fit its gap)
+const FALLS_AT = 0.72                           // desktop: where the falls sit across the visible photo (0 = diagonal edge, 1 = right edge)
+const LOGO_OF_DROP_STACKED = 0.37               // phones: the mark sits on the falls, so it stays smaller
+const FALL_HALF = (v) => 0.04 + Math.max(0, v - 0.66) * 0.35   // half-width of the water (photo u), wider toward the splash
+const ORBIT_HALF = 174                          // px at scale 1: orbit radius 160 (+ perspective) + half a letter
+const RIDGE_V = (u) => 0.07 + (0.82 - u) * 0.89 // the cliff-top line left of the fall: sky is above it (smaller v)
+const fallU = (v) => {
+  const L = FALL_LINE
+  if (v <= L[0][0]) return L[0][1]
+  for (let i = 1; i < L.length; i++) if (v <= L[i][0]) return L[i - 1][1] + ((v - L[i - 1][0]) / (L[i][0] - L[i - 1][0])) * (L[i][1] - L[i - 1][1])
+  return L[L.length - 1][1]
+}
+const EDGE_BLUR = 18                            // px, mask softness (σ); text clearance is 3σ
+
+/* smooth closed path through pts, with a small deterministic wobble on
+   each side so no stretch of the edge reads as a straight line */
+function organicPath(pts) {
+  const out = []
+  pts.forEach((a, i) => {
+    const b = pts[(i + 1) % pts.length]
+    const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1
+    out.push(a)
+    if (a.wobble === false || b.wobble === false) return
+    const n = Math.max(1, Math.round(len / 140))
+    for (let k = 1; k <= n; k++) {
+      const t = k / (n + 1), amp = 9 * Math.sin(i * 2.1 + k * 1.7)
+      out.push({ x: a.x + dx * t - (dy / len) * amp, y: a.y + dy * t + (dx / len) * amp })
+    }
+  })
+  const P = (i) => out[(i + out.length) % out.length]
+  let d = `M${P(0).x.toFixed(1)} ${P(0).y.toFixed(1)}`
+  for (let i = 0; i < out.length; i++) {
+    const p0 = P(i - 1), p1 = P(i), p2 = P(i + 1), p3 = P(i + 2)
+    d += `C${(p1.x + (p2.x - p0.x) / 6).toFixed(1)} ${(p1.y + (p2.y - p0.y) / 6).toFixed(1)} ${(p2.x - (p3.x - p1.x) / 6).toFixed(1)} ${(p2.y - (p3.y - p1.y) / 6).toFixed(1)} ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`
+  }
+  return d + 'Z'
+}
+
+function layoutHeroStage(stage) {
+  const S = stage.getBoundingClientRect()
+  const W = S.width, H = S.height
+  if (!W || !H) return
+  const wrap = stage.parentElement
+  const rel = (el) => { const r = el.getBoundingClientRect(); return { x: r.left - S.left, y: r.top - S.top, r: r.right - S.left, b: r.bottom - S.top } }
+  const left = rel(wrap.querySelector('.hero__left')), right = rel(wrap.querySelector('.hero__right'))
+  const photo = stage.querySelector('.hero__stage-photo'), still = stage.querySelector('.hero__falls-img')
+  const frame = stage.querySelector('.hero__monogram')
+  const BAND = 120                              // the hero's cream band (.hero-wrapper::after) — exactly as on main
+  const heroEl = wrap.querySelector('.hero')
+  const C3 = EDGE_BLUR * 3, far = C3 * 2
+  const stacked = right.y > left.b - 2          // single-column layout (≤900px)
+  let box, poly, fog = null
+
+  if (!stacked) {
+    const head = rel(wrap.querySelector('.hero__heading'))
+    const sub = rel(wrap.querySelector('.hero__sub'))
+    const btns = [...wrap.querySelectorAll('.hero__btns .btn')].map(rel)
+    const bR = Math.max(...btns.map((b) => b.r)), bB = Math.max(...btns.map((b) => b.b))
+    // Short windows leave only the hero's 96px bottom padding under the
+    // buttons — less than the 120px band. The band is never touched: the
+    // hero gets extra bottom space instead (126px), only when needed.
+    const padded = heroEl.dataset.pad === '1'
+    const needPad = H - bB - (padded ? 30 : 0) < BAND + 6
+    if (needPad !== padded) {
+      heroEl.dataset.pad = needPad ? '1' : ''
+      heroEl.style.paddingBottom = needPad ? `${BAND + 6}px` : ''
+    }
+    // fog bank (on top of the band): where it may rise, in wrapper terms —
+    // full height only right of the buttons; left of that it stops under them
+    wrap.style.setProperty('--bank-x', `${(bR + 30).toFixed(0)}px`)
+    wrap.style.setProperty('--bank-h', `${Math.max(60, H - bB - 4).toFixed(0)}px`)
+    const B = { x: sub.r + C3, y: sub.b }                              // right of the paragraph
+    const A = { x: Math.max(left.r + 24, B.x + 16), y: Math.max(head.y, C3 + 24) } // level with headline line 1
+    const C = { x: bR + C3 + 8, y: bB + C3 + 8 }                        // below both buttons
+    const bx = Math.max(0, Math.min(B.x, C.x) - 220)
+    box = { x: bx, y: 0, w: W - bx, h: H }
+    const D = { x: bx + C3, y: H + C3 }                                 // down to the hero floor
+    const topR = C3 + 4                                                 // top edge rises toward the right
+    // corners sit far off screen so the smoothing can't bow the edge back
+    // into view (a bowed corner would cut a straight line at the nav)
+    poly = [A, { x: (A.x + W) / 2, y: A.y * 0.5 + topR * 0.5 }, { x: W + far, y: topR, wobble: false },
+      { x: W + 4 * far, y: topR, wobble: false }, { x: W + 4 * far, y: H + 4 * far, wobble: false },
+      { x: D.x, y: H + 4 * far, wobble: false }, D, C, B]
+    fog = { bx: B.x, by: B.y, cx: C.x, cy: C.y }
+  } else {
+    const y0 = Math.max(0, right.y - 60)
+    box = { x: 0, y: y0, w: W, h: H - y0 }
+    const top = y0 + C3 + 30
+    poly = [{ x: -4 * far, y: top + 24, wobble: false }, { x: -far, y: top + 24, wobble: false }, { x: W * 0.3, y: top + 16 },
+      { x: W * 0.7, y: top + 2 }, { x: W + far, y: top - 10, wobble: false }, { x: W + 4 * far, y: top - 10, wobble: false },
+      { x: W + 4 * far, y: H + 4 * far, wobble: false }, { x: -4 * far, y: H + 4 * far, wobble: false }]
+  }
+
+  // object-fit: cover — show the fall's lip at the top, then centre the
+  // fall horizontally in the visible area as far as the crop allows
+  const s = Math.max(box.w / PHOTO_W, box.h / PHOTO_H), dw = PHOTO_W * s, dh = PHOTO_H * s
+  const visX0 = stacked ? 0 : (poly[0].x + poly[poly.length - 1].x) / 2
+  const offY = Math.min(0, Math.max(box.h - dh, (stacked ? (poly[2].y - box.y) : 0) - FALL_TOP * dh))
+  const band = H - BAND
+  if (stacked) {
+    if (heroEl.dataset.pad === '1') { heroEl.dataset.pad = ''; heroEl.style.paddingBottom = '' }
+    wrap.style.removeProperty('--bank-x'); wrap.style.removeProperty('--bank-h')
+  }
+  // The falls' drop on screen (lip → splash, inside the photo and above the
+  // cream band). The photo crop is still centred on it, as before.
+  const yOf = (v) => box.y + offY + v * dh
+  const vOf = (y) => (y - box.y - offY) / dh
+  const dropTop = Math.max(yOf(FALL_LIP), box.y), dropBot = Math.max(dropTop + 1, Math.min(yOf(FALL_SPLASH), band))
+  const dropMid = (dropTop + dropBot) / 2
+  // desktop: the falls sit right of centre (FALLS_AT across the visible area)
+  // so the meadow to their left is open for the mark; phones: centred
+  const want = visX0 + (W - visX0) * (stacked ? 0.5 : FALLS_AT) - box.x - fallU(vOf(dropMid)) * dw
+  const offX = Math.min(0, Math.max(box.w - dw, want))
+  const xOf = (u) => box.x + offX + u * dw
+  const mark = frame.querySelector('.hero__shatter')
+  const markH = mark.offsetHeight || 1
+  const cred = wrap.querySelector('.hero__cap')
+  const markW = mark.offsetWidth || 1
+  const title = cred.querySelector('.hero__monogram-cred-title')
+  const groupHalf = Math.max(ORBIT_HALF, frame.offsetWidth * 0.39)   // widest point of the group at scale 1 (orbit / ring)
+  const drop = dropBot - dropTop
+  let rScale, Rx, Ry, capK = 1
+  if (!stacked) {
+    // Desktop: the mark group sits LEFT of the falls, over the open
+    // meadow/sky between the soft diagonal edge and the water — nothing
+    // covers the water column. Both limits come from the same numbers that
+    // place the photo (mask polygon + crop), so it cannot drift. The solid
+    // R and the caption must fit that gap (10px spare each side); the
+    // orbiting letters and the faint ring may run over the edge of the
+    // water, but never back over the copy. Starts at LOGO_OF_DROP of the
+    // drop and steps down only if the R itself would not fit.
+    const side = [poly[0], poly[poly.length - 1], poly[poly.length - 2], poly[poly.length - 3]]   // the diagonal edge, top → bottom
+    const edgeX = (y) => {
+      if (y <= side[0].y) return side[0].x
+      for (let i = 1; i < side.length; i++) if (y <= side[i].y) return side[i - 1].x + ((y - side[i - 1].y) / (side[i].y - side[i - 1].y)) * (side[i].x - side[i - 1].x)
+      return side[side.length - 1].x
+    }
+    const capH = cred.offsetHeight / (parseFloat(cred.dataset.k) || 1)   // caption height at full size
+    rScale = (drop * LOGO_OF_DROP) / markH
+    for (let pass = 0; pass < 4; pass++) {
+      const blockH = markH * rScale + 14 + capH * capK
+      const yT = dropMid - blockH / 2, yB = dropMid + blockH / 2
+      let xL = 0, xR = W
+      for (let k = 0; k <= 8; k++) {
+        const y = yT + ((yB - yT) * k) / 8
+        xL = Math.max(xL, edgeX(y) + C3)                                // clear of the dark fade
+        xR = Math.min(xR, xOf(fallU(vOf(y)) - FALL_HALF(vOf(y))))       // clear of the water
+      }
+      rScale = Math.min((drop * LOGO_OF_DROP) / markH, Math.max(0.3, (xR - xL - 20) / markW),
+        ((xL + xR) / 2 - (xL - 2 * C3 + 20)) / groupHalf)   // …and the orbit stays 20px off the copy
+      capK = Math.max(0.55, Math.min(1, (xR - xL - 8) / ((title.offsetWidth || 1) / (parseFloat(cred.dataset.k) || 1))))
+      Rx = (xL + xR) / 2
+      Ry = yT + (markH * rScale) / 2
+    }
+  } else {
+    // Phones/tablets (stacked): no room beside the falls — the group stays
+    // centred on the drop, and must fit on screen with 16px to spare.
+    Ry = dropMid
+    Rx = xOf(fallU(vOf(dropMid)))
+    rScale = Math.min((drop * LOGO_OF_DROP_STACKED) / markH, (Math.min(Rx, W - Rx) - 16) / groupHalf)
+  }
+  // Caption (its own layer above the fog, in wrapper terms = stage + its
+  // top offset). Desktop: directly under the mark. Phones: off the water,
+  // on the cream band at the hero floor, centred.
+  cred.dataset.k = capK.toFixed(3)
+  cred.style.setProperty('--cap-k', capK.toFixed(3))
+  const stageTop = stage.offsetTop
+  const capTop = stacked ? H - 14 - cred.offsetHeight : Ry + (markH / 2) * rScale + 14
+  cred.style.left = `${(stacked ? W / 2 : Rx).toFixed(1)}px`
+  cred.style.top = `${(capTop + stageTop).toFixed(1)}px`
+  frame.style.setProperty('--r-scale', rScale.toFixed(4))
+  const pct = (off, span) => (span ? (off / span) * 100 : 50).toFixed(2)
+
+  const path = organicPath(poly.map((p) => ({ ...p, x: p.x - box.x, y: p.y - box.y })))
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${Math.round(box.w)}" height="${Math.round(box.h)}" viewBox="0 0 ${box.w.toFixed(1)} ${box.h.toFixed(1)}"><filter id="f" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="${EDGE_BLUR}"/></filter><path d="${path}" fill="white" filter="url(#f)"/></svg>`
+  const mask = `url("data:image/svg+xml,${encodeURIComponent(svg)}")`
+  Object.assign(photo.style, { left: `${box.x}px`, top: `${box.y}px`, width: `${box.w}px`, height: `${box.h}px`, webkitMaskImage: mask, maskImage: mask })
+  still.style.objectPosition = `${pct(offX, box.w - dw)}% ${pct(offY, box.h - dh)}%`
+  // srcset: tell the browser how wide the photo is really drawn (cover
+  // makes it wider than its box), so it picks a file that is never
+  // stretched. Screens count as at most 2x, to keep the download sensible;
+  // phones are also capped at the 1920 file by the <picture> media sources.
+  const dpr = window.devicePixelRatio || 1
+  const sizes = `${Math.ceil((dw * Math.min(dpr, 2)) / dpr)}px`
+  if (still.sizes !== sizes) {
+    still.parentElement.querySelectorAll('source').forEach((source) => { source.sizes = sizes })
+    still.sizes = sizes
+  }
+  frame.style.left = `${Rx}px`
+  frame.style.top = `${Ry}px`
+
+  // Birds: two lanes across the SKY of the photo, set in photo terms and
+  // sent through the same crop, so they stay in the sky at every width —
+  // above the cliff line, below the soft top edge, right of the copy, and
+  // well clear of the R mark (which sits lower, on the fall).
+  const edge = stacked ? poly.slice(1, 5) : poly.slice(0, 3)   // the soft top edge, left → right
+  const topEdgeY = (x) => {
+    if (x <= edge[0].x) return edge[0].y
+    for (let i = 1; i < edge.length; i++) if (x <= edge[i].x) return edge[i - 1].y + ((x - edge[i - 1].x) / (edge[i].x - edge[i - 1].x)) * (edge[i].y - edge[i - 1].y)
+    return edge[edge.length - 1].y
+  }
+  const skyV = (u) => (topEdgeY(xOf(u)) + (stacked ? 1 : 2) * EDGE_BLUR - box.y - offY) / dh   // highest visible sky at u
+  const lane = (u, vWant) => (RIDGE_V(u) - skyV(u) >= 0.035 ? { x: xOf(u), y: yOf(Math.min(Math.max(vWant, skyV(u)), RIDGE_V(u) - 0.03)) } : null)
+  const rightEnd = (u, vWant) => { for (; u > 0.55; u -= 0.01) { const p = lane(u, vWant); if (p) return p } return null }
+  const uLeft = Math.max(0.47, ((stacked ? 0 : poly[0].x) + 30 - box.x - offX) / dw)
+  const lanes = [
+    [lane(uLeft, RIDGE_V(uLeft) - 0.1), rightEnd(0.7, 0.115)],                       // bird 1: left → right, climbing
+    [rightEnd(0.68, 0.127), lane(uLeft + 0.02, RIDGE_V(uLeft + 0.02) - 0.15)],       // bird 2: right → left, a higher lane
+  ]
+  // …and never across the mark group: a lane that would is lifted to the top
+  // of the visible sky; if it still would, that bird sits this width out
+  // (the group here = the solid R with its caption below, and the band the
+  // orbiting letters travel in; the faint ring line is not counted)
+  const rX = (markW / 2) * rScale + 14, rUp = (markH / 2) * rScale + 14, oX = groupHalf * rScale + 14, oY = 70 * rScale
+  const crosses = (p, q) => { for (let k = 0; k <= 20; k++) { const x = p.x + ((q.x - p.x) * k) / 20, y = p.y + ((q.y - p.y) * k) / 20
+    if ((Math.abs(x - Rx) < rX && y > Ry - rUp) || (Math.abs(x - Rx) < oX && Math.abs(y - Ry) < oY)) return true } return false }
+  const lift = (p) => (p ? { x: p.x, y: topEdgeY(p.x) + 1.1 * EDGE_BLUR + 4 } : p)   // just under the soft top edge
+  lanes.forEach((ln, i) => {
+    if (!ln[0] || !ln[1] || !crosses(ln[0], ln[1])) return
+    const up = [lift(ln[0]), lift(ln[1])]
+    lanes[i] = crosses(up[0], up[1]) ? [null, null] : up
+  })
+  stage.querySelectorAll('.hero__bird').forEach((bird, i) => {
+    const [from, to] = lanes[i] || []
+    const ok = from && to && Math.abs(to.x - from.x) > 50
+    bird.style.display = ok ? '' : 'none'
+    if (!ok) return
+    bird.style.setProperty('--bx0', `${from.x.toFixed(1)}px`); bird.style.setProperty('--by0', `${from.y.toFixed(1)}px`)
+    bird.style.setProperty('--bx1', `${to.x.toFixed(1)}px`); bird.style.setProperty('--by1', `${to.y.toFixed(1)}px`)
+  })
+  if (fog) {
+    stage.style.setProperty('--fog-bx', `${fog.bx}px`); stage.style.setProperty('--fog-by', `${fog.by}px`)
+    stage.style.setProperty('--fog-cx', `${fog.cx}px`); stage.style.setProperty('--fog-cy', `${fog.cy}px`)
+  }
+  stage.dataset.laid = stacked ? 'stacked' : 'split'
+}
+
 function Hero() {
   const { t } = useTranslation()
   const shatterRef = useRef(null)
+  const stageRef = useRef(null)
+  const [heroInView, setHeroInView] = useState(true)
+  const [markIn, setMarkIn] = useState(false)   // the R mark has started assembling
+
+  /* Off-screen pause: ONE observer for the whole hero. Out of view, the fog
+     animations pause (data-paused → animation-play-state) and the WebGL
+     loop stops (HeroFalls paused prop). */
+  useEffect(() => {
+    const stage = stageRef.current
+    if (!stage) return
+    const io = new IntersectionObserver(([en]) => setHeroInView(en.isIntersecting), { rootMargin: '120px' })
+    io.observe(stage)
+    return () => io.disconnect()
+  }, [])
+
+  /* Lays out the full-bleed waterfall stage around the copy (see
+     layoutHeroStage). Layout only — runs with or without motion/WebGL. */
+  useEffect(() => {
+    const stage = stageRef.current
+    if (!stage) return
+    let raf = 0
+    const run = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; layoutHeroStage(stage) }) }
+    layoutHeroStage(stage)
+    const ro = new ResizeObserver(run)
+    ro.observe(stage)
+    const copy = stage.parentElement.querySelector('.hero__left')
+    ro.observe(copy)
+    // the copy fades up 32px on load (fadeUp) — measure again once each
+    // piece has settled, so the edge is fitted to the final positions
+    copy.addEventListener('animationend', run)
+    if (document.fonts) document.fonts.ready.then(run)
+    return () => { ro.disconnect(); copy.removeEventListener('animationend', run); if (raf) cancelAnimationFrame(raf) }
+  }, [])
 
   /* Writes ONE CSS variable, --ex (0 → 1), from the mark's scroll position. Skipped
      under prefers-reduced-motion (the mark then simply stays assembled). */
@@ -118,7 +564,7 @@ function Hero() {
     /* Assemble when the mark first comes into view (on phones it sits
        below the fold), then explode as it travels up the screen. */
     const io = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) { el.classList.add('is-in'); io.disconnect() }
+      if (entry.isIntersecting) { el.classList.add('is-in'); setMarkIn(true); io.disconnect() }
     }, { threshold: 0.35 })
     io.observe(el)
     const anchor = Math.min(el.getBoundingClientRect().top + window.scrollY, window.innerHeight * 0.3)
@@ -165,33 +611,72 @@ function Hero() {
           </div>
         </div>
 
-        {/* RIGHT — animated monogram panel (same footprint as the old photo) */}
-        <div className="hero__right">
-          <div className="hero__monogram" role="img" aria-label="RefynMe monogram">
-            <HeroFalls />
-            <div className="hero__monogram-ring" aria-hidden="true" />
-            {/* Exploded view (2026-12-08): the R mark is drawn as SHARD_COUNT clipped
-                copies of the SAME untouched SVG file. They fly in and assemble on
-                load, and separate in 3D as the visitor scrolls (--ex). */}
-            <div className="hero__shatter" ref={shatterRef} aria-hidden="true">
-              {HERO_SHARDS.map((sh, i) => (
-                <img key={i} src="/images/refynme-r-mark-v2.svg" alt="" className="hero__shard" style={sh} />
+        {/* RIGHT — kept as the grid's right column; the waterfall itself is
+            the full-bleed stage below (2026-12-10) */}
+        <div className="hero__right" aria-hidden="true" />
+      </section>
+
+      {/* Waterfall stage (2026-12-10): full-bleed right side of the hero, behind
+          the copy — photo + WebGL (masked by an organic diagonal), fog, and
+          the exploded R mark centred on the fall. Laid out by layoutHeroStage. */}
+      <div className="hero__stage" ref={stageRef} data-paused={heroInView ? undefined : ''}>
+        <div className="hero__stage-photo" aria-hidden="true">
+          <HeroFalls paused={!heroInView} />
+        </div>
+        <div className="hero__fog" aria-hidden="true">
+          <span className="hero__fog-blob hero__fog-blob--f1" />
+          <span className="hero__fog-blob hero__fog-blob--f2" />
+          <span className="hero__fog-blob hero__fog-blob--f3" />
+          <span className="hero__fog-blob hero__fog-blob--f4" />
+          <span className="hero__fog-blob hero__fog-blob--f5" />
+          <span className="hero__fog-blob hero__fog-blob--f6" />
+        </div>
+        {/* Birds (2026-12-10): two gull silhouettes crossing the sky of the photo,
+            one at a time. Lanes are set by layoutHeroStage. Decorative. */}
+        <div className="hero__birds" aria-hidden="true">
+          {[1, 2].map((n) => (
+            <span key={n} className={`hero__bird hero__bird--${n}`}>
+              <span className="hero__bird-rise">
+                <svg className="hero__bird-svg" viewBox="0 0 20 9" focusable="false">
+                  <g className="hero__bird-wing"><path d="M10 6 Q6 0.5 0.8 3.2" /></g>
+                  <g transform="translate(20 0) scale(-1 1)"><g className="hero__bird-wing"><path d="M10 6 Q6 0.5 0.8 3.2" /></g></g>
+                </svg>
+              </span>
+            </span>
+          ))}
+        </div>
+        <div className="hero__monogram" role="img" aria-label="RefynMe monogram">
+          <div className="hero__monogram-ring" aria-hidden="true" />
+          {/* Exploded view (2026-12-08): the R mark is drawn as SHARD_COUNT clipped
+              copies of the SAME untouched SVG file. They fly in and assemble on
+              load, and separate in 3D as the visitor scrolls (--ex). */}
+          <div className="hero__shatter" ref={shatterRef} aria-hidden="true">
+            {HERO_SHARDS.map((sh, i) => (
+              <img key={i} src="/images/refynme-r-mark-v2.svg" alt="" className="hero__shard" style={sh} />
+            ))}
+          </div>
+          <div className="hero__orbit-tilt" aria-hidden="true">
+            <div className="hero__orbit-spin">
+              {['R','e','f','y','n','M','e','✦','','R','e','f','y','n','M','e','✦','','R','e','f','y','n','M','e','✦',''].map((ch, i) => (
+                <span key={i} className="hero__orbit-ch" style={{ transform: `rotateY(${i * (360/27)}deg) translateZ(160px)` }}>{ch}</span>
               ))}
-            </div>
-            <div className="hero__orbit-tilt" aria-hidden="true">
-              <div className="hero__orbit-spin">
-                {['R','e','f','y','n','M','e','✦','','R','e','f','y','n','M','e','✦','','R','e','f','y','n','M','e','✦',''].map((ch, i) => (
-                  <span key={i} className="hero__orbit-ch" style={{ transform: `rotateY(${i * (360/27)}deg) translateZ(160px)` }}>{ch}</span>
-                ))}
-              </div>
-            </div>
-            <div className="hero__monogram-cred">
-              <span className="hero__monogram-cred-title">{t('home.hero.badgeTitle')}</span>
-              <span className="hero__monogram-cred-sub">{t('home.hero.badgeSub')}</span>
             </div>
           </div>
         </div>
-      </section>
+      </div>
+
+      {/* Fog bank (2026-12-10): dense fog rising out of the cream band, drawn ON
+          TOP of it — heaviest under the waterfall, thinning to the left, and
+          stopping under the buttons (--bank-x / --bank-h from layoutHeroStage). */}
+      <div className="hero__bank" aria-hidden="true" data-paused={heroInView ? undefined : ''}>
+        {['k1', 'k2', 'k3', 'k4', 'l1', 'l2'].map((n) => (
+          <span key={n} className={`hero__fog-blob hero__bank-blob hero__bank-blob--${n}`} />
+        ))}
+      </div>
+
+      {/* Caption (2026-12-11): its own layer above the band and the fog, so on
+          phones it can sit ON the cream band. Placed by layoutHeroStage. */}
+      <ParticleCaption title={t('home.hero.badgeTitle')} sub={t('home.hero.badgeSub')} start={markIn} paused={!heroInView} />
     </div>
   )
 }

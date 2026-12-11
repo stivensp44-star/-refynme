@@ -129,3 +129,30 @@ img {
       rotateX(var(--rx)) rotateY(var(--ry)) rotateZ(var(--rz));
   }
 }
+
+/* Hero frameless fog (2026-12-10) — keyframes only. Each mist layer sets
+   its own --mx / --my drift; only transform + opacity animate. */
+@keyframes heroMistDrift {
+  from { transform: translate3d(calc(var(--mx, 12px) * -1), 0, 0) scale(1); opacity: 0.7; }
+  to   { transform: translate3d(var(--mx, 12px), var(--my, -8px), 0) scale(1.04); opacity: 1; }
+}
+
+/* Hero birds (2026-12-10) — keyframes only. 13s crossing inside a 30s
+   loop; lanes come from --bx0/--by0 → --bx1/--by1. transform + opacity. */
+@keyframes heroBirdX {
+  0%   { transform: translate3d(var(--bx0, 0px), 0, 0); opacity: 0; }
+  5%   { opacity: 1; }
+  38%  { opacity: 1; }
+  43.3%, 100% { transform: translate3d(var(--bx1, 0px), 0, 0); opacity: 0; }
+}
+@keyframes heroBirdY {
+  0%   { transform: translate3d(0, var(--by0, 0px), 0); }
+  43.3%, 100% { transform: translate3d(0, var(--by1, 0px), 0); }
+}
+/* four wing beats (~0.77s each), then a glide */
+@keyframes heroBirdFlap {
+  0%, 16.6%, 33.3%, 50% { transform: rotate(-18deg); }
+  8.3%, 25%, 41.6%, 58% { transform: rotate(26deg); }
+  66%  { transform: rotate(-10deg); }
+  100% { transform: rotate(-18deg); }
+}
