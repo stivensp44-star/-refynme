@@ -43,13 +43,15 @@
       "cta": "Book Now"
     },
     "hero": {
+      "services": "Weight loss · Botox · Hormones & vitamins · DOT exams",
       "heading1": "Refined care",
       "heading2": "for the way you want",
       "heading3": "to look, feel and live.",
-      "subHeading": "Personalized Care for Your Best Health, Energy, and Confidence",
+      "subHeading": "Personalized care for your best health, energy and confidence",
       "sub": "At RefynMe Medical Aesthetics and Wellness, every care plan is built around your unique goals — from medical weight management to aesthetic treatments.",
       "ctaPrimary": "Book a Consultation →",
       "ctaSecondary": "Our Services",
+      "note": "Massachusetts · By appointment only",
       "cred1Title": "NP-Owned",
       "cred1Sub": "Full Practice Authority",
       "cred2Title": "Board-Certified",

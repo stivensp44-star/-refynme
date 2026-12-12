@@ -4036,3 +4036,33 @@ p {
   .hero__fog-wall,
   .hero__fog-top { display: none; }
 }
+
+/* ── Hero clarity (2026-12-12, design review): service line above the
+   headline (reuses the .hero__location eyebrow) + location note under
+   the buttons. Design tokens only. ── */
+.hero__services {
+  margin-bottom: 22px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.hero__services-item { white-space: nowrap; }
+.hero__note {
+  margin-top: 18px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: rgba(250, 246, 240, 0.6);
+  animation: fadeUp 0.5s cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+@media (max-width: 768px) {
+  .hero__services { margin-top: 20px; margin-bottom: 18px; }
+}
+@media (max-width: 480px) {
+  .hero__services { font-size: 11px; letter-spacing: 0.1em; line-height: 1.7; }
+  .hero__services .hero__location-line { display: none; }
+}
