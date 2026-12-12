@@ -3966,3 +3966,59 @@ p {
   .hero__fog-blob { animation: none; opacity: 0.85; }
   .hero__birds { display: none; }
 }
+
+/* ══ HERO FOG WALL (2026-12-12, additive — owner request) ═══════════════
+   The fog bank at the hero floor, stood on end: the same closest-side
+   cream puffs (same colour stops 0.8 → 0.4 → transparent as .hero__bank
+   k1–k4) with the same heroMistDrift keyframes, stacked in a straight
+   column from the nav to the floor, between the copy and the waterfall.
+   Centred on --wall-x, where layoutHeroStage puts the photo's straight
+   left edge, so the puffs hide that edge. A soft base band under the
+   puffs keeps the column continuous (as the cream band does under the
+   bank). Top fades in under the transparent nav; the bottom runs into
+   the floor bank. Width = FOG_WALL in App.jsx. Split layout only. */
+.hero__fog-wall {
+  position: absolute;
+  top: 58px;                                    /* starts at the top line */
+  bottom: 0;
+  left: calc(var(--wall-x, 50%) - 240px);
+  width: 480px;                                 /* wide enough that no puff reaches the box edge */
+  z-index: 1;                                   /* over the photo, under the drifting fog */
+  pointer-events: none;
+  background: linear-gradient(to right, transparent, rgba(250, 246, 240, 0.85) 42%, rgba(250, 246, 240, 0.85) 58%, transparent) center / 200px 100% no-repeat;
+  clip-path: inset(0 -200px -400px -200px);     /* cut flat at the top line; sides and floor stay soft */
+}
+.hero__wall-puff { left: 50%; margin-left: calc(var(--pw) / -2); width: var(--pw); height: var(--ph);
+  background: radial-gradient(closest-side, rgba(250, 246, 240, 0.8), rgba(250, 246, 240, 0.4) 55%, transparent); }
+.hero__wall-puff--p1 { --pw: 220px; --ph: 260px; top: -60px;           --mx: 6px;  --my: 10px; animation-duration: 23s; animation-delay: -4s; }
+.hero__wall-puff--p2 { --pw: 230px; --ph: 300px; top: calc(14% - 40px); --mx: -8px; --my: 8px;  animation-duration: 27s; animation-delay: -12s; }
+.hero__wall-puff--p3 { --pw: 210px; --ph: 260px; top: calc(29% - 30px); --mx: 7px;  --my: -9px; animation-duration: 19s; animation-delay: -9s; }
+.hero__wall-puff--p4 { --pw: 230px; --ph: 320px; top: calc(43% - 40px); --mx: -6px; --my: 10px; animation-duration: 31s; animation-delay: -20s; }
+.hero__wall-puff--p5 { --pw: 220px; --ph: 280px; top: calc(58% - 30px); --mx: 8px;  --my: -7px; animation-duration: 24s; animation-delay: -6s; }
+.hero__wall-puff--p6 { --pw: 230px; --ph: 300px; top: calc(72% - 40px); --mx: -7px; --my: 9px;  animation-duration: 29s; animation-delay: -15s; }
+.hero__wall-puff--p7 { --pw: 240px; --ph: 340px; top: calc(86% - 40px); --mx: 6px;  --my: -8px; animation-duration: 21s; animation-delay: -2s; }
+.hero__stage[data-paused] .hero__wall-puff { animation-play-state: paused; }
+/* Top line (owner 2026-12-12: "box the waterfall … the top line can be
+   thin"): the same fog, thinner, straight along the photo's (now straight)
+   top edge, from the wall to the screen edge. Closes the box with the wall
+   on the left and the bank at the floor; the right stays open. */
+.hero__fog-top {
+  position: absolute;
+  top: 57px;                                    /* the photo's top edge (topR = 58 in layoutHeroStage) */
+  height: 3px;                                  /* owner 2026-12-12: a plain straight line, no effect */
+  left: var(--wall-x, 50%);                     /* starts inside the wall, so the corner is covered */
+  right: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: var(--espresso);                  /* owner 2026-12-12: brown, not white */
+}
+/* the photo stops exactly at the line — no soft haze above it */
+.hero__stage[data-laid='split'] .hero__stage-photo { clip-path: inset(58px 0 0 0); }
+/* phones: same clean straight top edge, at the line layoutHeroStage sets */
+.hero__stage[data-laid='stacked'] .hero__stage-photo { clip-path: inset(var(--top-cut, 0px) 0 0 0); }
+.hero__stage:not([data-laid='split']) .hero__fog-wall,
+.hero__stage:not([data-laid='split']) .hero__fog-top { display: none; }
+@media (max-width: 900px) {
+  .hero__fog-wall,
+  .hero__fog-top { display: none; }
+}
