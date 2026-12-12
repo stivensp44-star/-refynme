@@ -53,6 +53,18 @@ DESKTOP (split layout):
    rows with gold hairlines, larger 20+ card (2-line label, gold border),
    photo shadow, more air. Additive block at the end of App.css. The
    stock flat-lay stays until Stivo's real clinic photo arrives.
+MERGE LESSON (2026-12-12): two branches that both append to the end of
+App.css WILL conflict. Merge one branch per command and stop on any
+conflict — never chain a commit/push after a merge in one script. (A
+half-merged App.css reached main that day; its deploy was cancelled before
+it ran and main was repaired from the two approved branch versions.)
+OPEN after this pass:
+  [ ] Stivo: clinic photo for the Meet Your Provider frame
+  [ ] Mydwine: how her name should read if not "Mydwine Pierre Louis, NP"
+  [ ] Native review of the new FR/ES strings (services line, ledBy, note)
+  [ ] Merged staging branches still on GitHub (staging-hero-*,
+      staging-trust-polish, staging-docs-motion-pass, staging-mydou-embed):
+      delete from GitHub — this sandbox cannot delete remote branches
 PHONES (stacked, ≤900px): wall + top line hidden; the photo's top edge is
 a straight crisp line (was a wave) via --top-cut + clip-path.
 No new colours, fonts or keyframes. Owner rejected along the way: a
@@ -389,8 +401,9 @@ src/
   App.css       ← ALL component styles. Single source of truth for styling.
                    i18n LanguageSwitcher styles + overlay visibility fix are
                    APPENDED at the end (additive, cascade-level overrides).
-  main.jsx      ← App entry point (imports ./i18n/config.js BEFORE App, wraps App
-                   in BrowserRouter)
+  main.jsx      ← App entry point (imports ./i18n/config.js BEFORE App; DATA
+                   router since 2026-10-16: createBrowserRouter + RouterProvider
+                   with appRoutes from App.jsx)
   App.jsx       ← Router config + homepage components as inline functions:
                    useInView hook, Banner, Hero, MissionStrip, Trust,
                    ServicesPanels, BrocktonSignal, CtaFooter, Home — all wired
@@ -534,15 +547,20 @@ Mobile: 11px text
 - Bottom: gradient fadeout to cream
 - Left: 3 staggered h1 elements — UNCHANGED (see left-column spec below)
   Playfair clamp sizes, weight 700, italic gold middle line
+- Above the H1 (2026-12-12): service line (.hero__services, reuses
+  .hero__location) — "Weight loss · Botox & fillers · Hormones & vitamins ·
+  DOT exams" (home.hero.services).
 - Left subtext: two-element structure inside hero__sub-wrap (fadeUp animation on wrap):
-  1. hero__sub-heading — gold, DM Sans 18px, weight 600:
-     "Personalized Care for Your Best Health, Energy, and Confidence"
-  2. hero__sub — cream 17px, weight 300, rgba(cream, 0.7), margin-top 0:
-     "At RefynMe Medical Aesthetics and Wellness, every care plan is built around
-      your unique goals — from medical weight management to aesthetic treatments.
-      We combine compassion, clinical expertise, and evidence-based medicine so
-      you can look, feel, and live your best."
+  1. hero__sub-heading — gold, DM Sans 18px, weight 600, SENTENCE CASE
+     (2026-12-12): "Personalized care for your best health, energy and confidence"
+  2. hero__sub — cream 17px, weight 300, rgba(cream, 0.7), margin-top 0,
+     FIRST SENTENCE ONLY since 2026-12-12: "At RefynMe Medical Aesthetics and
+     Wellness, every care plan is built around your unique goals — from medical
+     weight management to aesthetic treatments."
 - Left buttons: rose primary "Book a Consultation →" + cream outline secondary "Our Services"
+- Under the buttons (2026-12-12, .hero__note): "Care led by Mydwine Pierre
+  Louis, NP" (name bold Playfair gold, links to /about) + "Massachusetts · By
+  appointment only"
 - RIGHT (2026-12-11): the card below is GONE — frameless waterfall stage,
   see "STATUS @ 2026-12-11" at the top for the current spec. The ring,
   orbit and R parts listed here still exist, without the panel.
@@ -589,7 +607,12 @@ Mobile: 11px text
   assets-source/ holds retouched originals outside public/ so they are
   not copied into dist/ by Vite and not publicly fetchable. Do not move
   source assets into public/.
-- Right: label → heading → body → 4 credential bullets (✦ gold) → rose CTA
+- Right: label → heading → body → 3 credential rows (✦ gold, gold hairline
+  dividers since 2026-12-12) → rose CTA
+- Style polish 2026-12-12 (status item 10): photo shadow, 20+ card 56px /
+  2-line label / gold border. Photo swap planned: Stivo's real CLINIC photo
+  (no people) replaces the flat-lay when he has it — same 4:5 frame,
+  Rule 18 check first. No other stock swap in the meantime (owner ruling).
 - Heading: "Expert care. Finally close to home." — "home." is italic rose
 
 ### Services Panels
