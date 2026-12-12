@@ -23,6 +23,12 @@ DESKTOP (split layout):
    edge from the wall to the screen edge — owner: "no effect, just brown".
    Wall is clip-path'd flat at the same line. Right side stays OPEN.
 4. Floor bank + cream band UNCHANGED.
+5. LEFT EDGE (2026-12-12, later): the wall is cut with a STRAIGHT left
+   edge 30px left of --wall-x (mask layer 1); the heavy fog stays to the
+   right. The brown top line starts at that edge → square top corner.
+6. CORNER BLEND: over the bottom 340px the edge fades out (mask layer 2,
+   unioned) and a wide corner puff p8 rolls left into the floor bank, so
+   wall and bank read as ONE fog — owner: "blend like one".
 PHONES (stacked, ≤900px): wall + top line hidden; the photo's top edge is
 a straight crisp line (was a wave) via --top-cut + clip-path.
 No new colours, fonts or keyframes. Owner rejected along the way: a
