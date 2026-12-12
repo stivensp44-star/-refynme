@@ -3986,7 +3986,10 @@ p {
   z-index: 1;                                   /* over the photo, under the drifting fog */
   pointer-events: none;
   background: linear-gradient(to right, transparent, rgba(250, 246, 240, 0.85) 42%, rgba(250, 246, 240, 0.85) 58%, transparent) center / 200px 100% no-repeat;
-  clip-path: inset(0 -200px -400px -200px);     /* cut flat at the top line; sides and floor stay soft */
+  /* flat at the top line AND a straight left edge 30px left of --wall-x
+     (owner 2026-12-12: "straight the vertical line to the left, keep the
+     heavy fog to the right"); right side and floor stay soft */
+  clip-path: inset(0 -200px -400px 210px);
 }
 .hero__wall-puff { left: 50%; margin-left: calc(var(--pw) / -2); width: var(--pw); height: var(--ph);
   background: radial-gradient(closest-side, rgba(250, 246, 240, 0.8), rgba(250, 246, 240, 0.4) 55%, transparent); }
@@ -4006,7 +4009,7 @@ p {
   position: absolute;
   top: 57px;                                    /* the photo's top edge (topR = 58 in layoutHeroStage) */
   height: 3px;                                  /* owner 2026-12-12: a plain straight line, no effect */
-  left: var(--wall-x, 50%);                     /* starts inside the wall, so the corner is covered */
+  left: calc(var(--wall-x, 50%) - 30px);        /* starts at the wall's straight left edge: a square corner */
   right: 0;
   z-index: 1;
   pointer-events: none;
