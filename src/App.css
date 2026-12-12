@@ -3966,3 +3966,29 @@ p {
   .hero__fog-blob { animation: none; opacity: 0.85; }
   .hero__birds { display: none; }
 }
+
+/* ══ HERO VERTICAL FOG WALL (2026-12-12, additive — owner request) ══════
+   The bottom fog bank's thick white fog, stood on end: a column of
+   closest-side ellipses running from the nav down to the hero floor along
+   the seam between the copy and the waterfall, where it merges into the
+   bank. Anchored to the seam points layoutHeroStage writes (--fog-ax top,
+   --fog-bx right of the paragraph, --fog-cx below the buttons), biased
+   right of the seam so the core sits on the photo edge, never behind the
+   headline. Same colour and drift keyframes as the bank. Split layout
+   only — phones (stacked) keep the horizontal band alone. */
+.hero__vfog { z-index: 1; }
+/* top — from above the stage to the paragraph, centred on the top of the seam */
+.hero__vfog--v1 { left: calc(var(--fog-ax, 50%) - 40px); width: 230px; top: 0; height: calc(var(--fog-by, 60%) + 40px); --mx: 8px; --my: 10px; animation-duration: 21s; animation-delay: -5s;
+  background: radial-gradient(closest-side, rgba(250, 246, 240, 0.92), rgba(250, 246, 240, 0.55) 50%, transparent); }
+/* middle — paragraph to buttons */
+.hero__vfog--v2 { left: calc(var(--fog-bx, 50%) - 30px); width: 240px; top: calc(var(--fog-ay, 20%) + 40px); bottom: 8%; --mx: -10px; --my: 8px; animation-duration: 26s; animation-delay: -14s;
+  background: radial-gradient(closest-side, rgba(250, 246, 240, 0.95), rgba(250, 246, 240, 0.58) 50%, transparent); }
+/* low — below the buttons, pouring into the bottom bank */
+.hero__vfog--v3 { left: calc(var(--fog-cx, 50%) - 130px); width: 280px; top: calc(var(--fog-by, 60%) - 40px); bottom: -14%; --mx: 10px; --my: -6px; animation-duration: 23s; animation-delay: -9s;
+  background: radial-gradient(closest-side, rgba(250, 246, 240, 0.95), rgba(250, 246, 240, 0.58) 50%, transparent); }
+/* a long thin spine through all three so the wall reads as one column */
+.hero__vfog--v4 { left: calc(var(--fog-ax, 50%) - 5px); width: 160px; top: 0; bottom: -10%; --mx: -6px; --my: 12px; animation-duration: 31s; animation-delay: -18s;
+  background: radial-gradient(closest-side, rgba(250, 246, 240, 0.85), rgba(250, 246, 240, 0.45) 50%, transparent); }
+@media (max-width: 900px) {
+  .hero__vfog { display: none; }
+}

@@ -365,7 +365,7 @@ function layoutHeroStage(stage) {
     poly = [A, { x: (A.x + W) / 2, y: A.y * 0.5 + topR * 0.5 }, { x: W + far, y: topR, wobble: false },
       { x: W + 4 * far, y: topR, wobble: false }, { x: W + 4 * far, y: H + 4 * far, wobble: false },
       { x: D.x, y: H + 4 * far, wobble: false }, D, C, B]
-    fog = { bx: B.x, by: B.y, cx: C.x, cy: C.y }
+    fog = { bx: B.x, by: B.y, cx: C.x, cy: C.y, ax: A.x, ay: A.y }
   } else {
     const y0 = Math.max(0, right.y - 60)
     box = { x: 0, y: y0, w: W, h: H - y0 }
@@ -515,6 +515,7 @@ function layoutHeroStage(stage) {
   if (fog) {
     stage.style.setProperty('--fog-bx', `${fog.bx}px`); stage.style.setProperty('--fog-by', `${fog.by}px`)
     stage.style.setProperty('--fog-cx', `${fog.cx}px`); stage.style.setProperty('--fog-cy', `${fog.cy}px`)
+    stage.style.setProperty('--fog-ax', `${fog.ax}px`); stage.style.setProperty('--fog-ay', `${fog.ay}px`)
   }
   stage.dataset.laid = stacked ? 'stacked' : 'split'
 }
@@ -630,6 +631,12 @@ function Hero() {
           <span className="hero__fog-blob hero__fog-blob--f4" />
           <span className="hero__fog-blob hero__fog-blob--f5" />
           <span className="hero__fog-blob hero__fog-blob--f6" />
+          {/* Vertical fog wall (2026-12-12): the same thick white fog as the
+              bottom bank, standing up along the seam between the copy and the
+              waterfall, top to floor. Desktop split layout only. */}
+          {['v1', 'v2', 'v3', 'v4'].map((n) => (
+            <span key={n} className={`hero__fog-blob hero__vfog hero__vfog--${n}`} />
+          ))}
         </div>
         {/* Birds (2026-12-10): two gull silhouettes crossing the sky of the photo,
             one at a time. Lanes are set by layoutHeroStage. Decorative. */}
