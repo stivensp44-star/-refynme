@@ -4014,6 +4014,8 @@ p {
 }
 /* the photo stops exactly at the line — no soft haze above it */
 .hero__stage[data-laid='split'] .hero__stage-photo { clip-path: inset(58px 0 0 0); }
+/* phones: same clean straight top edge, at the line layoutHeroStage sets */
+.hero__stage[data-laid='stacked'] .hero__stage-photo { clip-path: inset(var(--top-cut, 0px) 0 0 0); }
 .hero__stage:not([data-laid='split']) .hero__fog-wall,
 .hero__stage:not([data-laid='split']) .hero__fog-top { display: none; }
 @media (max-width: 900px) {

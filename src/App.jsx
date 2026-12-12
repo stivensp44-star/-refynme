@@ -378,8 +378,12 @@ function layoutHeroStage(stage) {
     const y0 = Math.max(0, right.y - 60)
     box = { x: 0, y: y0, w: W, h: H - y0 }
     const top = y0 + C3 + 30
-    poly = [{ x: -4 * far, y: top + 24, wobble: false }, { x: -far, y: top + 24, wobble: false }, { x: W * 0.3, y: top + 16 },
-      { x: W * 0.7, y: top + 2 }, { x: W + far, y: top - 10, wobble: false }, { x: W + 4 * far, y: top - 10, wobble: false },
+    stage.style.setProperty('--top-cut', `${(top + 8 - y0).toFixed(0)}px`)
+    // Phones (owner 2026-12-12): the photo's top edge is a STRAIGHT line
+    // (was a gentle wave), cut crisp by the clip-path in App.css.
+    const ty = top + 8
+    poly = [{ x: -4 * far, y: ty, wobble: false }, { x: -far, y: ty, wobble: false }, { x: W * 0.3, y: ty, wobble: false },
+      { x: W * 0.7, y: ty, wobble: false }, { x: W + far, y: ty, wobble: false }, { x: W + 4 * far, y: ty, wobble: false },
       { x: W + 4 * far, y: H + 4 * far, wobble: false }, { x: -4 * far, y: H + 4 * far, wobble: false }]
   }
 
