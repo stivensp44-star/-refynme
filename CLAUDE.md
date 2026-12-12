@@ -4,7 +4,34 @@
 
 ---
 
-## STATUS @ 2026-12-11 — FRAMELESS WATERFALL HERO (read first)
+## STATUS @ 2026-12-12 — HERO FOG BOX (read first)
+
+Branch staging-hero-fog-divider, owner (Stivo) approved go-live in chat
+2026-12-12 ("ok"). Additive on top of the frameless hero below.
+Files: src/App.jsx (layoutHeroStage + two divs), src/App.css (block at end).
+
+DESKTOP (split layout):
+1. FOG WALL (.hero__fog-wall): the floor fog bank stood on end — the same
+   cream closest-side puffs (p1–p7, heroMistDrift) over a soft 200px base
+   band, a STRAIGHT column centred on --wall-x, from the top line to the
+   floor. --wall-x = widest copy line + FOG_WALL/2 + 16 (FOG_WALL = 200 in
+   App.jsx) so puffs (half-width < 120px) never reach text or buttons.
+2. PHOTO EDGE: layoutHeroStage now cuts the photo with a STRAIGHT vertical
+   left edge at --wall-x (was a soft diagonal) and a straight top at
+   topR = 58px; the photo is clip-path'd at 58px so there is no haze above.
+3. TOP LINE (.hero__fog-top): plain 3px var(--espresso) line on the top
+   edge from the wall to the screen edge — owner: "no effect, just brown".
+   Wall is clip-path'd flat at the same line. Right side stays OPEN.
+4. Floor bank + cream band UNCHANGED.
+PHONES (stacked, ≤900px): wall + top line hidden; the photo's top edge is
+a straight crisp line (was a wave) via --top-cut + clip-path.
+No new colours, fonts or keyframes. Owner rejected along the way: a
+drifting blob column (wanted straight), a flat cream strip (wanted it to
+match the floor bank), a puffy/white top line (wanted plain brown).
+
+---
+
+## STATUS @ 2026-12-11 — FRAMELESS WATERFALL HERO
 
 Branch staging-hero-frameless (from main b93a619), code commit 83d68c1.
 Owner (Stivo) approved in chat 2026-12-11 ("ship it") after previewing on
@@ -73,7 +100,7 @@ Verified in headless Chrome at 1920/1536/1440/1024/768/390 × WebGL on /
 off / reduced motion. NOT yet checked on a real iPhone / Safari.
 
 OPEN:
-  [ ] Stivo: merge staging-hero-frameless → main
+  [x] Stivo: merge staging-hero-frameless → main (merge bbef021)
   [ ] Stivo: real-phone check (Safari)
 
 ---
