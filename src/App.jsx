@@ -640,7 +640,7 @@ function Hero() {
             column of the same billowing cream puffs between the copy and the
             waterfall, top to floor. */}
         <div className="hero__fog-wall" aria-hidden="true">
-          {['p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7'].map((n) => (
+          {['p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7', 'p8'].map((n) => (
             <span key={n} className={`hero__fog-blob hero__wall-puff hero__wall-puff--${n}`} />
           ))}
         </div>

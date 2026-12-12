@@ -3989,7 +3989,16 @@ p {
   /* flat at the top line AND a straight left edge 30px left of --wall-x
      (owner 2026-12-12: "straight the vertical line to the left, keep the
      heavy fog to the right"); right side and floor stay soft */
-  clip-path: inset(0 -200px -400px 210px);
+  clip-path: inset(0 -200px -400px -200px);    /* flat at the top line */
+  /* Straight left edge 30px left of --wall-x (the 210px stop), EXCEPT over
+     the bottom 340px, where the edge fades away so the wall and the floor
+     bank blend into one fog (owner 2026-12-12). Two mask layers, unioned. */
+  -webkit-mask-image: linear-gradient(to right, transparent 210px, black 210px),
+                      linear-gradient(to bottom, transparent calc(100% - 340px), black calc(100% - 120px));
+  mask-image: linear-gradient(to right, transparent 210px, black 210px),
+              linear-gradient(to bottom, transparent calc(100% - 340px), black calc(100% - 120px));
+  -webkit-mask-composite: source-over;
+  mask-composite: add;
 }
 .hero__wall-puff { left: 50%; margin-left: calc(var(--pw) / -2); width: var(--pw); height: var(--ph);
   background: radial-gradient(closest-side, rgba(250, 246, 240, 0.8), rgba(250, 246, 240, 0.4) 55%, transparent); }
@@ -4000,6 +4009,8 @@ p {
 .hero__wall-puff--p5 { --pw: 220px; --ph: 280px; top: calc(58% - 30px); --mx: 8px;  --my: -7px; animation-duration: 24s; animation-delay: -6s; }
 .hero__wall-puff--p6 { --pw: 230px; --ph: 300px; top: calc(72% - 40px); --mx: -7px; --my: 9px;  animation-duration: 29s; animation-delay: -15s; }
 .hero__wall-puff--p7 { --pw: 240px; --ph: 340px; top: calc(86% - 40px); --mx: 6px;  --my: -8px; animation-duration: 21s; animation-delay: -2s; }
+.hero__wall-puff--p8 { --pw: 440px; --ph: 300px; top: auto; bottom: -70px; left: 210px; margin-left: -220px; --mx: -10px; --my: 6px; animation-duration: 26s; animation-delay: -11s;
+  background: radial-gradient(closest-side, rgba(250, 246, 240, 0.85), rgba(250, 246, 240, 0.45) 55%, transparent); } /* corner: rolls left into the floor bank */
 .hero__stage[data-paused] .hero__wall-puff { animation-play-state: paused; }
 /* Top line (owner 2026-12-12: "box the waterfall … the top line can be
    thin"): the same fog, thinner, straight along the photo's (now straight)
