@@ -632,9 +632,19 @@ function Hero() {
         <div className="hero__stage-photo" aria-hidden="true">
           <HeroFalls paused={!heroInView} />
         </div>
-        {/* Fog wall (2026-12-12): a straight vertical cream band between the
-            copy and the waterfall, top to floor — the floor band stood on end. */}
-        <div className="hero__fog-wall" aria-hidden="true" />
+        {/* Fog wall (2026-12-12): the floor fog bank stood on end — a straight
+            column of the same billowing cream puffs between the copy and the
+            waterfall, top to floor. */}
+        <div className="hero__fog-wall" aria-hidden="true">
+          {['p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7'].map((n) => (
+            <span key={n} className={`hero__fog-blob hero__wall-puff hero__wall-puff--${n}`} />
+          ))}
+        </div>
+        <div className="hero__fog-top" aria-hidden="true">
+          {['t1', 't2', 't3', 't4'].map((n) => (
+            <span key={n} className={`hero__fog-blob hero__top-puff hero__top-puff--${n}`} />
+          ))}
+        </div>
         <div className="hero__fog" aria-hidden="true">
           <span className="hero__fog-blob hero__fog-blob--f1" />
           <span className="hero__fog-blob hero__fog-blob--f2" />
