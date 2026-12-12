@@ -2,7 +2,7 @@
    appRoutes (a Route-element export, not a component) must live beside the
    page components per the approved 2026-10-16 router-conversion scope; the
    rule only guards dev-time Fast Refresh granularity, not production. */
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useRef, Fragment } from 'react'
 import { Route, Link, Navigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import './App.css'
@@ -343,7 +343,11 @@ function layoutHeroStage(stage) {
     const head = rel(wrap.querySelector('.hero__heading'))
     const sub = rel(wrap.querySelector('.hero__sub'))
     const btns = [...wrap.querySelectorAll('.hero__btns .btn')].map(rel)
-    const bR = Math.max(...btns.map((b) => b.r)), bB = Math.max(...btns.map((b) => b.b))
+    // service line (top) and the location note (under the buttons) count
+    // as copy too: the wall stays clear of them and the fog stops under them
+    const svc = rel(wrap.querySelector('.hero__services'))
+    const note = rel(wrap.querySelector('.hero__note'))
+    const bR = Math.max(...btns.map((b) => b.r), note.r), bB = Math.max(...btns.map((b) => b.b), note.b)
     // Short windows leave only the hero's 96px bottom padding under the
     // buttons — less than the 120px band. The band is never touched: the
     // hero gets extra bottom space instead (126px), only when needed.
@@ -362,7 +366,7 @@ function layoutHeroStage(stage) {
     // (.hero__fog-wall, same fade as the cream band at the floor). X sits
     // one half-wall clear of the widest line of copy, so the wall never
     // runs behind text or buttons.
-    const X = Math.max(head.r, sub.r, bR) + FOG_WALL / 2 + 16
+    const X = Math.max(head.r, sub.r, bR, svc.r) + FOG_WALL / 2 + 16
     const topR = C3 + 4
     const A = { x: X, y: topR, wobble: false }                          // top of the wall
     const B = { x: X, y: sub.b, wobble: false }
@@ -602,6 +606,16 @@ function Hero() {
       <section className="hero">
         {/* LEFT — headline / sub / CTAs (original two-column layout) */}
         <div className="hero__left">
+          <p className="hero__location hero__services">
+            <span className="hero__location-line" aria-hidden="true" />
+            <span>
+              {t('home.hero.services').split(' · ').map((item, i, all) => (
+                <Fragment key={item}>
+                  <span className="hero__services-item">{item}{i < all.length - 1 ? ' ·' : ''}</span>{' '}
+                </Fragment>
+              ))}
+            </span>
+          </p>
           <h1 className="hero__heading" style={{ animationDelay: '0.1s' }}>
             {t('home.hero.heading1')}
           </h1>
@@ -625,6 +639,7 @@ function Hero() {
             <a href={ZANDA_BOOKING_URL} target="_blank" rel="noopener noreferrer" className="btn btn--rose">{t('home.hero.ctaPrimary')}</a>
             <Link to="/services" viewTransition className="btn btn--outline-cream">{t('home.hero.ctaSecondary')}</Link>
           </div>
+          <p className="hero__note" style={{ animationDelay: '0.8s' }}>{t('home.hero.note')}</p>
         </div>
 
         {/* RIGHT — kept as the grid's right column; the waterfall itself is

@@ -44,6 +44,7 @@
       "cta": "Réserver"
     },
     "hero": {
+      "services": "Perte de poids · Botox · Hormones et vitamines · Examens DOT",
       "heading1": "Des soins raffinés",
       "heading2": "pour l'image, l'énergie",
       "heading3": "et la vie que vous voulez.",
@@ -51,6 +52,7 @@
       "sub": "Chez RefynMe Medical Aesthetics and Wellness, chaque plan de soins est construit autour de vos objectifs — de la gestion médicale du poids aux traitements esthétiques.",
       "ctaPrimary": "Réserver une consultation →",
       "ctaSecondary": "Nos services",
+      "note": "Massachusetts · Sur rendez-vous uniquement",
       "cred1Title": "NP-Owned",
       "cred1Sub": "Full Practice Authority",
       "cred2Title": "Board-Certified",
