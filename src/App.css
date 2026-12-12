@@ -4066,3 +4066,24 @@ p {
   .hero__services { font-size: 11px; letter-spacing: 0.1em; line-height: 1.7; }
   .hero__services .hero__location-line { display: none; }
 }
+
+/* Provider name line (2026-12-12): links to About, where her photo is.
+   No photo on the home page (Mydwine's ruling). */
+.hero__led {
+  margin-bottom: 4px;
+  font-size: 14px;
+  color: rgba(250, 246, 240, 0.75);
+}
+.hero__led-name {
+  color: var(--gold);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgba(212, 168, 83, 0.4);
+  text-underline-offset: 3px;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+.hero__led-name:hover,
+.hero__led-name:focus-visible {
+  color: var(--gold-light);
+  text-decoration-color: var(--gold-light);
+}
