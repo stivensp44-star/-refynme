@@ -29,6 +29,12 @@ DESKTOP (split layout):
 6. CORNER BLEND: over the bottom 340px the edge fades out (mask layer 2,
    unioned) and a wide corner puff p8 rolls left into the floor bank, so
    wall and bank read as ONE fog — owner: "blend like one".
+7. CALMER HERO (2026-12-12, owner-approved design review): orbiting
+   "RefynMe" letters REMOVED (JSX), birds REMOVED (JSX), particle build-in of
+   the caption OFF (HERO_PARTICLES = false in App.jsx — flip to restore);
+   hero paragraph trimmed to its first sentence in en/fr/es/kea (values
+   only). Mydou's teaser now waits 20s or first scroll — set on stivens.io
+   (clients.ts teaserDelayMs), not here.
 PHONES (stacked, ≤900px): wall + top line hidden; the photo's top edge is
 a straight crisp line (was a wave) via --top-cut + clip-path.
 No new colours, fonts or keyframes. Owner rejected along the way: a

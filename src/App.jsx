@@ -118,6 +118,7 @@ const HERO_SHARDS = (() => {
    while the hero is off screen. Reduced motion: no particles at all.
    data-pc on the wrapper: wait → run → done (CSS does the crossfade). */
 const PC_PAD = 48
+const HERO_PARTICLES = false                    // set true to bring the particle caption back
 function ParticleCaption({ title, sub, start, paused }) {
   const boxRef = useRef(null)
   const canvasRef = useRef(null)
@@ -127,7 +128,9 @@ function ParticleCaption({ title, sub, start, paused }) {
     const el = boxRef.current, canvas = canvasRef.current
     const done = () => { el.dataset.pc = 'done' }
     const ctx = canvas.getContext('2d')
-    if (!ctx || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { done(); return }
+    // 2026-12-12 (design review, owner-approved): the particle build-in is
+    // switched off for a calmer hero — the caption shows as crisp text.
+    if (!HERO_PARTICLES || !ctx || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { done(); return }
     const A = api.current
     let parts = [], raf = 0, mode = 'idle', t = 0, last = 0, dead = false, pointer = null, calm = 0, dpr = 1
 
@@ -653,20 +656,6 @@ function Hero() {
           <span className="hero__fog-blob hero__fog-blob--f5" />
           <span className="hero__fog-blob hero__fog-blob--f6" />
         </div>
-        {/* Birds (2026-12-10): two gull silhouettes crossing the sky of the photo,
-            one at a time. Lanes are set by layoutHeroStage. Decorative. */}
-        <div className="hero__birds" aria-hidden="true">
-          {[1, 2].map((n) => (
-            <span key={n} className={`hero__bird hero__bird--${n}`}>
-              <span className="hero__bird-rise">
-                <svg className="hero__bird-svg" viewBox="0 0 20 9" focusable="false">
-                  <g className="hero__bird-wing"><path d="M10 6 Q6 0.5 0.8 3.2" /></g>
-                  <g transform="translate(20 0) scale(-1 1)"><g className="hero__bird-wing"><path d="M10 6 Q6 0.5 0.8 3.2" /></g></g>
-                </svg>
-              </span>
-            </span>
-          ))}
-        </div>
         <div className="hero__monogram" role="img" aria-label="RefynMe monogram">
           <div className="hero__monogram-ring" aria-hidden="true" />
           {/* Exploded view (2026-12-08): the R mark is drawn as SHARD_COUNT clipped
@@ -676,13 +665,6 @@ function Hero() {
             {HERO_SHARDS.map((sh, i) => (
               <img key={i} src="/images/refynme-r-mark-v2.svg" alt="" className="hero__shard" style={sh} />
             ))}
-          </div>
-          <div className="hero__orbit-tilt" aria-hidden="true">
-            <div className="hero__orbit-spin">
-              {['R','e','f','y','n','M','e','✦','','R','e','f','y','n','M','e','✦','','R','e','f','y','n','M','e','✦',''].map((ch, i) => (
-                <span key={i} className="hero__orbit-ch" style={{ transform: `rotateY(${i * (360/27)}deg) translateZ(160px)` }}>{ch}</span>
-              ))}
-            </div>
           </div>
         </div>
       </div>
