@@ -4010,7 +4010,7 @@ p {
   right: 0;
   z-index: 1;
   pointer-events: none;
-  background: var(--cream);
+  background: var(--espresso);                  /* owner 2026-12-12: brown, not white */
 }
 /* the photo stops exactly at the line — no soft haze above it */
 .hero__stage[data-laid='split'] .hero__stage-photo { clip-path: inset(58px 0 0 0); }
