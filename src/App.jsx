@@ -640,11 +640,7 @@ function Hero() {
             <span key={n} className={`hero__fog-blob hero__wall-puff hero__wall-puff--${n}`} />
           ))}
         </div>
-        <div className="hero__fog-top" aria-hidden="true">
-          {['t1', 't2', 't3', 't4'].map((n) => (
-            <span key={n} className={`hero__fog-blob hero__top-puff hero__top-puff--${n}`} />
-          ))}
-        </div>
+        <div className="hero__fog-top" aria-hidden="true" />
         <div className="hero__fog" aria-hidden="true">
           <span className="hero__fog-blob hero__fog-blob--f1" />
           <span className="hero__fog-blob hero__fog-blob--f2" />

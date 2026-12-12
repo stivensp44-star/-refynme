@@ -4005,23 +4005,16 @@ p {
    on the left and the bank at the floor; the right stays open. */
 .hero__fog-top {
   position: absolute;
-  top: -30px;
-  height: 180px;                                /* puff room; the line itself is ~60px */
+  top: 46px;                                    /* on the photo's straight top edge (topR) */
+  height: 24px;                                 /* thin, straight line — no puffs */
   left: calc(var(--wall-x, 50%) - 60px);
-  right: -40px;
-  -webkit-mask-image: linear-gradient(to right, transparent, black 110px);
-  mask-image: linear-gradient(to right, transparent, black 110px);
+  right: 0;
   z-index: 1;
   pointer-events: none;
-  background: linear-gradient(to bottom, transparent, rgba(250, 246, 240, 0.8) 42%, rgba(250, 246, 240, 0.8) 58%, transparent) left 0 top 60px / 100% 60px no-repeat;
+  background: linear-gradient(to bottom, transparent, rgba(250, 246, 240, 0.9) 35%, rgba(250, 246, 240, 0.9) 65%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 110px);
+  mask-image: linear-gradient(to right, transparent, black 110px);
 }
-.hero__top-puff { top: 40px; height: 100px; width: var(--pw); left: var(--px);
-  background: radial-gradient(closest-side, rgba(250, 246, 240, 0.75), rgba(250, 246, 240, 0.35) 55%, transparent); }
-.hero__top-puff--t1 { --pw: 260px; --px: 40px; --mx: 10px;  --my: 3px; animation-duration: 22s; animation-delay: -5s; }
-.hero__top-puff--t2 { --pw: 300px; --px: 22%;   --mx: -12px; --my: 4px; animation-duration: 27s; animation-delay: -13s; }
-.hero__top-puff--t3 { --pw: 280px; --px: 48%;   --mx: 10px;  --my: -3px; animation-duration: 24s; animation-delay: -8s; }
-.hero__top-puff--t4 { --pw: 320px; --px: 74%;   --mx: -10px; --my: 3px; animation-duration: 30s; animation-delay: -18s; }
-.hero__stage[data-paused] .hero__top-puff { animation-play-state: paused; }
 .hero__stage:not([data-laid='split']) .hero__fog-wall,
 .hero__stage:not([data-laid='split']) .hero__fog-top { display: none; }
 @media (max-width: 900px) {
