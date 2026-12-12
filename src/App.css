@@ -3979,15 +3979,14 @@ p {
    the floor bank. Width = FOG_WALL in App.jsx. Split layout only. */
 .hero__fog-wall {
   position: absolute;
-  top: 0;
+  top: 58px;                                    /* starts at the top line */
   bottom: 0;
   left: calc(var(--wall-x, 50%) - 240px);
   width: 480px;                                 /* wide enough that no puff reaches the box edge */
   z-index: 1;                                   /* over the photo, under the drifting fog */
   pointer-events: none;
   background: linear-gradient(to right, transparent, rgba(250, 246, 240, 0.85) 42%, rgba(250, 246, 240, 0.85) 58%, transparent) center / 200px 100% no-repeat;
-  -webkit-mask-image: linear-gradient(to bottom, transparent, black 60px);
-  mask-image: linear-gradient(to bottom, transparent, black 60px);
+  clip-path: inset(0 -200px -400px -200px);     /* cut flat at the top line; sides and floor stay soft */
 }
 .hero__wall-puff { left: 50%; margin-left: calc(var(--pw) / -2); width: var(--pw); height: var(--ph);
   background: radial-gradient(closest-side, rgba(250, 246, 240, 0.8), rgba(250, 246, 240, 0.4) 55%, transparent); }
@@ -4005,16 +4004,16 @@ p {
    on the left and the bank at the floor; the right stays open. */
 .hero__fog-top {
   position: absolute;
-  top: 46px;                                    /* on the photo's straight top edge (topR) */
-  height: 24px;                                 /* thin, straight line — no puffs */
-  left: calc(var(--wall-x, 50%) - 60px);
+  top: 57px;                                    /* the photo's top edge (topR = 58 in layoutHeroStage) */
+  height: 3px;                                  /* owner 2026-12-12: a plain straight line, no effect */
+  left: var(--wall-x, 50%);                     /* starts inside the wall, so the corner is covered */
   right: 0;
   z-index: 1;
   pointer-events: none;
-  background: linear-gradient(to bottom, transparent, rgba(250, 246, 240, 0.9) 35%, rgba(250, 246, 240, 0.9) 65%, transparent);
-  -webkit-mask-image: linear-gradient(to right, transparent, black 110px);
-  mask-image: linear-gradient(to right, transparent, black 110px);
+  background: var(--cream);
 }
+/* the photo stops exactly at the line — no soft haze above it */
+.hero__stage[data-laid='split'] .hero__stage-photo { clip-path: inset(58px 0 0 0); }
 .hero__stage:not([data-laid='split']) .hero__fog-wall,
 .hero__stage:not([data-laid='split']) .hero__fog-top { display: none; }
 @media (max-width: 900px) {
