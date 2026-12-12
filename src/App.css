@@ -4066,3 +4066,54 @@ p {
   .hero__services { font-size: 11px; letter-spacing: 0.1em; line-height: 1.7; }
   .hero__services .hero__location-line { display: none; }
 }
+
+/* ── Trust polish (2026-12-12, design review — style only, copy and
+   photo unchanged). Design tokens only. ── */
+/* 4. photo lifted off the page with a soft shadow */
+.trust__img-placeholder {
+  box-shadow: 0 30px 60px -28px rgba(44, 24, 16, 0.45);
+}
+/* 2. years card: bigger number, two-line label, gold hairline to match
+   the brackets */
+.trust__years-card {
+  max-width: 280px;
+  padding: 22px 26px 20px;
+  border: 1px solid rgba(212, 168, 83, 0.35);
+}
+.trust__years-num {
+  font-size: 56px;
+}
+.trust__years-label {
+  margin-top: 8px;
+  font-size: 12px;
+  line-height: 1.45;
+  letter-spacing: 0.04em;
+}
+/* 1. credentials as rows with gold hairlines */
+.trust__creds {
+  gap: 0;
+  margin-bottom: 44px;
+  border-top: 1px solid rgba(212, 168, 83, 0.3);
+}
+.trust__cred {
+  align-items: center;
+  gap: 16px;
+  padding: 15px 0;
+  border-bottom: 1px solid rgba(212, 168, 83, 0.3);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--espresso);
+}
+.trust__diamond {
+  margin-top: 0;
+  font-size: 15px;
+}
+/* 3. a touch more air before the list and button */
+.trust__body {
+  margin-bottom: 36px;
+}
+@media (max-width: 768px) {
+  .trust__years-num { font-size: 46px; }
+  .trust__years-card { max-width: 250px; padding: 18px 20px 16px; }
+  .trust__cred { padding: 13px 0; font-size: 14px; }
+}
