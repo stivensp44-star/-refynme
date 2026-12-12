@@ -36,12 +36,15 @@ DESKTOP (split layout):
    only). Mydou's teaser now waits 20s or first scroll — set on stivens.io
    (clients.ts teaserDelayMs), not here.
 8. HERO CLARITY (2026-12-12, owner-approved): service line above the
-   headline ("Weight loss · Botox · Hormones & vitamins · DOT exams" —
+   headline ("Weight loss · Botox & fillers · Hormones & vitamins · DOT
+   exams" —
    home.hero.services, reuses .hero__location; items never break
    mid-word), subHeading in sentence case (EN only; FR/ES already were),
    and "Massachusetts · By appointment only" under the buttons
    (home.hero.note). Both count as copy in layoutHeroStage (wall + fog
-   stay clear). Fillers deliberately NOT listed (card removed 2026-06).
+   stay clear). Fillers ADDED same day — Stivo confirmed 2026-12-12 that
+   Mydwine does Botox AND fillers (the 2026-06 card removal is not a
+   service ruling).
 PHONES (stacked, ≤900px): wall + top line hidden; the photo's top edge is
 a straight crisp line (was a wave) via --top-cut + clip-path.
 No new colours, fonts or keyframes. Owner rejected along the way: a

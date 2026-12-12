@@ -639,7 +639,14 @@ function Hero() {
             <a href={ZANDA_BOOKING_URL} target="_blank" rel="noopener noreferrer" className="btn btn--rose">{t('home.hero.ctaPrimary')}</a>
             <Link to="/services" viewTransition className="btn btn--outline-cream">{t('home.hero.ctaSecondary')}</Link>
           </div>
-          <p className="hero__note" style={{ animationDelay: '0.8s' }}>{t('home.hero.note')}</p>
+          <div className="hero__note" style={{ animationDelay: '0.8s' }}>
+            <p className="hero__led">
+              {t('home.hero.ledBy')}{' '}
+              {/* provider name is never translated (never-extract rule) */}
+              <Link to="/about" viewTransition className="hero__led-name">Mydwine Pierre Louis, NP</Link>
+            </p>
+            <p>{t('home.hero.note')}</p>
+          </div>
         </div>
 
         {/* RIGHT — kept as the grid's right column; the waterfall itself is

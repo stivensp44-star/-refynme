@@ -43,7 +43,7 @@
       "cta": "Book Now"
     },
     "hero": {
-      "services": "Weight loss · Botox · Hormones & vitamins · DOT exams",
+      "services": "Weight loss · Botox & fillers · Hormones & vitamins · DOT exams",
       "heading1": "Refined care",
       "heading2": "for the way you want",
       "heading3": "to look, feel and live.",
@@ -52,6 +52,7 @@
       "ctaPrimary": "Book a Consultation →",
       "ctaSecondary": "Our Services",
       "note": "Massachusetts · By appointment only",
+      "ledBy": "Care led by",
       "cred1Title": "NP-Owned",
       "cred1Sub": "Full Practice Authority",
       "cred2Title": "Board-Certified",
