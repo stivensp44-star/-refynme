@@ -294,6 +294,7 @@ const fallU = (v) => {
   for (let i = 1; i < L.length; i++) if (v <= L[i][0]) return L[i - 1][1] + ((v - L[i - 1][0]) / (L[i][0] - L[i - 1][0])) * (L[i][1] - L[i - 1][1])
   return L[L.length - 1][1]
 }
+const FOG_WALL = 200                           // px, width of the vertical fog wall (.hero__fog-wall)
 const EDGE_BLUR = 18                            // px, mask softness (σ); text clearance is 3σ
 
 /* smooth closed path through pts, with a small deterministic wobble on
@@ -353,19 +354,26 @@ function layoutHeroStage(stage) {
     // full height only right of the buttons; left of that it stops under them
     wrap.style.setProperty('--bank-x', `${(bR + 30).toFixed(0)}px`)
     wrap.style.setProperty('--bank-h', `${Math.max(60, H - bB - 4).toFixed(0)}px`)
-    const B = { x: sub.r + C3, y: sub.b }                              // right of the paragraph
-    const A = { x: Math.max(left.r + 24, B.x + 16), y: Math.max(head.y, C3 + 24) } // level with headline line 1
-    const C = { x: bR + C3 + 8, y: bB + C3 + 8 }                        // below both buttons
-    const bx = Math.max(0, Math.min(B.x, C.x) - 220)
+    // Fog wall (2026-12-12, owner request): the photo's left edge is a
+    // STRAIGHT vertical line at X, hidden under a straight cream fog wall
+    // (.hero__fog-wall, same fade as the cream band at the floor). X sits
+    // one half-wall clear of the widest line of copy, so the wall never
+    // runs behind text or buttons.
+    const X = Math.max(head.r, sub.r, bR) + FOG_WALL / 2 + 16
+    const topR = C3 + 4
+    const A = { x: X, y: topR, wobble: false }                          // top of the wall
+    const B = { x: X, y: sub.b, wobble: false }
+    const C = { x: X, y: bB + C3 + 8, wobble: false }
+    const bx = Math.max(0, X - 220)
     box = { x: bx, y: 0, w: W - bx, h: H }
-    const D = { x: bx + C3, y: H + C3 }                                 // down to the hero floor
-    const topR = C3 + 4                                                 // top edge rises toward the right
+    const D = { x: X, y: H + C3, wobble: false }                        // down to the hero floor
+    stage.style.setProperty('--wall-x', `${X.toFixed(0)}px`)
     // corners sit far off screen so the smoothing can't bow the edge back
     // into view (a bowed corner would cut a straight line at the nav)
-    poly = [A, { x: (A.x + W) / 2, y: A.y * 0.5 + topR * 0.5 }, { x: W + far, y: topR, wobble: false },
+    poly = [A, { x: (A.x + W) / 2, y: topR, wobble: false }, { x: W + far, y: topR, wobble: false },
       { x: W + 4 * far, y: topR, wobble: false }, { x: W + 4 * far, y: H + 4 * far, wobble: false },
       { x: D.x, y: H + 4 * far, wobble: false }, D, C, B]
-    fog = { bx: B.x, by: B.y, cx: C.x, cy: C.y, ax: A.x, ay: A.y }
+    fog = { bx: B.x, by: B.y, cx: C.x, cy: C.y }
   } else {
     const y0 = Math.max(0, right.y - 60)
     box = { x: 0, y: y0, w: W, h: H - y0 }
@@ -384,6 +392,7 @@ function layoutHeroStage(stage) {
   if (stacked) {
     if (heroEl.dataset.pad === '1') { heroEl.dataset.pad = ''; heroEl.style.paddingBottom = '' }
     wrap.style.removeProperty('--bank-x'); wrap.style.removeProperty('--bank-h')
+    stage.style.removeProperty('--wall-x')
   }
   // The falls' drop on screen (lip → splash, inside the photo and above the
   // cream band). The photo crop is still centred on it, as before.
@@ -427,7 +436,7 @@ function layoutHeroStage(stage) {
       let xL = 0, xR = W
       for (let k = 0; k <= 8; k++) {
         const y = yT + ((yB - yT) * k) / 8
-        xL = Math.max(xL, edgeX(y) + C3)                                // clear of the dark fade
+        xL = Math.max(xL, edgeX(y) + FOG_WALL / 2 + 12)                 // clear of the fog wall
         xR = Math.min(xR, xOf(fallU(vOf(y)) - FALL_HALF(vOf(y))))       // clear of the water
       }
       rScale = Math.min((drop * LOGO_OF_DROP) / markH, Math.max(0.3, (xR - xL - 20) / markW),
@@ -515,7 +524,6 @@ function layoutHeroStage(stage) {
   if (fog) {
     stage.style.setProperty('--fog-bx', `${fog.bx}px`); stage.style.setProperty('--fog-by', `${fog.by}px`)
     stage.style.setProperty('--fog-cx', `${fog.cx}px`); stage.style.setProperty('--fog-cy', `${fog.cy}px`)
-    stage.style.setProperty('--fog-ax', `${fog.ax}px`); stage.style.setProperty('--fog-ay', `${fog.ay}px`)
   }
   stage.dataset.laid = stacked ? 'stacked' : 'split'
 }
@@ -624,6 +632,9 @@ function Hero() {
         <div className="hero__stage-photo" aria-hidden="true">
           <HeroFalls paused={!heroInView} />
         </div>
+        {/* Fog wall (2026-12-12): a straight vertical cream band between the
+            copy and the waterfall, top to floor — the floor band stood on end. */}
+        <div className="hero__fog-wall" aria-hidden="true" />
         <div className="hero__fog" aria-hidden="true">
           <span className="hero__fog-blob hero__fog-blob--f1" />
           <span className="hero__fog-blob hero__fog-blob--f2" />
@@ -631,12 +642,6 @@ function Hero() {
           <span className="hero__fog-blob hero__fog-blob--f4" />
           <span className="hero__fog-blob hero__fog-blob--f5" />
           <span className="hero__fog-blob hero__fog-blob--f6" />
-          {/* Vertical fog wall (2026-12-12): the same thick white fog as the
-              bottom bank, standing up along the seam between the copy and the
-              waterfall, top to floor. Desktop split layout only. */}
-          {['v1', 'v2', 'v3', 'v4'].map((n) => (
-            <span key={n} className={`hero__fog-blob hero__vfog hero__vfog--${n}`} />
-          ))}
         </div>
         {/* Birds (2026-12-10): two gull silhouettes crossing the sky of the photo,
             one at a time. Lanes are set by layoutHeroStage. Decorative. */}
