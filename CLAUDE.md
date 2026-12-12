@@ -45,6 +45,14 @@ DESKTOP (split layout):
    stay clear). Fillers ADDED same day — Stivo confirmed 2026-12-12 that
    Mydwine does Botox AND fillers (the 2026-06 card removal is not a
    service ruling).
+9. PROVIDER NAME (2026-12-12, owner-approved): "Care led by Mydwine
+   Pierre Louis, NP" under the buttons (home.hero.ledBy + hardcoded name,
+   never translated), name in bold Playfair gold 20px, links to /about.
+   Mydwine's ruling: NO photo of her on the home page — About only.
+10. TRUST POLISH (2026-12-12, owner-approved, style only): credential
+   rows with gold hairlines, larger 20+ card (2-line label, gold border),
+   photo shadow, more air. Additive block at the end of App.css. The
+   stock flat-lay stays until Stivo's real clinic photo arrives.
 PHONES (stacked, ≤900px): wall + top line hidden; the photo's top edge is
 a straight crisp line (was a wave) via --top-cut + clip-path.
 No new colours, fonts or keyframes. Owner rejected along the way: a

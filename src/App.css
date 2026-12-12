@@ -4067,7 +4067,6 @@ p {
   .hero__services .hero__location-line { display: none; }
 }
 
-<<<<<<< HEAD
 /* Provider name line (2026-12-12): links to About, where her photo is.
    No photo on the home page (Mydwine's ruling). */
 .hero__led {
@@ -4091,7 +4090,8 @@ p {
 .hero__led-name:focus-visible {
   color: var(--gold-light);
   text-decoration-color: var(--gold-light);
-=======
+}
+
 /* ── Trust polish (2026-12-12, design review — style only, copy and
    photo unchanged). Design tokens only. ── */
 /* 4. photo lifted off the page with a soft shadow */
@@ -4141,5 +4141,4 @@ p {
   .trust__years-num { font-size: 46px; }
   .trust__years-card { max-width: 250px; padding: 18px 20px 16px; }
   .trust__cred { padding: 13px 0; font-size: 14px; }
->>>>>>> staging-trust-polish
 }
