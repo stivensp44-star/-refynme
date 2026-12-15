@@ -1,0 +1,8 @@
+{
+  "name": "-refynme",
+  "type": "client-site",
+  "stack": "Vite + React",
+  "deploy": "vercel",
+  "plos": "https://github.com/stivensp44-star/plo-skills",
+  "gates": "Deploy gate reads .plos/gates.json (git-ignored). See the plos-build skill."
+}
