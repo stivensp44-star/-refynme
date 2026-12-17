@@ -30,5 +30,8 @@ if (root.hasChildNodes() && i18n.resolvedLanguage === 'en') {
   hydrateRoot(root, app)
 } else {
   root.textContent = ''
+  // React renders each page's <title> itself (Nav / Article); drop the built one
+  // so FR/ES visitors don't end up with two. /book renders no page: keep it there.
+  if (!/^\/book\/?$/.test(location.pathname)) document.head.querySelector('title')?.remove()
   createRoot(root).render(app)
 }

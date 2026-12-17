@@ -31,7 +31,7 @@ const PAGES = [
   { path: '/privacy-policy', description: 'How the RefynMe Medical and Wellness website collects, uses and protects the information you share through the contact form.' },
   { path: '/terms', description: 'The terms for using the RefynMe Medical and Wellness website, including consultations, pricing and the limits of online medical information.' },
   { path: '/blog', description: 'Real conversations about weight, wellness and feeling like yourself again, from the RefynMe Medical and Wellness practice in Massachusetts.' },
-  ...blogArticles.map((a) => ({ path: `/blog/${a.slug}`, description: a.description, article: true })),
+  ...blogArticles.map((a) => ({ path: `/blog/${a.slug}`, title: a.title, description: a.description, article: true })),
   // /book only redirects to the Zanda booking page in the browser: keep it out of search.
   { path: '/book', noindex: true },
 ]
@@ -81,6 +81,7 @@ for (const page of PAGES) {
       [/<meta property="og:url"[^>]*>/, 'og:url'],
     ]) html = swap(html, re, '', label)
     html = swap(html, /<meta\s+name="twitter:description"[^>]*>/, `<meta name="twitter:description" content="${esc(page.description)}" />`, 'twitter:description')
+    html = swap(html, /<meta name="twitter:title"[^>]*>/, `<meta name="twitter:title" content="${esc(page.title)}" />`, 'twitter:title')
   } else {
     html = swap(html, /<link rel="canonical"[^>]*>/, `<link rel="canonical" href="${url}" />`, 'canonical')
     html = swap(html, /<meta property="og:url"[^>]*>/, `<meta property="og:url" content="${url}" />`, 'og:url')
