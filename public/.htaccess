@@ -1,7 +1,8 @@
-Options -MultiViews
+Options -MultiViews -Indexes
 ErrorDocument 404 /404.html
 RewriteEngine On
 
+# Folders never show a file list (-Indexes, 2026-12-17): /images/ answers 403.
 # 1. Real files and folders (/, /assets/*, /images/*, favicon, robots.txt,
 #    sitemap.xml, llms.txt) are served as they are.
 RewriteCond %{REQUEST_FILENAME} -f [OR]
