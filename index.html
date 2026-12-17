@@ -47,9 +47,10 @@
     <!-- MedicalBusiness schema (2026-10-16): upgraded from Organization
          with the confirmed practice address (owner ruling — address in
          contact/legal contexts + PostalAddress only; areaServed stays
-         statewide Massachusetts; no geo coordinates).
+         statewide Massachusetts; no geo coordinates, no openingHours — the
+         2026-10-16 ruling stands until Stivo lifts it).
          2026-12-16 GEO fix (owner rulings): address form "Building A,
-         Suite A3" to match Google; hours, provider, services and sameAs
+         Suite A3" to match Google; provider, services and sameAs
          added, each matching text visible on the site. -->
     <script type="application/ld+json">
       {
@@ -73,12 +74,6 @@
         "areaServed": {
           "@type": "State",
           "name": "Massachusetts"
-        },
-        "openingHoursSpecification": {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-          "opens": "09:00",
-          "closes": "18:00"
         },
         "founder": {
           "@type": "Person",
@@ -118,13 +113,13 @@
       (function () {
         var ok = { en: 1, fr: 1, es: 1 }, lang = null
         try { lang = localStorage.getItem('refynme-lang') } catch (e) {}
-        lang = lang ? lang.slice(0, 2).toLowerCase() : null
-        if (lang === 'ke') lang = 'en'
+        lang = lang ? lang.split('-')[0].toLowerCase() : null
+        if (lang === 'kea') lang = 'en'
         if (!ok[lang]) {
           lang = 'en'
-          var list = navigator.languages || [navigator.language || '']
+          var list = (navigator.languages || []).concat(navigator.language || [])
           for (var i = 0; i < list.length; i++) {
-            var b = String(list[i] || '').slice(0, 2).toLowerCase()
+            var b = String(list[i] || '').split('-')[0].toLowerCase()
             if (ok[b]) { lang = b; break }
           }
         }

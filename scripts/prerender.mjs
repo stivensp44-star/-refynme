@@ -43,7 +43,7 @@ const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g
 function swap(html, re, replacement, label) {
   const hits = html.match(new RegExp(re.source, 'g')) || []
   if (hits.length !== 1) throw new Error(`prerender: expected 1 ${label} in template, found ${hits.length}`)
-  return html.replace(re, replacement)
+  return html.replace(re, () => replacement) // function form: a '$' in page text is never read as a replace pattern
 }
 
 const visibleText = (html) => html.replace(/<(script|style|title)[^>]*>[\s\S]*?<\/\1>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()

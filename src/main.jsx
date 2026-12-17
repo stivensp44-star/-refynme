@@ -24,6 +24,7 @@ const app = (
    else gets a fresh render in their language, exactly as before. The
    inline script after #root in index.html already cleared the English
    markup for them before first paint, so no English flashes. */
+window.__rmGuard?.() // belt and braces: the guard is always off before React renders
 const root = document.getElementById('root')
 if (root.hasChildNodes() && i18n.resolvedLanguage === 'en') {
   hydrateRoot(root, app)

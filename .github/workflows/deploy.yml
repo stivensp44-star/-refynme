@@ -50,7 +50,7 @@ jobs:
           script: |
             set -e
             cd /home/u615309639/domains/refynme.com/public_html
-            rm -rf images assets
+            rm -rf images assets _p
 
       - name: Deploy dist to Hostinger via SCP
         uses: appleboy/scp-action@v0.1.7
