@@ -45,16 +45,40 @@ HOW PAGES ARE BUILT NOW (prerender):
 - New public files: robots.txt (all crawlers incl. AI bots), llms.txt.
 - JSON-LD: MedicalBusiness + founder, hasOfferCatalog (4 services),
   sameAs Instagram; FAQPage on home, built from HOME_FAQ in App.jsx.
-  openingHours deliberately NOT added (2026-10-16 ruling stands —
-  awaiting Stivo).
+  openingHoursSpecification Mon–Fri 09:00–18:00 (round-2 ruling 1 —
+  the 2026-10-16 "no openingHours" ruling is LIFTED).
 - Footers (both): IG link on the old .footer__social style + "Built by
   Stivens.io" after the copyright line.
 
-OPEN (owner): hero still has 3 h1s (Hero rule above — needs an explicit
-ruling to change); openingHours ruling; unique page <title>s; link
-styling for the FAQ "Contact page" link + credit (CSS-gated); FAQ FR/ES/
-KEA text; is "New office opening soon" still true; Privacy "last
-updated" date after the address change.
+ROUND-2 RULINGS (Stivo, 2026-12-16 — each is his instruction):
+1. openingHours: LIFTED the 2026-10-16 ban — Mon–Fri 9:00–18:00 in the
+   MedicalBusiness JSON-LD (same hours as the public Google profile).
+2. Hero: ONE h1. Lines 2 and 3 (and 1) are block spans inside it with the
+   same classes; screenshot diff 0 px at 390 and 1280. Hero rule updated.
+3. Unique <title> per page, ≤60 chars, no street address, no "free":
+   src/pageTitles.js, rendered by the shared Nav (React 19 hoists it);
+   articles set their own in Article.jsx (optional seoTitle frontmatter
+   for long titles). prerender FAILS on a missing, doubled or >60 title.
+4. Approved CSS: the FAQ "Contact page" link and the footer credit are
+   underlined (.aes-faq__a a / .footer__copy a, brand variables only).
+5. "New office opening soon" REMOVED everywhere (contact.locationNote ×4
+   locales, values only) — the practice already sees patients. "Now
+   accepting new patients" stays.
+6. Privacy Policy "Last updated: December 16, 2026".
+7. robots.txt: /images/results/ (patient before/after photos) disallowed
+   for GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot,
+   PerplexityBot, Google-Extended. Regular search crawlers unchanged.
+   Never add these photos to llms.txt or the sitemap.
+8. "Built by Stivens.io" stays English in every language.
+9. .plos/project.json deploy = "hostinger" (was wrongly "vercel").
+NOT NOW (separate, after go-live): desktop homepage layout shift (CLS
+~0.23, pre-existing); www → apex redirect (a Hostinger setting).
+STILL OPEN (owner): FAQ FR/ES/KEA text.
+QA NOTE: `vite preview` only mirrors .htaccess through the plugin in
+vite.config.js. A preview left running from BEFORE a config change (or
+started from another checkout) answers 200 for unknown URLs — on Windows
+`localhost` may hit an old IPv6 listener on the same port. Check
+`netstat -ano | grep :4173` if a 404 test looks wrong.
 
 ---
 
@@ -339,7 +363,8 @@ ATTORNEY:
       before/after medical-weight-loss advertising was NOT done pre-launch
       and remains open.
 OPERATOR (Stivo):
-  [ ] At move-in: GBP setup + map + remove "opening soon" status line
+  [~] At move-in: GBP setup + map + remove "opening soon" status line
+      (status line REMOVED 2026-12-16 on the GEO branch; GBP is set up)
   [ ] 1200×630 OG share card (og/twitter still the 147×52 nav logo)
   [ ] 2× nav logo export (retina softness at 64px)
   [ ] Footer unification (two implementations: App.jsx + PageShell.jsx
@@ -362,8 +387,8 @@ Medical aesthetics + weight loss practice website.
 Owner: Board-Certified Nurse Practitioner, Massachusetts.
 Entity: RefynMe Medical and Wellness, PLLC (Massachusetts).
 PRACTICE STATUS: LAUNCHED and operating. This website serves a LIVE
-practice. Office: 966 Park St, Building A, Suite A3, Stoughton, MA 02072 — under
-build-out, opening soon, appointment only. Concierge = the care style
+practice. Office: 966 Park St, Building A, Suite A3, Stoughton, MA 02072 — open
+and seeing patients, appointment only. Concierge = the care style
 (unhurried, personal, one provider), not address-withholding.
 (Owner ruling 2026-10-16 — supersedes the "no public street address
 by design" positioning.)
@@ -584,12 +609,14 @@ DO NOT add sections without explicit approval.
 CURRENT TEXT: "✦ NOW ACCEPTING NEW PATIENTS ✦" (interim, owner-set 2026-08-07;
 FR/ES owner-supplied, KEA machine DRAFT native-gated)
 - Practice status: LAUNCHED. Office: 966 Park St, Building A, Suite A3, Stoughton,
-  MA 02072 — under build-out, opening soon, appointment only. Concierge =
+  MA 02072 — open and seeing patients, appointment only (status line
+  "opening soon" removed 2026-12-16). Concierge =
   the care style (unhurried, personal, one provider), not
   address-withholding. (Owner ruling 2026-10-16; the old "Address
   provided upon booking" / "(address coming soon)" strings are RETIRED —
   Contact + footer + legal pages now carry the street address, with the
-  status line "New office opening soon. Visits by appointment only.")
+  status line "Visits by appointment only." — "New office opening soon."
+  was dropped 2026-12-16, round-2 ruling 5)
 - Per statewide positioning, banner text must not name any city/town/region
   (the address-exempt rule covers contact/legal contexts only — see GEO
   STRATEGY + Absolute Rule 8).
@@ -601,7 +628,9 @@ Mobile: 11px text
 - Background: espresso-dark, min-height 100vh
 - 2-column CSS grid 1fr/1fr, gap 60px, align-items center (original values)
 - Bottom: gradient fadeout to cream
-- Left: 3 staggered h1 elements — UNCHANGED (see left-column spec below)
+- Left: ONE h1 (.hero__h1) holding 3 staggered block spans with the
+  original .hero__heading classes + delays — owner ruling 2026-12-16
+  (was 3 h1 elements; looks identical, screenshot diff 0 px). Keep it ONE h1.
   Playfair clamp sizes, weight 700, italic gold middle line
 - Above the H1 (2026-12-12): service line (.hero__services, reuses
   .hero__location) — "Weight loss · Botox & fillers · Hormones & vitamins ·
@@ -1849,7 +1878,7 @@ CRITICAL (website):
   [x] Provider hero photo — REMOVED 2026-07-17 (hero redesigned to monogram panel; provider-hero.png deleted, og/twitter/JSON-LD images repointed to refynme-logo-gold.png — a proper 1200×630 OG card is a future asset)
 
 IMPORTANT:
-  [x] SEO meta tags — done & live 2026-06-16 (title, description, OG, Twitter, canonical, theme-color, MedicalBusiness JSON-LD in index.html; global only — no per-page meta yet)
+  [x] SEO meta tags — done & live 2026-06-16 (title, description, OG, Twitter, canonical, theme-color, MedicalBusiness JSON-LD in index.html; per-page title + description + canonical since the 2026-12-16 GEO branch — see STATUS block)
   [x] Google Analytics — GA4 wired & live 2026-06-16 (Measurement ID G-5Y6VK96Y1K in index.html)
   [~] Social handles — Instagram (instagram.com/refynmemedical) restored in
       both footers + JSON-LD sameAs on the GEO branch 2026-12-16 (owner
