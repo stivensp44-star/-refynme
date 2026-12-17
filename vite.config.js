@@ -4,7 +4,7 @@ import { existsSync, readFileSync } from 'node:fs'
 
 /* `vite preview` only: serve prerendered pages the way public/.htaccess
    does on Hostinger: real files as they are, /about and /about/ ->
-   dist/_p/about.html, anything else -> dist/404.html. */
+   dist/_p/about.html, anything else -> dist/404.html with status 404. */
 const prerenderedPages = {
   name: 'prerendered-pages-preview',
   configurePreviewServer(server) {
@@ -13,6 +13,7 @@ const prerenderedPages = {
       try { path = decodeURIComponent(req.url.split('?')[0]).replace(/\/+$/, '') } catch { return next() }
       if (!path || path.includes('..') || existsSync(`dist${path}`)) return next()
       if (existsSync(`dist/_p${path}.html`)) { req.url = `/_p${path}.html`; return next() }
+      res.statusCode = 404
       res.setHeader('Content-Type', 'text/html; charset=utf-8')
       res.end(readFileSync('dist/404.html'))
     })

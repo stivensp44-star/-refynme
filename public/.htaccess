@@ -1,7 +1,9 @@
 Options -MultiViews
+ErrorDocument 404 /404.html
 RewriteEngine On
 
-# 1. Real files and folders (/, /assets/*, /images/*, favicon) are served as they are.
+# 1. Real files and folders (/, /assets/*, /images/*, favicon, robots.txt,
+#    sitemap.xml, llms.txt) are served as they are.
 RewriteCond %{REQUEST_FILENAME} -f [OR]
 RewriteCond %{REQUEST_FILENAME} -d
 RewriteRule ^ - [L]
@@ -11,6 +13,6 @@ RewriteRule ^ - [L]
 RewriteCond %{DOCUMENT_ROOT}/_p/$1.html -f
 RewriteRule ^(.+?)/?$ /_p/$1.html [L]
 
-# 3. Anything else: the plain app shell, status 200, as before (its catch-all
-#    route sends the visitor to the homepage).
-RewriteRule ^ /404.html [L]
+# 3. Anything else is a real "not found": Apache answers status 404 with
+#    /404.html (the plain app shell, which still sends visitors to the
+#    homepage, as before).

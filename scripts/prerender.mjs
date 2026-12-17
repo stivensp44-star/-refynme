@@ -4,7 +4,8 @@
    index.html template so crawlers get the full text without JavaScript:
      /                 -> dist/index.html
      /<route>          -> dist/_p/<route>.html   (served by public/.htaccess)
-   It also writes dist/404.html (the plain app shell).
+   It also writes dist/404.html (the plain app shell, served with status
+   404 by public/.htaccess) and dist/sitemap.xml.
    Fails the build loudly if any page renders empty. */
 import { readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs'
 import { dirname, join } from 'node:path'
@@ -96,7 +97,11 @@ for (const page of PAGES) {
 
 
 // 404.html: the plain app shell (the app's catch-all sends visitors home).
-writeFileSync(join(DIST, '404.html'), swap(template, /<meta name="robots"[^>]*>/, '<meta name="robots" content="noindex" />', 'robots'))
+writeFileSync(join(DIST, '404.html'), swap(swap(template, /<meta name="robots"[^>]*>/, '<meta name="robots" content="noindex" />', 'robots'), /<link rel="canonical"[^>]*>/, '', 'canonical'))
+
+// sitemap.xml: every indexable page, https, one host (refynme.com).
+const urls = PAGES.filter((p) => !p.noindex).map((p) => `  <url><loc>${p.path === '/' ? `${SITE}/` : SITE + p.path}</loc></url>`)
+writeFileSync(join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`)
 
 rmSync(join(ROOT, 'dist-ssr'), { recursive: true, force: true })
-console.log(`prerender: ${PAGES.length} pages`)
+console.log(`prerender: ${PAGES.length} pages, 404.html, sitemap.xml (${urls.length} urls)`)
