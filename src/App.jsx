@@ -616,14 +616,19 @@ function Hero() {
               ))}
             </span>
           </p>
-          <h1 className="hero__heading" style={{ animationDelay: '0.1s' }}>
-            {t('home.hero.heading1')}
-          </h1>
-          <h1 className="hero__heading hero__heading--italic" style={{ animationDelay: '0.25s' }}>
-            <em>{t('home.hero.heading2')}</em>
-          </h1>
-          <h1 className="hero__heading" style={{ animationDelay: '0.4s' }}>
-            {t('home.hero.heading3')}
+          {/* ONE h1 (owner ruling 2026-12-16): the three lines are block spans
+              with the same classes and delays; the {' '} keeps words apart in
+              the page text crawlers and screen readers read. */}
+          <h1 className="hero__h1">
+            <span className="hero__heading" style={{ animationDelay: '0.1s' }}>
+              {t('home.hero.heading1')}
+            </span>{' '}
+            <span className="hero__heading hero__heading--italic" style={{ animationDelay: '0.25s' }}>
+              <em>{t('home.hero.heading2')}</em>
+            </span>{' '}
+            <span className="hero__heading" style={{ animationDelay: '0.4s' }}>
+              {t('home.hero.heading3')}
+            </span>
           </h1>
 
           <div className="hero__sub-wrap" style={{ animationDelay: '0.55s' }}>
@@ -976,7 +981,10 @@ function CtaFooter() {
               </span>
             </div>
             <p className="footer__tagline">Results you see. Confidence you own.</p>
-            {/* Social icons removed 2026-10-16 (dead "#" links) — restore when real profile URLs exist */}
+            {/* Instagram (owner-supplied 2026-12-16; the only social link) — reuses the existing .footer__social styles */}
+            <div className="footer__socials">
+              <a href="https://www.instagram.com/refynmemedical/" target="_blank" rel="noopener noreferrer" className="footer__social" aria-label="RefynMe on Instagram">IG</a>
+            </div>
           </div>
 
           <div className="footer__col">
@@ -1009,13 +1017,57 @@ function CtaFooter() {
         </div>
 
         <div className="footer__bar">
-          <p className="footer__copy">{t('footer.copyright')}</p>
+          <p className="footer__copy">{t('footer.copyright')} · Built by <a href="https://stivens.io" target="_blank" rel="noopener noreferrer">Stivens.io</a></p>
           <p className="footer__bar-tagline">
             <em>{t('footer.barTagline')}</em>
           </p>
         </div>
       </footer>
     </>
+  )
+}
+
+/* ── HOME FAQ (GEO fix 2026-12-16, owner rulings 3 + 5) ──────
+   ENGLISH ONLY: shown only when the active language is English and never
+   machine-translated (FR/ES/KEA to be supplied by Stivo). Geo-neutral
+   (Absolute Rule 8): says Massachusetts and points to Contact for the
+   address. scripts/prerender.mjs builds the FAQPage JSON-LD from this same
+   array, so the structured data always matches the visible words.
+   Reuses the Aesthetics FAQ classes — no new CSS. */
+export const HOME_FAQ = [
+  { q: 'What services does RefynMe offer?', a: 'Medical weight loss, aesthetic treatments (Botox and dermal fillers), hormone and vitamin therapy, and DOT medical exams.' },
+  { q: 'Who provides care at RefynMe?', a: 'Care is led by Mydwine Pierre Louis, NP, a board-certified Nurse Practitioner.' },
+  { q: 'Where is RefynMe located?', a: 'RefynMe is in Massachusetts. Visits are by appointment only. The office address is on the Contact page.', link: ['Contact page', '/contact'] },
+  { q: 'What are your hours?', a: 'Monday to Friday, 9am to 6pm.' },
+  { q: 'How do I book a visit?', a: 'Use any Book a Consultation button on this site to book online, or call 774-312-9806.' },
+]
+
+function HomeFaq() {
+  const { i18n } = useTranslation()
+  if (i18n.resolvedLanguage !== 'en') return null
+  return (
+    <section className="aes-faq">
+      <div className="aes-faq__inner">
+        <div className="aes-section-header">
+          <p className="label label--rose">Common questions</p>
+          <h2 className="aes-h2">Good to know before you book.</h2>
+        </div>
+        <div className="aes-faq__list">
+          {HOME_FAQ.map(({ q, a, link }) => {
+            const [before, after] = link ? a.split(link[0]) : [a]
+            return (
+              <div key={q} className="aes-faq__item">
+                <h3 className="aes-faq__q">{q}</h3>
+                <p className="aes-faq__a">
+                  {before}
+                  {link && <><Link to={link[1]} viewTransition>{link[0]}</Link>{after}</>}
+                </p>
+              </div>
+            )
+          })}
+        </div>
+      </div>
+    </section>
   )
 }
 
@@ -1030,6 +1082,7 @@ function Home() {
       <Trust />
       <ServicesPanels />
       <BrocktonSignal />
+      <HomeFaq />
       <CtaFooter />
     </>
   )

@@ -47,7 +47,12 @@
     <!-- MedicalBusiness schema (2026-10-16): upgraded from Organization
          with the confirmed practice address (owner ruling — address in
          contact/legal contexts + PostalAddress only; areaServed stays
-         statewide Massachusetts; no geo coordinates, no openingHours). -->
+         statewide Massachusetts; no geo coordinates. openingHours added
+         2026-12-16 — Stivo lifted the 2026-10-16 "no openingHours" ruling;
+         the same hours are public on the Google Business Profile).
+         2026-12-16 GEO fix (owner rulings): address form "Building A,
+         Suite A3" to match Google; provider, services and sameAs
+         added, each matching text visible on the site. -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -61,7 +66,7 @@
         "slogan": "Results you see. Confidence you own.",
         "address": {
           "@type": "PostalAddress",
-          "streetAddress": "966 Park St, Suite A-3",
+          "streetAddress": "966 Park St, Building A, Suite A3",
           "addressLocality": "Stoughton",
           "addressRegion": "MA",
           "postalCode": "02072",
@@ -70,7 +75,31 @@
         "areaServed": {
           "@type": "State",
           "name": "Massachusetts"
-        }
+        },
+        "founder": {
+          "@type": "Person",
+          "name": "Mydwine Pierre Louis",
+          "honorificSuffix": "NP",
+          "jobTitle": "Board-Certified Nurse Practitioner",
+          "url": "https://refynme.com/about"
+        },
+        "openingHoursSpecification": {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          "opens": "09:00",
+          "closes": "18:00"
+        },
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Our Services",
+          "itemListElement": [
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Medical Weight Loss", "url": "https://refynme.com/weight-loss" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Aesthetic Treatments", "url": "https://refynme.com/aesthetics" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Hormone & Vitamin Therapy", "url": "https://refynme.com/services/hormone-vitamin-therapy" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "DOT Medical Exams", "url": "https://refynme.com/services/dot-exams" } }
+          ]
+        },
+        "sameAs": ["https://www.instagram.com/refynmemedical/"]
       }
     </script>
 
@@ -82,9 +111,40 @@
       gtag('js', new Date());
       gtag('config', 'G-5Y6VK96Y1K');
     </script>
+    <!-- GEO fix (2026-12-16): #root ships English prerendered markup. A visitor
+         whose language resolves to fr/es (same order as src/i18n/config.js:
+         saved choice, then browser languages) must never see it: while the
+         page is parsed, a MutationObserver empties #root before any frame is
+         painted; src/main.jsx then renders fresh in their language. -->
+    <script>
+      (function () {
+        var ok = { en: 1, fr: 1, es: 1 }, lang = null
+        try { lang = localStorage.getItem('refynme-lang') } catch (e) {}
+        lang = lang ? lang.split('-')[0].toLowerCase() : null
+        if (lang === 'kea') lang = 'en'
+        if (!ok[lang]) {
+          lang = 'en'
+          var list = (navigator.languages || []).concat(navigator.language || [])
+          for (var i = 0; i < list.length; i++) {
+            var b = String(list[i] || '').split('-')[0].toLowerCase()
+            if (ok[b]) { lang = b; break }
+          }
+        }
+        if (lang === 'en' || !window.MutationObserver) return
+        var clear = function () { var r = document.getElementById('root'); if (r && r.firstChild) r.textContent = '' }
+        var mo = new MutationObserver(clear)
+        mo.observe(document.documentElement, { childList: true, subtree: true })
+        window.__rmGuard = function () { clear(); mo.disconnect() }
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <script>
+      /* GEO fix (2026-12-16): see the guard in <head>. Parsing of #root is
+         done: clear it one last time and stop watching, before React runs. */
+      if (window.__rmGuard) window.__rmGuard()
+    </script>
     <script type="module" src="/src/main.jsx"></script>
     <script defer src="https://stivens.io/embed/stivo.js" data-client="refynme"></script>
   </body>

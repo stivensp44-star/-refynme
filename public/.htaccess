@@ -1,5 +1,19 @@
-Options -MultiViews
+Options -MultiViews -Indexes
+ErrorDocument 404 /404.html
 RewriteEngine On
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^ /index.html [L]
+
+# Folders never show a file list (-Indexes, 2026-12-17): /images/ answers 403.
+# 1. Real files and folders (/, /assets/*, /images/*, favicon, robots.txt,
+#    sitemap.xml, llms.txt) are served as they are.
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# 2. Page routes (/about, /about/, /services/dot-exams, /blog/<slug>) are served
+#    from their prerendered file in /_p/, written by scripts/prerender.mjs at build.
+RewriteCond %{DOCUMENT_ROOT}/_p/$1.html -f
+RewriteRule ^(.+?)/?$ /_p/$1.html [L]
+
+# 3. Anything else is a real "not found": Apache answers status 404 with
+#    /404.html (the plain app shell, which still sends visitors to the
+#    homepage, as before).

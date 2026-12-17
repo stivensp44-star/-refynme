@@ -25,7 +25,10 @@ export function Footer() {
             </span>
           </div>
           <p className="footer__tagline">Results you see. Confidence you own.</p>
-          {/* Social icons removed 2026-10-16 (dead "#" links) — restore when real profile URLs exist */}
+          {/* Instagram (owner-supplied 2026-12-16; the only social link) — reuses the existing .footer__social styles */}
+          <div className="footer__socials">
+            <a href="https://www.instagram.com/refynmemedical/" target="_blank" rel="noopener noreferrer" className="footer__social" aria-label="RefynMe on Instagram">IG</a>
+          </div>
         </div>
 
         <div className="footer__col">
@@ -58,7 +61,7 @@ export function Footer() {
       </div>
 
       <div className="footer__bar">
-        <p className="footer__copy">{t('footer.copyright')}</p>
+        <p className="footer__copy">{t('footer.copyright')} · Built by <a href="https://stivens.io" target="_blank" rel="noopener noreferrer">Stivens.io</a></p>
         <p className="footer__bar-tagline">
           <em>{t('footer.barTagline')}</em>
         </p>
