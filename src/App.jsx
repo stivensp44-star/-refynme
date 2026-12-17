@@ -616,14 +616,19 @@ function Hero() {
               ))}
             </span>
           </p>
-          <h1 className="hero__heading" style={{ animationDelay: '0.1s' }}>
-            {t('home.hero.heading1')}
-          </h1>
-          <h1 className="hero__heading hero__heading--italic" style={{ animationDelay: '0.25s' }}>
-            <em>{t('home.hero.heading2')}</em>
-          </h1>
-          <h1 className="hero__heading" style={{ animationDelay: '0.4s' }}>
-            {t('home.hero.heading3')}
+          {/* ONE h1 (owner ruling 2026-12-16): the three lines are block spans
+              with the same classes and delays; the {' '} keeps words apart in
+              the page text crawlers and screen readers read. */}
+          <h1 className="hero__h1">
+            <span className="hero__heading" style={{ animationDelay: '0.1s' }}>
+              {t('home.hero.heading1')}
+            </span>{' '}
+            <span className="hero__heading hero__heading--italic" style={{ animationDelay: '0.25s' }}>
+              <em>{t('home.hero.heading2')}</em>
+            </span>{' '}
+            <span className="hero__heading" style={{ animationDelay: '0.4s' }}>
+              {t('home.hero.heading3')}
+            </span>
           </h1>
 
           <div className="hero__sub-wrap" style={{ animationDelay: '0.55s' }}>

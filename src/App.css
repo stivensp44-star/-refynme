@@ -4142,3 +4142,9 @@ p {
   .trust__years-card { max-width: 250px; padding: 18px 20px 16px; }
   .trust__cred { padding: 13px 0; font-size: 14px; }
 }
+
+/* ── Hero: one h1 (owner ruling 2026-12-16). The three heading lines are
+   now spans inside a single h1; display:block keeps each on its own line
+   exactly as the three h1s were. No new values. ── */
+.hero__h1 { margin: 0; }
+.hero__h1 > .hero__heading { display: block; }
