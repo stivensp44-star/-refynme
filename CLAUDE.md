@@ -4,7 +4,61 @@
 
 ---
 
-## STATUS @ 2026-12-12 — HERO FOG BOX (read first)
+## STATUS @ 2026-12-16 — GEO FIX (branch geo-crawlable, PR open, NOT merged)
+
+Brief: make refynme.com readable by search + AI crawlers. Owner (Stivo)
+rulings 2026-12-16: (1) CTA stays "Book a Consultation", never "free";
+CLAUDE.md wins over any brief. (2) Address form is now
+"966 Park St, Building A, Suite A3, Stoughton, MA 02072" (matches the
+grand-opening video + Google Business Profile). (3) Rule 8 stands: the
+homepage FAQ is geo-neutral (Massachusetts + link to Contact); llms.txt
+may carry the address under "Contact". (4) Instagram
+instagram.com/refynmemedical is the only social link (footers + sameAs).
+(5) The homepage FAQ ships ENGLISH ONLY and is hidden in FR/ES — never
+machine-translate it. GO-LIVE IS A SEPARATE PROMPT (after 2026-12-20).
+
+HOW PAGES ARE BUILT NOW (prerender):
+- `npm run build` = vite build → vite build --ssr src/entry-server.jsx
+  (→ dist-ssr, deleted afterwards) → node scripts/prerender.mjs.
+- prerender writes the English page HTML into dist/index.html (home) and
+  dist/_p/<route>.html (every other route), with per-route canonical,
+  og:url and meta description (≤150 chars, statewide, map in
+  prerender.mjs), plus dist/404.html (plain shell, noindex) and
+  dist/sitemap.xml. It FAILS the build if a page renders < 500 chars.
+- New route? Add it to App.jsx AND to PAGES in scripts/prerender.mjs (blog
+  articles are picked up automatically).
+- src/main.jsx: hydrateRoot when #root has markup AND the language is
+  English; otherwise clear + createRoot (the old behaviour).
+- index.html LANGUAGE GUARD (two inline scripts): a head script decides
+  the language like i18n/config.js (saved choice, then browser
+  languages); for fr/es a MutationObserver empties #root while the page
+  parses, so English never paints; the script after #root (and main.jsx)
+  switches it off before React runs. Measured: 0 English frames.
+- public/.htaccess: real files/folders as-is → /route and /route/ served
+  from /_p/route.html → anything else ErrorDocument 404 (/404.html; the
+  app's catch-all still sends visitors home).
+  ⚠ ROLLBACK: never restore the OLD .htaccess alone — its fallback serves
+  /index.html, which is now the prerendered HOME page, at every URL.
+  Roll back by reverting the merge commit on main (CI rebuilds).
+- deploy.yml prune step also clears _p/ (so removed pages disappear).
+- `vite preview` mirrors the .htaccess rules (plugin in vite.config.js).
+- New public files: robots.txt (all crawlers incl. AI bots), llms.txt.
+- JSON-LD: MedicalBusiness + founder, hasOfferCatalog (4 services),
+  sameAs Instagram; FAQPage on home, built from HOME_FAQ in App.jsx.
+  openingHours deliberately NOT added (2026-10-16 ruling stands —
+  awaiting Stivo).
+- Footers (both): IG link on the old .footer__social style + "Built by
+  Stivens.io" after the copyright line.
+
+OPEN (owner): hero still has 3 h1s (Hero rule above — needs an explicit
+ruling to change); openingHours ruling; unique page <title>s; link
+styling for the FAQ "Contact page" link + credit (CSS-gated); FAQ FR/ES/
+KEA text; is "New office opening soon" still true; Privacy "last
+updated" date after the address change.
+
+---
+
+## STATUS @ 2026-12-12 — HERO FOG BOX
 
 Branch staging-hero-fog-divider, owner (Stivo) approved go-live in chat
 2026-12-12 ("ok"). Additive on top of the frameless hero below.
@@ -308,7 +362,7 @@ Medical aesthetics + weight loss practice website.
 Owner: Board-Certified Nurse Practitioner, Massachusetts.
 Entity: RefynMe Medical and Wellness, PLLC (Massachusetts).
 PRACTICE STATUS: LAUNCHED and operating. This website serves a LIVE
-practice. Office: 966 Park St, Suite A-3, Stoughton, MA 02072 — under
+practice. Office: 966 Park St, Building A, Suite A3, Stoughton, MA 02072 — under
 build-out, opening soon, appointment only. Concierge = the care style
 (unhurried, personal, one provider), not address-withholding.
 (Owner ruling 2026-10-16 — supersedes the "no public street address
@@ -360,9 +414,10 @@ Primary CTA is 'Book a Consultation' — never use 'free' language anywhere on t
 - RISK: the prune (`rm -rf images assets`) runs BEFORE the SCP copy. If prune
   succeeds and SCP then fails, the live site serves no assets until a rerun
   completes. Hardening candidate: prune after a successful copy.
-- The SPA .htaccess rewrite answers 200 + index.html for ANY missing path.
-  To verify a server file exists or was deleted, check Content-Type
-  (text/html = not there), never just the status code.
+- [CHANGED by the GEO branch, live only after its merge] .htaccess now
+  answers a REAL 404 (body = /404.html) for a missing path. Until then
+  the old rule holds: 200 + index.html for ANY missing path — check
+  Content-Type (text/html = not there), never just the status code.
 
 ### WHITE-SCREEN PATTERN — relative asset base (FIXED 2026-07-11, keep '/')
 - Symptom: a NESTED route (/services/dot-exams, /blog/:slug) renders a blank
@@ -515,6 +570,7 @@ Nav scroll trigger:          >40px scrollY → var(--espresso) OPAQUE + blur(12p
 <Trust />
 <ServicesPanels />
 <BrocktonSignal />
+<HomeFaq />        (GEO branch 2026-12-16 — English only; see STATUS block)
 <CtaFooter />
 
 DO NOT reorder these.
@@ -527,7 +583,7 @@ DO NOT add sections without explicit approval.
 ### Banner
 CURRENT TEXT: "✦ NOW ACCEPTING NEW PATIENTS ✦" (interim, owner-set 2026-08-07;
 FR/ES owner-supplied, KEA machine DRAFT native-gated)
-- Practice status: LAUNCHED. Office: 966 Park St, Suite A-3, Stoughton,
+- Practice status: LAUNCHED. Office: 966 Park St, Building A, Suite A3, Stoughton,
   MA 02072 — under build-out, opening soon, appointment only. Concierge =
   the care style (unhurried, personal, one provider), not
   address-withholding. (Owner ruling 2026-10-16; the old "Address
@@ -832,7 +888,8 @@ Do not build out secondary pages without session instruction.
   Deep links work via existing public/.htaccess SPA rewrite.
 - SEO (Phase 1): per-article <title>/<meta description>/<link canonical>/OG tags rendered
   inside Article.jsx — React 19 hoists them into <head>. No react-helmet.
-  Phase 2 (NOT built): build-time prerender of /blog/* + sitemap.xml for social cards.
+  Phase 2: BUILT on the GEO branch (2026-12-16) — every route incl. /blog/* is
+  prerendered at build and listed in the generated sitemap.xml (see STATUS block).
 - Styles: .blog-*, .article*, .blog-prose in App.css (additive). All CTAs are rose
   (btn--rose) per the all-CTA-buttons-rose rule — no gold CTA.
 - Footer "Blog" link → /blog in both App.jsx and PageShell.jsx.
@@ -973,7 +1030,7 @@ Footers remain separate.
 
 ### Positioning (ADDRESS-EXEMPT amendment, owner ruling 2026-10-16 —
 ### this is NOT a local re-anchor)
-- The practice street address (966 Park St, Suite A-3, Stoughton, MA
+- The practice street address (966 Park St, Building A, Suite A3, Stoughton, MA
   02072) may appear ONLY in contact/legal contexts: footer contact
   column, Contact page info block, Privacy Policy, Terms, and the
   PostalAddress inside structured data. Marketing copy, headings, page
@@ -993,7 +1050,7 @@ Footers remain separate.
   to re-anchor locally. Do not draft, scaffold, or build without both.
 
 ### Google Business Profile
-- UNBLOCKED by the confirmed address (966 Park St, Suite A-3, Stoughton,
+- UNBLOCKED by the confirmed address (966 Park St, Building A, Suite A3, Stoughton,
   MA 02072) — DEFERRED until move-in (operator action, not a site edit;
   owner ruling 2026-10-16)
 
@@ -1794,7 +1851,9 @@ CRITICAL (website):
 IMPORTANT:
   [x] SEO meta tags — done & live 2026-06-16 (title, description, OG, Twitter, canonical, theme-color, MedicalBusiness JSON-LD in index.html; global only — no per-page meta yet)
   [x] Google Analytics — GA4 wired & live 2026-06-16 (Measurement ID G-5Y6VK96Y1K in index.html)
-  [ ] Social handles — replace href="#" with real URLs
+  [~] Social handles — Instagram (instagram.com/refynmemedical) restored in
+      both footers + JSON-LD sameAs on the GEO branch 2026-12-16 (owner
+      ruling 4: the only social link). TK/FB stay removed.
   [ ] 2× nav logo export (~400px wide, transparent, no ".com") — current asset
       is slightly soft on retina at 64px; drop-in swap when it arrives
   [x] About page — FINAL approved copy live 2026-07-11 (merge b6a22e5);
