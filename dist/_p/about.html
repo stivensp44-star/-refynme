@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Primary meta -->
+    
+    <meta name="description" content="Meet Mydwine Pierre Louis, NP, a board-certified Nurse Practitioner with twenty years in healthcare. Evidence first, education always." />
+    <meta name="theme-color" content="#2C1810" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://refynme.com/about" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="RefynMe Medical and Wellness, PLLC" />
+    <meta property="og:title" content="About Mydwine Pierre Louis, NP — RefynMe" />
+    <meta property="og:description" content="Meet Mydwine Pierre Louis, NP, a board-certified Nurse Practitioner with twenty years in healthcare. Evidence first, education always." />
+    <meta property="og:url" content="https://refynme.com/about" />
+    <meta property="og:image" content="https://refynme.com/images/refynme-logo-gold.png" />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="About Mydwine Pierre Louis, NP — RefynMe" />
+    <meta name="twitter:description" content="Meet Mydwine Pierre Louis, NP, a board-certified Nurse Practitioner with twenty years in healthcare. Evidence first, education always." />
+    <meta name="twitter:image" content="https://refynme.com/images/refynme-logo-gold.png" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500;1,700&family=DM+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- MedicalBusiness schema (2026-10-16): upgraded from Organization
+         with the confirmed practice address (owner ruling — address in
+         contact/legal contexts + PostalAddress only; areaServed stays
+         statewide Massachusetts; no geo coordinates. openingHours added
+         2026-12-16 — Stivo lifted the 2026-10-16 "no openingHours" ruling;
+         the same hours are public on the Google Business Profile).
+         2026-12-16 GEO fix (owner rulings): address form "Building A,
+         Suite A3" to match Google; provider, services and sameAs
+         added, each matching text visible on the site. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "MedicalBusiness",
+        "name": "RefynMe Medical and Wellness, PLLC",
+        "description": "Medical weight loss and aesthetic treatments delivered by a Board-Certified Nurse Practitioner in Massachusetts.",
+        "url": "https://refynme.com/",
+        "image": "https://refynme.com/images/refynme-logo-gold.png",
+        "telephone": "+1-774-312-9806",
+        "email": "refynmemedical@gmail.com",
+        "slogan": "Results you see. Confidence you own.",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "966 Park St, Building A, Suite A3",
+          "addressLocality": "Stoughton",
+          "addressRegion": "MA",
+          "postalCode": "02072",
+          "addressCountry": "US"
+        },
+        "areaServed": {
+          "@type": "State",
+          "name": "Massachusetts"
+        },
+        "founder": {
+          "@type": "Person",
+          "name": "Mydwine Pierre Louis",
+          "honorificSuffix": "NP",
+          "jobTitle": "Board-Certified Nurse Practitioner",
+          "url": "https://refynme.com/about"
+        },
+        "openingHoursSpecification": {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          "opens": "09:00",
+          "closes": "18:00"
+        },
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Our Services",
+          "itemListElement": [
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Medical Weight Loss", "url": "https://refynme.com/weight-loss" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Aesthetic Treatments", "url": "https://refynme.com/aesthetics" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Hormone & Vitamin Therapy", "url": "https://refynme.com/services/hormone-vitamin-therapy" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "DOT Medical Exams", "url": "https://refynme.com/services/dot-exams" } }
+          ]
+        },
+        "sameAs": ["https://www.instagram.com/refynmemedical/"]
+      }
+    </script>
+
+    <!-- Google Analytics (GA4) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-5Y6VK96Y1K"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-5Y6VK96Y1K');
+    </script>
+    <!-- GEO fix (2026-12-16): #root ships English prerendered markup. A visitor
+         whose language resolves to fr/es (same order as src/i18n/config.js:
+         saved choice, then browser languages) must never see it: while the
+         page is parsed, a MutationObserver empties #root before any frame is
+         painted; src/main.jsx then renders fresh in their language. -->
+    <script>
+      (function () {
+        var ok = { en: 1, fr: 1, es: 1 }, lang = null
+        try { lang = localStorage.getItem('refynme-lang') } catch (e) {}
+        lang = lang ? lang.split('-')[0].toLowerCase() : null
+        if (lang === 'kea') lang = 'en'
+        if (!ok[lang]) {
+          lang = 'en'
+          var list = (navigator.languages || []).concat(navigator.language || [])
+          for (var i = 0; i < list.length; i++) {
+            var b = String(list[i] || '').split('-')[0].toLowerCase()
+            if (ok[b]) { lang = b; break }
+          }
+        }
+        if (lang === 'en' || !window.MutationObserver) return
+        var clear = function () { var r = document.getElementById('root'); if (r && r.firstChild) r.textContent = '' }
+        var mo = new MutationObserver(clear)
+        mo.observe(document.documentElement, { childList: true, subtree: true })
+        window.__rmGuard = function () { clear(); mo.disconnect() }
+      })()
+    </script>
+    <script type="module" crossorigin src="/assets/index-Ds33wR_d.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-B_2ukIxw.css">
+  <link rel="preload" as="image" href="/images/refynme-logo-gold.png"/><title>About Mydwine Pierre Louis, NP — RefynMe</title></head>
+  <body>
+    <div id="root"><div class="about-page"><nav class="nav nav--no-banner"><div id="nav-overlay-menu" class="nav__overlay" aria-hidden="true"><ul class="nav__overlay-links"><li><a class="nav__overlay-link" href="/" data-discover="true">Home</a></li><li><a aria-current="page" class="nav__overlay-link is-active" href="/about" data-discover="true">About</a></li><li><a class="nav__overlay-link" href="/services" data-discover="true">Services</a></li><li><a class="nav__overlay-link" href="/weight-loss" data-discover="true">Weight Loss</a></li><li><a class="nav__overlay-link" href="/aesthetics" data-discover="true">Aesthetics</a></li><li><a class="nav__overlay-link" href="/services/dot-exams" data-discover="true">DOT Exams</a></li><li><a class="nav__overlay-link" href="/contact" data-discover="true">Contact</a></li></ul><span class="lang-switch__eyebrow">Language</span><div class="lang-switch lang-switch--overlay" role="group" aria-label="Language"><button type="button" class="lang-switch__pill lang-switch__pill--active" aria-pressed="true">English</button><button type="button" class="lang-switch__pill" aria-pressed="false">Français</button><button type="button" class="lang-switch__pill" aria-pressed="false">Español</button></div><a href="https://clientportal.zandahealth.com/clientportal/refynmemedicalaestheticsandwel/appointment-booking" target="_blank" rel="noopener noreferrer" class="btn btn--rose nav__overlay-book">Book Now</a></div><div class="nav__inner"><a class="nav__logo" href="/" data-discover="true"><img src="/images/refynme-logo-gold.png" alt="RefynMe Medical Aesthetics &amp; Wellness" class="nav-logo-img"/></a><ul class="nav__links"><li><a aria-current="page" class="nav__link is-active" href="/about" data-discover="true">About</a></li><li><a class="nav__link" href="/services" data-discover="true">Services</a></li><li><a class="nav__link" href="/weight-loss" data-discover="true">Weight Loss</a></li><li><a class="nav__link" href="/aesthetics" data-discover="true">Aesthetics</a></li><li><a class="nav__link" href="/services/dot-exams" data-discover="true">DOT Exams</a></li><li><a class="nav__link" href="/contact" data-discover="true">Contact</a></li></ul><div class="lang-dd"><button type="button" class="lang-dd__trigger" aria-haspopup="listbox" aria-expanded="false" aria-label="Language: English"><svg class="lang-dd__globe" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20"></path><path d="M12 2c2.8 2.7 4.2 6.1 4.2 10S14.8 19.3 12 22c-2.8-2.7-4.2-6.1-4.2-10S9.2 4.7 12 2z"></path></svg><span class="lang-dd__name">English</span><svg class="lang-dd__chevron" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 9l7 7 7-7"></path></svg></button></div><a href="https://clientportal.zandahealth.com/clientportal/refynmemedicalaestheticsandwel/appointment-booking" target="_blank" rel="noopener noreferrer" class="btn btn--rose btn--sm nav__book-desktop">Book Now</a><button class="nav__hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-overlay-menu">☰</button></div></nav><section class="about-section about-intro"><div class="about-section__inner"><div class="about-intro__grid"><picture class="about-photo-pic"><source srcSet="/images/provider-about-v2.webp" type="image/webp"/><img src="/images/provider-about-v2.jpg" width="525" height="640" alt="Mydwine Pierre Louis, NP, founder of RefynMe" loading="eager" fetchPriority="high" class="about-photo"/></picture><div class="about-intro__text"><h1 class="about-heading">The best care she ever gave started with an explanation.</h1><p class="about-body">Twenty years in healthcare teaches you what actually changes people. It&#x27;s rarely the prescription. It&#x27;s the moment a patient finally understands her own body — what the number means, why the medication works, what happens next. Mydwine has built her career on that moment.</p><p class="about-body">Since 2005, from the nursing floor to board-certified Nurse Practitioner, she&#x27;s practiced one way: evidence first, education always. Because a patient who understands her plan follows it. A patient who&#x27;s handed a plan she doesn&#x27;t understand abandons it in the parking lot.</p><p class="about-body">And somewhere in those two decades, she noticed what understanding does to a person. They sit differently. They ask better questions. They stop apologizing for being in the room.</p><p class="about-pull">That&#x27;s confidence. It was never separate from health. It&#x27;s what health looks like when it&#x27;s done properly.</p></div></div></div></section><section class="about-section about-section--alt"><div class="about-section__inner"><h2 class="about-heading">RefynMe is that philosophy, given an address.</h2><p class="about-body">Here, weight loss is not a handout and a hope. It&#x27;s medically supervised — GLP-1 therapy where it&#x27;s appropriate, labs that get read, follow-ups that actually follow up — and at every step you&#x27;ll know <em>why</em>: why this dose, why this pace, why your energy is returning along with your shape.</p><p class="about-body">Here, aesthetics is a clinical skill, not a sales pitch. Botox, Dysport, and dermal fillers placed by a provider who spent twenty years studying faces for what they reveal about health before she ever refined one. She&#x27;ll tell you what will work, what won&#x27;t, and what you don&#x27;t need — then you decide. You leave looking like yourself on your best day. That&#x27;s the standard.</p><p class="about-body">Underneath it all runs the discipline she&#x27;s never dropped: prevention. Bloodwork, screenings, straight answers — the quiet work that keeps small things small.</p><p class="about-body">And for the drivers who keep this region moving — she&#x27;s a certified NRCME examiner for DOT physicals. Efficient, exacting, and respectful of the fact that this exam is your paycheck.</p></div></section><section class="about-section"><div class="about-section__inner"><h2 class="about-heading">She built the practice she wanted to work in.</h2><p class="about-body">Mydwine opened RefynMe to practice the way she believes care should work: unhurried, explained, and built around the person in front of her. Not a volume model. Not a script. A practice where the reasoning behind every decision is something you leave understanding.</p><p class="about-body">The knowledge stays in the room with you. That&#x27;s the practice.</p></div></section><section class="about-cta-section"><div class="about-cta-inner"><p class="about-credline">Board-certified Nurse Practitioner · In healthcare since 2005 · NRCME-certified DOT examiner</p><a href="https://clientportal.zandahealth.com/clientportal/refynmemedicalaestheticsandwel/appointment-booking" target="_blank" rel="noopener noreferrer" class="btn btn--rose">Book a Consultation</a></div></section><footer class="footer"><div class="footer__grid"><div class="footer__col"><div class="footer__logo"><span class="footer__logo-mark">R</span><span class="footer__logo-text">Refyn<span class="footer__logo-gold">Me</span></span></div><p class="footer__tagline">Results you see. Confidence you own.</p><div class="footer__socials"><a href="https://www.instagram.com/refynmemedical/" target="_blank" rel="noopener noreferrer" class="footer__social" aria-label="RefynMe on Instagram">IG</a></div></div><div class="footer__col"><h4 class="footer__col-title">Services</h4><ul class="footer__nav"><li><a class="footer__nav-link" href="/weight-loss" data-discover="true">Medical Weight Loss</a></li><li><a class="footer__nav-link" href="/weight-loss" data-discover="true">GLP-1 Injections</a></li><li><a class="footer__nav-link" href="/aesthetics" data-discover="true">Botox</a></li><li><a class="footer__nav-link" href="/aesthetics" data-discover="true">Lip Enhancement</a></li><li><a class="footer__nav-link" href="/aesthetics" data-discover="true">Jawline Sculpting</a></li></ul></div><div class="footer__col"><h4 class="footer__col-title">Company</h4><ul class="footer__nav"><li><a class="footer__nav-link" href="/about" data-discover="true">About Us</a></li><li><a class="footer__nav-link" href="/about" data-discover="true">Our Provider</a></li><li><a class="footer__nav-link" href="/blog" data-discover="true">Blog</a></li><li><a class="footer__nav-link" href="/aesthetics#faq" data-discover="true">FAQ</a></li><li><a class="footer__nav-link" href="/privacy-policy" data-discover="true">Privacy Policy</a></li><li><a class="footer__nav-link" href="/terms" data-discover="true">Terms &amp; Conditions</a></li></ul></div><div class="footer__col"><h4 class="footer__col-title">Contact</h4><ul class="footer__nav footer__nav--contact"><li>966 Park St, Building A, Suite A3, Stoughton, MA 02072</li><li>774-312-9806</li><li>refynmemedical@gmail.com</li><li>Mon–Fri: 9am – 6pm</li></ul></div></div><div class="footer__bar"><p class="footer__copy">© 2026 RefynMe. All rights reserved.<!-- --> · Built by <a href="https://stivens.io" target="_blank" rel="noopener noreferrer">Stivens.io</a></p><p class="footer__bar-tagline"><em>Because you deserve care that gets you.</em></p></div></footer></div></div>
+    <script>
+      /* GEO fix (2026-12-16): see the guard in <head>. Parsing of #root is
+         done: clear it one last time and stop watching, before React runs. */
+      if (window.__rmGuard) window.__rmGuard()
+    </script>
+    <script defer src="https://stivens.io/embed/stivo.js" data-client="refynme"></script>
+  </body>
+</html>

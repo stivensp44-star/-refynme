@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Primary meta -->
+    <title>RefynMe — Medical Weight Loss & Aesthetics in Massachusetts</title>
+    <meta
+      name="description"
+      content="Board-Certified Nurse Practitioner in Massachusetts. Medical weight loss (GLP-1), Botox, and dermal fillers — personalized, evidence-based care close to home. Book a consultation."
+    />
+    <meta name="theme-color" content="#2C1810" />
+    
+    <link rel="canonical" href="https://refynme.com/book" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="RefynMe Medical and Wellness, PLLC" />
+    <meta property="og:title" content="RefynMe — Medical Weight Loss & Aesthetics in Massachusetts" />
+    <meta
+      property="og:description"
+      content="Board-Certified Nurse Practitioner in Massachusetts. Medical weight loss, Botox, and fillers — personalized, evidence-based care close to home."
+    />
+    <meta property="og:url" content="https://refynme.com/book" />
+    <meta property="og:image" content="https://refynme.com/images/refynme-logo-gold.png" />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="RefynMe — Medical Weight Loss & Aesthetics in Massachusetts" />
+    <meta
+      name="twitter:description"
+      content="Board-Certified Nurse Practitioner in Massachusetts. Medical weight loss, Botox, and fillers — personalized care close to home."
+    />
+    <meta name="twitter:image" content="https://refynme.com/images/refynme-logo-gold.png" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500;1,700&family=DM+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- MedicalBusiness schema (2026-10-16): upgraded from Organization
+         with the confirmed practice address (owner ruling — address in
+         contact/legal contexts + PostalAddress only; areaServed stays
+         statewide Massachusetts; no geo coordinates. openingHours added
+         2026-12-16 — Stivo lifted the 2026-10-16 "no openingHours" ruling;
+         the same hours are public on the Google Business Profile).
+         2026-12-16 GEO fix (owner rulings): address form "Building A,
+         Suite A3" to match Google; provider, services and sameAs
+         added, each matching text visible on the site. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "MedicalBusiness",
+        "name": "RefynMe Medical and Wellness, PLLC",
+        "description": "Medical weight loss and aesthetic treatments delivered by a Board-Certified Nurse Practitioner in Massachusetts.",
+        "url": "https://refynme.com/",
+        "image": "https://refynme.com/images/refynme-logo-gold.png",
+        "telephone": "+1-774-312-9806",
+        "email": "refynmemedical@gmail.com",
+        "slogan": "Results you see. Confidence you own.",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "966 Park St, Building A, Suite A3",
+          "addressLocality": "Stoughton",
+          "addressRegion": "MA",
+          "postalCode": "02072",
+          "addressCountry": "US"
+        },
+        "areaServed": {
+          "@type": "State",
+          "name": "Massachusetts"
+        },
+        "founder": {
+          "@type": "Person",
+          "name": "Mydwine Pierre Louis",
+          "honorificSuffix": "NP",
+          "jobTitle": "Board-Certified Nurse Practitioner",
+          "url": "https://refynme.com/about"
+        },
+        "openingHoursSpecification": {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          "opens": "09:00",
+          "closes": "18:00"
+        },
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Our Services",
+          "itemListElement": [
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Medical Weight Loss", "url": "https://refynme.com/weight-loss" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Aesthetic Treatments", "url": "https://refynme.com/aesthetics" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Hormone & Vitamin Therapy", "url": "https://refynme.com/services/hormone-vitamin-therapy" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "DOT Medical Exams", "url": "https://refynme.com/services/dot-exams" } }
+          ]
+        },
+        "sameAs": ["https://www.instagram.com/refynmemedical/"]
+      }
+    </script>
+
+    <!-- Google Analytics (GA4) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-5Y6VK96Y1K"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-5Y6VK96Y1K');
+    </script>
+    <!-- GEO fix (2026-12-16): #root ships English prerendered markup. A visitor
+         whose language resolves to fr/es (same order as src/i18n/config.js:
+         saved choice, then browser languages) must never see it: while the
+         page is parsed, a MutationObserver empties #root before any frame is
+         painted; src/main.jsx then renders fresh in their language. -->
+    <script>
+      (function () {
+        var ok = { en: 1, fr: 1, es: 1 }, lang = null
+        try { lang = localStorage.getItem('refynme-lang') } catch (e) {}
+        lang = lang ? lang.split('-')[0].toLowerCase() : null
+        if (lang === 'kea') lang = 'en'
+        if (!ok[lang]) {
+          lang = 'en'
+          var list = (navigator.languages || []).concat(navigator.language || [])
+          for (var i = 0; i < list.length; i++) {
+            var b = String(list[i] || '').split('-')[0].toLowerCase()
+            if (ok[b]) { lang = b; break }
+          }
+        }
+        if (lang === 'en' || !window.MutationObserver) return
+        var clear = function () { var r = document.getElementById('root'); if (r && r.firstChild) r.textContent = '' }
+        var mo = new MutationObserver(clear)
+        mo.observe(document.documentElement, { childList: true, subtree: true })
+        window.__rmGuard = function () { clear(); mo.disconnect() }
+      })()
+    </script>
+    <script type="module" crossorigin src="/assets/index-Ds33wR_d.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-B_2ukIxw.css">
+  <meta name="robots" content="noindex" /></head>
+  <body>
+    <div id="root"></div>
+    <script>
+      /* GEO fix (2026-12-16): see the guard in <head>. Parsing of #root is
+         done: clear it one last time and stop watching, before React runs. */
+      if (window.__rmGuard) window.__rmGuard()
+    </script>
+    <script defer src="https://stivens.io/embed/stivo.js" data-client="refynme"></script>
+  </body>
+</html>
