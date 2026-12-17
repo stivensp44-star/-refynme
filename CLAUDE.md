@@ -4,7 +4,48 @@
 
 ---
 
-## STATUS @ 2026-12-16 — GEO FIX (branch geo-crawlable, PR open, NOT merged)
+## STATUS @ 2026-12-17 — 🎉 GEO FIX IS LIVE (LiteSpeed-verified)
+
+Owner (Stivo) go-live prompt 2026-12-17. PR #4 merged with a merge commit:
+`f5884ea` (head 23befbd; CI dist commit `ed24e3a`). Deploy run 49957572429
+GREEN — every step incl. prune (now also _p), SCP and purge.
+ROLLBACK POINT (before the merge): main `d9d04e7`; last successful deploy
+run 49014519888 (2026-12-12; run 49565015117 on 2026-12-15 failed at the
+prune step with the known SSH :65002 i/o timeout and changed nothing).
+To roll back: `git revert -m 1 f5884ea`, push to main, let CI redeploy.
+NEVER restore the old .htaccess alone (see below).
+Last change before go-live (23befbd): `Options -MultiViews -Indexes` —
+folders never list their files.
+PLOS gates for 23befbd recorded in .plos/gates.json (git-ignored): QA
+(playwright-cli, 13 pages at 360+390, form intercepted) PASS; security
+(diff review, appsec-engineer) PASS, no findings. Gap: the security-audit
+skill's packet builder crashed ("{{FINDING}} is not a JSON part") — the
+skill's host method was used instead; fix the PLOS skill copy separately.
+
+LIVE VERIFY on LiteSpeed, minutes after the deploy (refynme.com AND
+www.refynme.com, identical results, 0 failures each):
+- 13 pages, with and without a trailing slash: 200, own <title>, one h1,
+  full text in the raw HTML (1,275–3,817 chars; was 0), own canonical.
+- /robots.txt + /llms.txt 200 text/plain; /sitemap.xml 200
+  application/xml, 13 URLs.
+- unknown URL, unknown blog slug, missing asset: 404. /images/,
+  /images/results/, /_p/: 403, no file list.
+- Browser, homepage 390 + 1280 (cache disabled): mounted, CSS + fonts,
+  44/44 images, no sideways scroll, 0 console errors, 0 HTTP errors.
+- 44 booking links on 13 pages → Zanda, new tab, noopener; /book → Zanda;
+  contact form → formspree.io/f/xkoaekjo, same 7 fields (intercepted);
+  GA4 G-5Y6VK96Y1K js + config (Google answered locally, no hits);
+  language switch desktop + phone OK; French: 0 English frames.
+- www.refynme.com serves the same site with 200 (no redirect); every
+  canonical points to https://refynme.com. A www→apex 301 is a Hostinger
+  setting — still open.
+STILL OPEN: desktop homepage layout shift (CLS ~0.22, pre-existing);
+www→apex redirect; FAQ FR/ES/KEA text; at 360px the banner text runs
+under the Book Now pill (pre-existing, same on the old live site).
+FIRST-TIME CHECK FOR EVERY FUTURE DEPLOY of a new page: add it to PAGES in
+scripts/prerender.mjs and to src/pageTitles.js, or it 404s on the server.
+
+## STATUS @ 2026-12-16 — GEO FIX (build record; LIVE since 2026-12-17, see above)
 
 Brief: make refynme.com readable by search + AI crawlers. Owner (Stivo)
 rulings 2026-12-16: (1) CTA stays "Book a Consultation", never "free";
@@ -439,10 +480,9 @@ Primary CTA is 'Book a Consultation' — never use 'free' language anywhere on t
 - RISK: the prune (`rm -rf images assets`) runs BEFORE the SCP copy. If prune
   succeeds and SCP then fails, the live site serves no assets until a rerun
   completes. Hardening candidate: prune after a successful copy.
-- [CHANGED by the GEO branch, live only after its merge] .htaccess now
-  answers a REAL 404 (body = /404.html) for a missing path. Until then
-  the old rule holds: 200 + index.html for ANY missing path — check
-  Content-Type (text/html = not there), never just the status code.
+- [LIVE since 2026-12-17] .htaccess answers a REAL 404 (body = /404.html)
+  for a missing path, and 403 for a folder. Check the status code. (Before
+  2026-12-17 it answered 200 + index.html for ANY missing path.)
 
 ### WHITE-SCREEN PATTERN — relative asset base (FIXED 2026-07-11, keep '/')
 - Symptom: a NESTED route (/services/dot-exams, /blog/:slug) renders a blank
