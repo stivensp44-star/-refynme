@@ -15,20 +15,22 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const DIST = join(ROOT, 'dist')
 const SITE = 'https://refynme.com'
 
-const { render, blogArticles } = await import(pathToFileURL(join(ROOT, 'dist-ssr', 'entry-server.js')).href)
+const { render, blogArticles, HOME_FAQ } = await import(pathToFileURL(join(ROOT, 'dist-ssr', 'entry-server.js')).href)
 
+// Per-page meta description: 150 characters or fewer, unique, statewide
+// (Absolute Rule 8 — no street address or town in meta).
 const PAGES = [
-  { path: '/' },
-  { path: '/about' },
-  { path: '/services' },
-  { path: '/weight-loss' },
-  { path: '/aesthetics' },
-  { path: '/contact' },
-  { path: '/services/dot-exams' },
-  { path: '/services/hormone-vitamin-therapy' },
-  { path: '/privacy-policy' },
-  { path: '/terms' },
-  { path: '/blog' },
+  { path: '/', description: 'Medical weight loss, Botox and fillers, hormone and vitamin therapy, and DOT exams with a board-certified Nurse Practitioner in Massachusetts.' },
+  { path: '/about', description: 'Meet Mydwine Pierre Louis, NP, a board-certified Nurse Practitioner with twenty years in healthcare. Evidence first, education always.' },
+  { path: '/services', description: 'Medical weight loss, Botox and dermal fillers, hormone and IV vitamin therapy, and DOT medical exams by a board-certified Nurse Practitioner.' },
+  { path: '/weight-loss', description: 'Medically supervised weight loss with GLP-1 injections, oral medications and dietary guidance, led by a board-certified Nurse Practitioner.' },
+  { path: '/aesthetics', description: 'Botox, Dysport and lip filler administered by a board-certified Nurse Practitioner in Massachusetts, customized to your anatomy and goals.' },
+  { path: '/contact', description: 'Contact RefynMe Medical and Wellness: call 774-312-9806 or send a message. Open Monday to Friday, 9am to 6pm. Visits by appointment only.' },
+  { path: '/services/dot-exams', description: 'DOT physical exams for commercial drivers, performed to FMCSA standards by a board-certified Nurse Practitioner in Massachusetts.' },
+  { path: '/services/hormone-vitamin-therapy', description: 'Customized IV vitamin therapy and hormone support from a board-certified Nurse Practitioner, shaped around your labs, symptoms and goals.' },
+  { path: '/privacy-policy', description: 'How the RefynMe Medical and Wellness website collects, uses and protects the information you share through the contact form.' },
+  { path: '/terms', description: 'The terms for using the RefynMe Medical and Wellness website, including consultations, pricing and the limits of online medical information.' },
+  { path: '/blog', description: 'Real conversations about weight, wellness and feeling like yourself again, from the RefynMe Medical and Wellness practice in Massachusetts.' },
   ...blogArticles.map((a) => ({ path: `/blog/${a.slug}`, description: a.description, article: true })),
   // /book only redirects to the Zanda booking page in the browser: keep it out of search.
   { path: '/book', noindex: true },
@@ -82,6 +84,11 @@ for (const page of PAGES) {
     }
   }
   if (page.noindex) hoisted += '<meta name="robots" content="noindex" />'
+  if (page.path === '/') {
+    // FAQPage JSON-LD from the same strings the homepage FAQ renders.
+    const faq = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: HOME_FAQ.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }
+    hoisted += `<script type="application/ld+json">${JSON.stringify(faq).replace(/</g, '\\u003c')}</script>`
+  }
   if (page.noindex) html = swap(html, /<meta name="robots"[^>]*>/, '', 'robots')
 
   html = swap(html, /<\/head>/, `${hoisted}</head>`, '</head>')

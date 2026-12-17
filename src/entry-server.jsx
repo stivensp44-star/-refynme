@@ -1,3 +1,5 @@
+/* eslint-disable react-refresh/only-export-components --
+   build-time server entry, never loaded by the dev server (no Fast Refresh). */
 /* Build-time prerender entry (GEO fix 2026-12-16). Used only by
    scripts/prerender.mjs at build time — never shipped to the browser.
    Renders each route in English so crawlers get the full text; the
@@ -10,10 +12,12 @@ import {
   createRoutesFromElements,
 } from 'react-router-dom'
 import i18n from './i18n/config.js'
-import { appRoutes } from './App.jsx'
+import { appRoutes, HOME_FAQ } from './App.jsx'
 import articles from './blog/articles'
 
 const handler = createStaticHandler(createRoutesFromElements(appRoutes))
+
+export { HOME_FAQ }
 
 export const blogArticles = articles.map(({ slug, title, description, date }) => ({ slug, title, description, date }))
 
