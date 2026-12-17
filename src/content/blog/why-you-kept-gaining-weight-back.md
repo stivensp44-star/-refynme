@@ -1,5 +1,6 @@
 ---
 title: "Why You Kept Gaining the Weight Back (It Was Never About Discipline)"
+seoTitle: "Why You Kept Gaining the Weight Back"
 slug: "why-you-kept-gaining-weight-back"
 description: "The weight came back and it felt worse than before. Here is the biology behind why — and what actually stops the cycle."
 date: "2026-06-23"

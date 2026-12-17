@@ -1,27 +1,35 @@
 # refynme.com - every crawler is welcome, including AI search and assistant crawlers.
+# AI crawlers skip the patient before/after photos (owner ruling 2026-12-16).
 
 User-agent: *
 Allow: /
 
 User-agent: GPTBot
 Allow: /
+Disallow: /images/results/
 
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /images/results/
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /images/results/
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /images/results/
 
 User-agent: Claude-SearchBot
 Allow: /
+Disallow: /images/results/
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /images/results/
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /images/results/
 
 Sitemap: https://refynme.com/sitemap.xml

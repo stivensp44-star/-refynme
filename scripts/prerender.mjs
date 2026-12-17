@@ -15,7 +15,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const DIST = join(ROOT, 'dist')
 const SITE = 'https://refynme.com'
 
-const { render, blogArticles, HOME_FAQ } = await import(pathToFileURL(join(ROOT, 'dist-ssr', 'entry-server.js')).href)
+const { render, blogArticles, HOME_FAQ, PAGE_TITLES } = await import(pathToFileURL(join(ROOT, 'dist-ssr', 'entry-server.js')).href)
 
 // Per-page meta description: 150 characters or fewer, unique, statewide
 // (Absolute Rule 8 — no street address or town in meta).
@@ -59,11 +59,20 @@ for (const page of PAGES) {
   let hoisted = lead ? lead[0] : ''
   body = body.slice(hoisted.length)
 
+  // Every page renders its own <title> (Nav.jsx / Article.jsx): drop the template's.
+  // (/book renders no page of its own: it keeps the template title.)
+  const titles = hoisted.match(/<title>[^<]*<\/title>/g) || []
+  if (!page.noindex) {
+    html = swap(html, /<title>[^<]*<\/title>/, '', 'title')
+    if (titles.length !== 1) throw new Error(`prerender: ${page.path} has ${titles.length} <title> tags`)
+    const plain = titles[0].slice(7, -8).replace(/&amp;/g, '&')
+    if (plain.length > 60) throw new Error(`prerender: ${page.path} title is ${plain.length} chars`)
+  }
+
   if (page.article) {
-    // Article.jsx already renders its own title/description/canonical/og tags:
+    // Article.jsx already renders its own description/canonical/og tags:
     // drop the site-wide ones so each appears once.
     for (const [re, label] of [
-      [/<title>[^<]*<\/title>/, 'title'],
       [/<meta\s+name="description"[^>]*>/, 'description'],
       [/<link rel="canonical"[^>]*>/, 'canonical'],
       [/<meta property="og:type"[^>]*>/, 'og:type'],
@@ -75,6 +84,11 @@ for (const page of PAGES) {
   } else {
     html = swap(html, /<link rel="canonical"[^>]*>/, `<link rel="canonical" href="${url}" />`, 'canonical')
     html = swap(html, /<meta property="og:url"[^>]*>/, `<meta property="og:url" content="${url}" />`, 'og:url')
+    if (!page.noindex) {
+      const t = esc(PAGE_TITLES[page.path])
+      html = swap(html, /<meta property="og:title"[^>]*>/, `<meta property="og:title" content="${t}" />`, 'og:title')
+      html = swap(html, /<meta name="twitter:title"[^>]*>/, `<meta name="twitter:title" content="${t}" />`, 'twitter:title')
+    }
     if (page.description) {
       if (page.description.length > 150) throw new Error(`prerender: ${page.path} description is ${page.description.length} chars`)
       const d = esc(page.description)

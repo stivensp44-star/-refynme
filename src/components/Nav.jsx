@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link, NavLink } from 'react-router-dom'
+import { Link, NavLink, useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import LanguageSwitcher from './LanguageSwitcher'
 import { ZANDA_BOOKING_URL } from '../bookingUrl'
+import { titleFor } from '../pageTitles'
 
 /* Active-page state (additive, 2026-10-16): NavLink appends is-active to the
    existing link classes; styling lives in App.css. `end` on / and /services
@@ -16,6 +17,7 @@ const navLinkClass = (base) => ({ isActive }) => `${base}${isActive ? ' is-activ
    (nav--no-banner: top 0, opaque espresso at rest). */
 export default function Nav({ banner = false }) {
   const { t } = useTranslation()
+  const pageTitle = titleFor(useLocation().pathname) // React 19 hoists <title> into <head>; articles set their own
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const hamburgerRef = useRef(null)
@@ -83,6 +85,7 @@ export default function Nav({ banner = false }) {
 
   return (
     <nav className={`nav${banner ? '' : ' nav--no-banner'}${scrolled ? ' nav--solid' : ''}`}>
+      {pageTitle && <title>{pageTitle}</title>}
       <div
         id="nav-overlay-menu"
         ref={overlayRef}

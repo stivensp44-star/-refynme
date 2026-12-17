@@ -47,8 +47,9 @@
     <!-- MedicalBusiness schema (2026-10-16): upgraded from Organization
          with the confirmed practice address (owner ruling — address in
          contact/legal contexts + PostalAddress only; areaServed stays
-         statewide Massachusetts; no geo coordinates, no openingHours — the
-         2026-10-16 ruling stands until Stivo lifts it).
+         statewide Massachusetts; no geo coordinates. openingHours added
+         2026-12-16 — Stivo lifted the 2026-10-16 "no openingHours" ruling;
+         the same hours are public on the Google Business Profile).
          2026-12-16 GEO fix (owner rulings): address form "Building A,
          Suite A3" to match Google; provider, services and sameAs
          added, each matching text visible on the site. -->
@@ -81,6 +82,12 @@
           "honorificSuffix": "NP",
           "jobTitle": "Board-Certified Nurse Practitioner",
           "url": "https://refynme.com/about"
+        },
+        "openingHoursSpecification": {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          "opens": "09:00",
+          "closes": "18:00"
         },
         "hasOfferCatalog": {
           "@type": "OfferCatalog",

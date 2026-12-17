@@ -33,7 +33,7 @@ export default function Article() {
   return (
     <div className="article-page">
       {/* Per-article metadata — React 19 hoists these into <head> */}
-      <title>{`${article.title} — RefynMe`}</title>
+      <title>{`${article.seoTitle || article.title} — RefynMe`}</title>
       <meta name="description" content={article.description} />
       <link rel="canonical" href={url} />
       <meta property="og:title" content={article.title} />

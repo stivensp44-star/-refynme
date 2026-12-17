@@ -18,6 +18,7 @@ import articles from './blog/articles'
 const handler = createStaticHandler(createRoutesFromElements(appRoutes))
 
 export { HOME_FAQ }
+export { PAGE_TITLES } from './pageTitles.js'
 
 export const blogArticles = articles.map(({ slug, title, description, date }) => ({ slug, title, description, date }))
 
