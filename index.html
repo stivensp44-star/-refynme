@@ -82,9 +82,40 @@
       gtag('js', new Date());
       gtag('config', 'G-5Y6VK96Y1K');
     </script>
+    <!-- GEO fix (2026-12-16): #root ships English prerendered markup. A visitor
+         whose language resolves to fr/es (same order as src/i18n/config.js:
+         saved choice, then browser languages) must never see it: while the
+         page is parsed, a MutationObserver empties #root before any frame is
+         painted; src/main.jsx then renders fresh in their language. -->
+    <script>
+      (function () {
+        var ok = { en: 1, fr: 1, es: 1 }, lang = null
+        try { lang = localStorage.getItem('refynme-lang') } catch (e) {}
+        lang = lang ? lang.slice(0, 2).toLowerCase() : null
+        if (lang === 'ke') lang = 'en'
+        if (!ok[lang]) {
+          lang = 'en'
+          var list = navigator.languages || [navigator.language || '']
+          for (var i = 0; i < list.length; i++) {
+            var b = String(list[i] || '').slice(0, 2).toLowerCase()
+            if (ok[b]) { lang = b; break }
+          }
+        }
+        if (lang === 'en' || !window.MutationObserver) return
+        var clear = function () { var r = document.getElementById('root'); if (r && r.firstChild) r.textContent = '' }
+        var mo = new MutationObserver(clear)
+        mo.observe(document.documentElement, { childList: true, subtree: true })
+        window.__rmGuard = function () { clear(); mo.disconnect() }
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <script>
+      /* GEO fix (2026-12-16): see the guard in <head>. Parsing of #root is
+         done: clear it one last time and stop watching, before React runs. */
+      if (window.__rmGuard) window.__rmGuard()
+    </script>
     <script type="module" src="/src/main.jsx"></script>
     <script defer src="https://stivens.io/embed/stivo.js" data-client="refynme"></script>
   </body>

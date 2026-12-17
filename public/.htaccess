@@ -1,5 +1,16 @@
 Options -MultiViews
 RewriteEngine On
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^ /index.html [L]
+
+# 1. Real files and folders (/, /assets/*, /images/*, favicon) are served as they are.
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# 2. Page routes (/about, /about/, /services/dot-exams, /blog/<slug>) are served
+#    from their prerendered file in /_p/, written by scripts/prerender.mjs at build.
+RewriteCond %{DOCUMENT_ROOT}/_p/$1.html -f
+RewriteRule ^(.+?)/?$ /_p/$1.html [L]
+
+# 3. Anything else: the plain app shell, status 200, as before (its catch-all
+#    route sends the visitor to the homepage).
+RewriteRule ^ /404.html [L]
