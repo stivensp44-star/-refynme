@@ -4169,3 +4169,38 @@ p {
 .footer__copy a:hover { text-decoration-thickness: 2px; }
 .aes-faq__a a:focus-visible,
 .footer__copy a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+/* ── Aesthetics: Botox treatment-room photos (owner-supplied 2026-12-24).
+   Four 3:4 photos under the treatment cards; 2 x 2 on phones. ── */
+.aes-shots {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.aes-shots__title {
+  font-family: var(--font-serif);
+  font-size: clamp(22px, 2.4vw, 30px);
+  font-weight: 700;
+  color: var(--espresso-dark);
+  line-height: 1.2;
+  margin: 0;
+}
+.aes-shots__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+.aes-shots__photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border: 1px solid rgba(44, 24, 16, 0.1);
+}
+@media (max-width: 768px) {
+  .aes-shots__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+}

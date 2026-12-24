@@ -4,6 +4,24 @@
 
 ---
 
+## STATUS @ 2026-12-24 — BOTOX PHOTOS (approved by Stivo in chat 2026-12-24, "Please do"; merged to main)
+
+Stivo sent 4 treatment-room photos "for the Botox section". Placed on
+/aesthetics under the treatment cards (.aes-shots, CSS at the end of
+App.css; 4 across, 2 x 2 on phones; heading reuses the existing
+aesthetics.treatments.botox.* strings, no new keys). NOT on Home (no photo
+of Mydwine there). Files public/images/aesthetics/botox-room-1..4 (720x960
+webp + jpg); originals in assets-source/botox-2026-12-24/.
+PHOTO RELEASE: Stivo in chat 2026-12-24: "We are approved to use the
+photos" (owner's statement for both patients; the release itself is kept
+by the practice, not in this repo).
+Rule 18: photos 3-4 had a fashion brand's name/logos on the patient's
+jacket: painted out (retouched copies in assets-source/botox-2026-12-24/,
+jacket only, nothing else changed). Photo 4 keeps the black block over the
+eyes as supplied.
+
+---
+
 ## STATUS @ 2026-12-24 — SECURITY UPDATE (approved by Stivo in chat 2026-12-24, "please do"; merged to main)
 
 react-router-dom 7.15.1 -> 7.18.8 plus `npm audit fix` on the build tools
