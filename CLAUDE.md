@@ -44,7 +44,7 @@ full stop. FR/ES are drafts: add to the native review.
 (8) Hormones link shows in the row from 1400px (EN) / 1720px (FR, ES), below
 that in the Services dropdown. 1080/1081 pair unchanged.
 
-MEASURED (lab, local): Lighthouse mobile 95-99, desktop 100; accessibility,
+MEASURED (lab, local): Lighthouse mobile 94-99, desktop 100; accessibility,
 best practices, SEO 100; LCP 2.0 s / 0.7 s; CLS 0. Chrome + WebKit engines.
 OPEN: [ ] Stivo: approve + merge  [ ] Mydwine: colours + new look
   [ ] real iPhone check  [ ] Mydou position on the live page after deploy
