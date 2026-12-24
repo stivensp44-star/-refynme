@@ -4,6 +4,21 @@
 
 ---
 
+## STATUS @ 2026-12-24 — BOTOX PHOTOS (branch staging-botox-photos, NOT merged)
+
+Stivo sent 4 treatment-room photos "for the Botox section". Placed on
+/aesthetics under the treatment cards (.aes-shots, CSS at the end of
+App.css; 4 across, 2 x 2 on phones; heading reuses the existing
+aesthetics.treatments.botox.* strings, no new keys). NOT on Home (no photo
+of Mydwine there). Files public/images/aesthetics/botox-room-1..4 (720x960
+webp + jpg); originals in assets-source/botox-2026-12-24/.
+BEFORE GO-LIVE (owner): signed patient photo release on file for BOTH
+patients (photos 1-2 show part of a face; 3-4 have black cover marks).
+Rule 18: photos 3-4 show a fashion brand's name/logos on the patient's
+jacket; photo 4 also has a rough black block over the eyes.
+
+---
+
 ## STATUS @ 2026-12-24 — SECURITY UPDATE (approved by Stivo in chat 2026-12-24, "please do"; merged to main)
 
 react-router-dom 7.15.1 -> 7.18.8 plus `npm audit fix` on the build tools

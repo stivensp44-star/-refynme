@@ -6,6 +6,14 @@ import { ZANDA_BOOKING_URL } from '../bookingUrl'
 
 const TREATMENT_KEYS = ['botox', 'lip', 'consult']
 const FAQ_KEYS = ['hurt', 'time', 'results', 'consult']
+/* Real treatment-room photos supplied by the owner 2026-12-24. Alt text is
+   hardcoded English (never-extract rule). */
+const BOTOX_SHOTS = [
+  'Injection treatment near the brow at RefynMe',
+  'Close view of an injection treatment at RefynMe',
+  'Injection treatment beside the eye at RefynMe',
+  'Marking the treatment area before an injection at RefynMe',
+]
 
 export default function Aesthetics() {
   const { t } = useTranslation()
@@ -94,6 +102,28 @@ export default function Aesthetics() {
                 </div>
               </div>
             ))}
+          </div>
+          <div className="aes-shots">
+            <div className="aes-shots__head">
+              <span className="aes-card__tag">{t('aesthetics.treatments.botox.tag')}</span>
+              <h3 className="aes-shots__title">{t('aesthetics.treatments.botox.title')}</h3>
+            </div>
+            <div className="aes-shots__grid">
+              {BOTOX_SHOTS.map((alt, i) => (
+                <picture key={alt}>
+                  <source srcSet={`/images/aesthetics/botox-room-${i + 1}.webp`} type="image/webp" />
+                  <img
+                    src={`/images/aesthetics/botox-room-${i + 1}.jpg`}
+                    alt={alt}
+                    width="720"
+                    height="960"
+                    loading="lazy"
+                    decoding="async"
+                    className="aes-shots__photo"
+                  />
+                </picture>
+              ))}
+            </div>
           </div>
         </div>
       </section>
