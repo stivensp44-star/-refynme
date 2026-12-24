@@ -33,8 +33,10 @@ release, FAQ English only, logo file untouched.
 
 DECISIONS: (1) water no longer moves (brief: no fake moving water): still
 photo, very slow zoom, soft mist. (2) R still assembles / separates on
-scroll. (3) Aesthetics picture = close crop of the waterfall: both treatment
-photos show Mydwine + a needle. (4) Phones: Book Now in the header.
+scroll. (3) Aesthetics has NO
+picture (Stivo 2026-12-24, after go-live: the waterfall crop was confusing
+next to Weight Loss; both treatment photos show Mydwine + a needle). On
+phones each service opens with its name, then the picture. (4) Phones: Book Now in the header.
 (5) Fonts self-hosted in public/fonts (same two families; no Google call).
 (6) New pictures in public/images/home/ are crops of the same CC0 original.
 (7) New strings: nav.hormones, home.signal.value1-4, home.cta.call,

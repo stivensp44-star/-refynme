@@ -238,19 +238,27 @@ function Trust() {
 }
 
 /* ── SERVICES: two editorial rows, then the rest of the service list ── */
-function ServiceRow({ panel, to, children, flip }) {
+/* With a picture: picture + copy side by side. Without one (Aesthetics,
+   owner 2026-12-24): heading left, details right. On phones the service name
+   always comes first, so a picture can't be read as the previous service's. */
+function ServiceRow({ panel, to, children }) {
   const { t } = useTranslation()
   const ref = useReveal()
   const k = (key) => t(`home.services.${panel}.${key}`)
   return (
-    <article className={`h-service${flip ? ' h-service--flip' : ''}`} ref={ref}>
-      <figure className="h-service__figure">
-        <div className="h-service__frame">{children}</div>
-        <figcaption>{k('badge')}</figcaption>
-      </figure>
-      <div className="h-service__copy">
+    <article className={`h-service${children ? '' : ' h-service--text'}`} ref={ref}>
+      <div className="h-service__head">
         <p className="h-service__num">{k('label')}</p>
         <h3 className="h-service__title">{k('heading1')}<br />{k('heading2')}</h3>
+        {!children && <p className="h-service__note">{k('badge')}</p>}
+      </div>
+      {children && (
+        <figure className="h-service__figure">
+          <div className="h-service__frame">{children}</div>
+          <figcaption className="h-service__note">{k('badge')}</figcaption>
+        </figure>
+      )}
+      <div className="h-service__copy">
         <p className="h-text">{k('body')}</p>
         <ul className="h-service__list">
           {['tag1', 'tag2', 'tag3', 'tag4'].map((key) => <li key={key}>{k(key)}</li>)}
@@ -287,11 +295,10 @@ function ServicesPanels() {
           </picture>
         </ServiceRow>
 
-        {/* No before/after photo, no faces, no needles (owner brief + standing
-            policy): a close detail of the waterfall instead. */}
-        <ServiceRow panel="panel2" to="/aesthetics" flip>
-          <Scenery name="falls-close-v1" widths={[640, 1200]} size={[1200, 815]} sizes="(max-width: 900px) 100vw, 620px" />
-        </ServiceRow>
+        {/* No picture here (owner 2026-12-24: the waterfall crop was confusing next
+            to Weight Loss). A future one needs: no faces, needles or before/after
+            without a signed release, and no photo of Mydwine on Home. */}
+        <ServiceRow panel="panel2" to="/aesthetics" />
 
         <div className="h-more" ref={ref}>
           <h3 className="h-more__title">{t('home.services.moreLabel')}</h3>
