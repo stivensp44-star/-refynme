@@ -4,11 +4,10 @@
 
 ---
 
-## STATUS @ 2026-12-24 — FULL HOME PAGE REDESIGN (branch staging-hero-mockup, NOT merged)
+## STATUS @ 2026-12-24 — FULL HOME PAGE REDESIGN (approved by Stivo in chat 2026-12-24, "Reviewed and Approved"; merged to main)
 
 Owner brief (Stivo, 2026-12-24): "Complete premium landing page redesign",
-home page only, waterfall mockup as the visual direction, NO deploy without
-his approval. This block REPLACES, for the home page: the hero blocks of
+home page only, waterfall mockup as the visual direction. This block REPLACES, for the home page: the hero blocks of
 2026-12-08 to 12-12, "Component-specific rules", "SECTION RULES" looks, and
 the first 2026-12-24 hero attempt (bright gold, traced wordmark: gone).
 Copy, links, order, i18n, FAQ schema, booking and Mydou are unchanged.
@@ -46,7 +45,7 @@ that in the Services dropdown. 1080/1081 pair unchanged.
 
 MEASURED (lab, local): Lighthouse mobile 94-99, desktop 100; accessibility,
 best practices, SEO 100; LCP 2.0 s / 0.7 s; CLS 0. Chrome + WebKit engines.
-OPEN: [ ] Stivo: approve + merge  [ ] Mydwine: colours + new look
+OPEN: [x] Stivo: approve + merge
   [ ] real iPhone check  [ ] Mydou position on the live page after deploy
   [ ] FR/ES review of the new strings  [ ] react-router update (npm audit)
 
