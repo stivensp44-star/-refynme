@@ -162,3 +162,32 @@ img {
   66%  { transform: rotate(-10deg); }
   100% { transform: rotate(-18deg); }
 }
+
+/* Weight-loss page only (src/pages/weight-loss.css). The portrait is never
+   bent or stretched: the whole photo moves as one (camera), and the light
+   layers sit on top of it. */
+@keyframes wlPush {
+  from { transform: scale(1); }
+  to { transform: scale(1.07); }
+}
+@keyframes wlDrift {
+  from { transform: scale(1.07); }
+  to { transform: scale(1.12) translate3d(-0.6%, 0, 0); }
+}
+@keyframes wlRay {
+  0%, 100% { opacity: .12; transform: skewX(-22deg) translateX(-10%); }
+  50% { opacity: .8; transform: skewX(-22deg) translateX(8%); }
+}
+@keyframes wlGlow {
+  0%, 100% { opacity: .2; }
+  50% { opacity: .85; }
+}
+@keyframes wlSheen {
+  0% { transform: translateY(260%); opacity: 0; }
+  18%, 80% { opacity: 1; }
+  100% { transform: translateY(-120%); opacity: 0; }
+}
+@keyframes wlRise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
