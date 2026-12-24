@@ -127,8 +127,13 @@
 /* ── hero ── --u is one hundredth of the picture's width, held to the
    screen's height too, so the whole composition scales as one. */
 .h-hero { --u: min(1vw, 1.777svh); position: relative; isolation: isolate; overflow: hidden; background: var(--ink); }
-.h-hero__photo { position: absolute; inset: 30px 0 0; z-index: -3; }
-.h-hero__photo img { width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 88% 0%; filter: saturate(1.2) brightness(1.06); transform-origin: 80% 30%; animation: h-breathe 28s ease-in-out infinite alternate; }
+/* the grade and the slow zoom sit on the <picture>, so the photo and the
+   flowing-water layer inside it move as one picture */
+.h-hero__photo { position: absolute; inset: 30px 0 0; z-index: -3; filter: saturate(1.2) brightness(1.06); transform-origin: 80% 30%; animation: h-breathe 28s ease-in-out infinite alternate; }
+.h-hero__photo img { width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 88% 0%; }
+/* flowing water (Water.jsx): covers its photo exactly; shown only once it has drawn */
+.h-water { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.9s ease; pointer-events: none; }
+[data-water='on'] > .h-water { opacity: 1; }
 .h-hero__shade {
   position: absolute;
   inset: 0;
@@ -143,7 +148,7 @@
 .h-hero__mist { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
 .h-hero__mist span { position: absolute; left: 56%; bottom: 4%; width: 34%; height: 30%; background: radial-gradient(closest-side, rgba(252, 248, 241, 0.42), rgba(252, 248, 241, 0.16) 55%, transparent); animation: h-mist 24s ease-in-out infinite alternate; }
 .h-hero__mist span + span { left: 68%; bottom: 0; width: 40%; height: 26%; opacity: 0.7; animation-duration: 31s; animation-delay: -12s; }
-.h-hero[data-paused] .h-hero__mist span, .h-hero[data-paused] .h-hero__photo img { animation-play-state: paused; }
+.h-hero[data-paused] .h-hero__mist span, .h-hero[data-paused] .h-hero__photo { animation-play-state: paused; }
 
 .h-hero__inner {
   position: relative;
