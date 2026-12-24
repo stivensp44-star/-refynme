@@ -4,6 +4,16 @@
 
 ---
 
+## STATUS @ 2026-12-24 — SECURITY UPDATE (approved by Stivo in chat 2026-12-24, "please do"; merged to main)
+
+react-router-dom 7.15.1 -> 7.18.8 plus `npm audit fix` on the build tools
+(vite 8.0.14 -> 8.4.6, eslint, postcss; same major versions). npm audit: 0
+open. Built pages + CSS byte-identical to main; 15 link targets, history,
+FAQ jump, /book, unknown URLs, French, page transition behave the same in
+Chrome and WebKit engines.
+
+---
+
 ## STATUS @ 2026-12-24 — FULL HOME PAGE REDESIGN (approved by Stivo in chat 2026-12-24, "Reviewed and Approved"; merged to main)
 
 Owner brief (Stivo, 2026-12-24): "Complete premium landing page redesign",
@@ -54,7 +64,7 @@ MEASURED (lab, local): Lighthouse mobile 94-99, desktop 100; accessibility,
 best practices, SEO 100; LCP 2.0 s / 0.7 s; CLS 0. Chrome + WebKit engines.
 OPEN: [x] Stivo: approve + merge
   [ ] real iPhone check  [ ] Mydou position on the live page after deploy
-  [ ] FR/ES review of the new strings  [ ] react-router update (npm audit)
+  [ ] FR/ES review of the new strings
 
 ---
 
