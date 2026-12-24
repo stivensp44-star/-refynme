@@ -73,17 +73,25 @@ void main(){
   float sat = max(base.r, max(base.g, base.b)) - min(base.r, min(base.g, base.b));
   float water = band * smoothstep(.36, .62, lum) * (1. - smoothstep(.2, .45, sat));
 
-  // strands sliding down: sample the photo a little upstream, by an
-  // amount that streams downward over time
+  // The photo is a long exposure: the water in it is smooth silk, so
+  // shifting it alone shows almost nothing. The movement the eye reads is
+  // painted in: thin strands and heavier curtains of light and shade that
+  // travel down the fall, speeding up as they drop (g: gravity's sqrt).
   float t = uTime;
-  float s1 = fbm(vec2(u * 5., v * 6. - t * 1.5));
-  float s2 = fbm(vec2(u * 12. + 3., v * 11. - t * 2.3));
-  float flow = (s1 - .5) * .039 + (s2 - .5) * .016;
+  float g = sqrt(max(v, 0.) + .04);
+  float clumps  = fbm(vec2(u * 7. + 7., g * 10. - t * 5.));          // bodies of water dropping: top to bottom in about 2 s
+  float strands = fbm(vec2(u * 16., g * 5. - t * 2.2));              // fine threads
+  float beads   = fbm(vec2(u * 30. + 2., g * 26. - t * 9.));         // quick sparkle
+  float flow = (clumps - .5) * .06 + (strands - .5) * .03;
   vec3 col = texture2D(uTex, clamp(q - (uLine.zw - uLine.xy) * flow * water, 0., 1.)).rgb;
-  col += water * (pow(s2, 3.) * .3 - .045);                        // light catching the moving strands
+  float shade = (clumps - .5) * .95 * (.55 + .9 * strands) + (strands - .5) * .35;
+  col *= 1. + water * shade;
+  col += water * (pow(clumps, 3.) * strands * .7 + pow(beads, 4.) * .45);   // light catching the falling water
   // churn where the fall meets the pool (bright foam only; the dark pool stays calm)
   float foam = churn * smoothstep(.2, .55, lum);
-  col += foam * (fbm(vec2(pd.x * 4. - t * .5, pd.y * 4. + t * .9)) - .45) * .18;
+  float boil = fbm(vec2(pd.x * 4. - t * .7, pd.y * 4. + t * 1.2)) - .45;
+  col *= 1. + foam * boil * .9;
+  col += foam * max(boil, 0.) * .22;
 
   float a = clamp(max(water, foam) * 4., 0., 1.);                  // see-through wherever it is not water
   gl_FragColor = vec4(clamp(col, 0., 1.) * a, a);

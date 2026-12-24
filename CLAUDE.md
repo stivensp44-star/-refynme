@@ -18,6 +18,15 @@ motion, without WebGL, on a failed texture or a lost context.
 FALLS in Water.jsx holds where the fall is in each crop (wide, phone,
 pool): change a photo, re-measure them. The hero's grade + slow zoom moved
 from the <img> to .h-hero__photo so photo and water move as one.
+VISIBILITY (Stivo 2026-12-24: "I have not seen the real animation"): the
+first version only shifted the photo's pixels; the photo is a long
+exposure (smooth silk), so that showed almost nothing (<1% of pixels
+changed by >12/255 in 1/8 s). The movement is now PAINTED IN: bodies of
+light and shade dropping top to bottom in about 2 s, fine threads, sparkle
+(clumps / strands / beads in the shader). Measured on the hero: ~9-13% of
+the crop around the fall changes by >12/255 in 1/8 s. Do not go back to
+displacement alone. The closing section's photo sits under a dark overlay
+(text contrast), so its movement is fainter, most of all on phones.
 Checked: motion stays inside the fall at 1440 + 390, top and bottom; no
 errors / sideways scroll 320-1920, FR, ES, WebKit engine; reduced motion and
 no-WebGL keep the still. Lab speed (phone profile, SOFTWARE graphics, so
