@@ -10,6 +10,7 @@ import Nav from '../components/Nav'
 import { ZANDA_BOOKING_URL } from '../bookingUrl'
 import { HERO_SHARDS } from './shards'
 import { HOME_FAQ } from './faq'
+import Water from './Water'
 
 const PHONE = '774-312-9806'
 const PHONE_HREF = 'tel:+17743129806'
@@ -37,13 +38,14 @@ function useReveal() {
 
 /* A crop of the site's own waterfall photo (public/images/home/, cut from
    assets-source/seljalandsfoss-unsplash-cc0.jpg). */
-function Scenery({ name, widths, size, className, sizes = '100vw' }) {
+function Scenery({ name, widths, size, className, sizes = '100vw', water = false }) {
   const set = (ext) => widths.map((w) => `/images/home/${name}-${w}.${ext} ${w}w`).join(', ')
   return (
     <picture className={className}>
       <source type="image/avif" srcSet={set('avif')} sizes={sizes} />
       <source type="image/webp" srcSet={set('webp')} sizes={sizes} />
       <img src={`/images/home/${name}-${widths.at(-1)}.jpg`} alt="" width={size[0]} height={size[1]} loading="lazy" decoding="async" />
+      {water && <Water />}
     </picture>
   )
 }
@@ -78,7 +80,8 @@ function Hero() {
   const markRef = useRef(null)
   const wrapRef = useRef(null)
 
-  /* Off screen, the drifting mist and the slow zoom stop. */
+  /* Off screen, the drifting mist and the slow zoom stop (the water layer
+     stops itself). */
   useEffect(() => {
     const el = wrapRef.current
     const io = new IntersectionObserver(([en]) => { el.toggleAttribute('data-paused', !en.isIntersecting) }, { rootMargin: '120px' })
@@ -117,6 +120,7 @@ function Hero() {
         <source type="image/avif" srcSet={wide('avif', 'home/falls-wide-v1')} sizes={DRAWN} />
         <source type="image/webp" srcSet={wide('webp', 'hero/waterfall-v2')} sizes={DRAWN} />
         <img src="/images/hero/waterfall-v2-1920.jpg" alt="" width="1920" height="1162" fetchPriority="high" />
+        <Water />
       </picture>
       <div className="h-hero__shade" aria-hidden="true" />
       <div className="h-hero__mist" aria-hidden="true"><span /><span /></div>
@@ -378,7 +382,7 @@ function Closing() {
   const ref = useReveal()
   return (
     <section className="h-close">
-      <Scenery name="pool-v1" widths={[900, 1800]} size={[1800, 1154]} className="h-close__photo" />
+      <Scenery name="pool-v1" widths={[900, 1800]} size={[1800, 1154]} className="h-close__photo" water />
       <div className="h-wrap" ref={ref}>
         <Label>{t('home.cta.label')}</Label>
         <h2 className="h-title h-title--xl">

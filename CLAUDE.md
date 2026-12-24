@@ -4,6 +4,28 @@
 
 ---
 
+## STATUS @ 2026-12-24 — FLOWING WATER (branch staging-water-motion, NOT merged)
+
+Stivo 2026-12-24: "the waterfall remains animated like a real waterfall",
+"the top and the bottom". This REVERSES decision (1) of the redesign block
+below (water no longer moves). Home page only: hero + closing section.
+src/home/Water.jsx: a small WebGL layer inside each <picture>, over the
+<img>. It paints ONLY the water (strands sliding down, churn at the pool);
+every other pixel is transparent, so the rest is the <img> itself. Starts
+after page load when idle, draws only the box around the fall, at 1x,
+~30 fps, stops off screen / hidden tab. Still photo stays under reduced
+motion, without WebGL, on a failed texture or a lost context.
+FALLS in Water.jsx holds where the fall is in each crop (wide, phone,
+pool): change a photo, re-measure them. The hero's grade + slow zoom moved
+from the <img> to .h-hero__photo so photo and water move as one.
+Checked: motion stays inside the fall at 1440 + 390, top and bottom; no
+errors / sideways scroll 320-1920, FR, ES, WebKit engine; reduced motion and
+no-WebGL keep the still. Lab speed (phone profile, SOFTWARE graphics, so
+pessimistic): 80 vs 88-90 without the water layer the same day; desktop 99.
+OPEN: real iPhone check of smoothness + battery feel before/after go-live.
+
+---
+
 ## STATUS @ 2026-12-24 — BOTOX PHOTOS (approved by Stivo in chat 2026-12-24, "Please do"; merged to main)
 
 Stivo sent 4 treatment-room photos "for the Botox section". Placed on
@@ -64,8 +86,9 @@ appears BLENDED into a section background, as in the hero and the closing
 section. NEVER as a framed photo on its own: next to a service it reads as
 saying something about that service.
 
-DECISIONS: (1) water no longer moves (brief: no fake moving water): still
-photo, very slow zoom, soft mist. (2) R still assembles / separates on
+DECISIONS: (1) [REVERSED by Stivo 2026-12-24, see FLOWING WATER above] water
+no longer moves (brief: no fake moving water): still photo, very slow zoom,
+soft mist. (2) R still assembles / separates on
 scroll. (3) Aesthetics has NO
 picture (Stivo 2026-12-24, after go-live: the waterfall crop was confusing
 next to Weight Loss; both treatment photos show Mydwine + a needle). On
