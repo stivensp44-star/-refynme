@@ -31,6 +31,11 @@ STILL IN FORCE: Rule 7 (no button in Why RefynMe), Rule 8 (no town outside
 contact/legal), no photo of Mydwine on Home, no before/after without a
 release, FAQ English only, logo file untouched.
 
+WATERFALL RULE (Stivo 2026-12-24, after go-live): the waterfall only ever
+appears BLENDED into a section background, as in the hero and the closing
+section. NEVER as a framed photo on its own: next to a service it reads as
+saying something about that service.
+
 DECISIONS: (1) water no longer moves (brief: no fake moving water): still
 photo, very slow zoom, soft mist. (2) R still assembles / separates on
 scroll. (3) Aesthetics has NO
