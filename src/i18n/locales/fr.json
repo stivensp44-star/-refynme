@@ -110,13 +110,19 @@
         "tag4": "Redéfinition de la mâchoire",
         "cta": "Découvrir l'esthétique →",
         "badge": "Résultats naturels"
-      }
+      },
+      "moreLabel": "Nos autres soins",
+      "moreAll": "Voir tous les services"
     },
     "signal": {
       "label": "Pour notre communauté",
       "heading": "Pourquoi",
       "headingEm": "RefynMe.",
-      "body": "Perte de poids médicale, esthétique, visites médicales DOT et soins préventifs — chacun assuré par une infirmière praticienne certifiée qui prend le temps d'expliquer ce qu'elle fait et pourquoi. Vous recevez des réponses que vous comprenez vraiment. Vous avez une praticienne qui connaît votre nom. C'est le standard ici, et c'est toute la raison d'être de RefynMe."
+      "body": "Perte de poids médicale, esthétique, visites médicales DOT et soins préventifs — chacun assuré par une infirmière praticienne certifiée qui prend le temps d'expliquer ce qu'elle fait et pourquoi. Vous recevez des réponses que vous comprenez vraiment. Vous avez une praticienne qui connaît votre nom. C'est le standard ici, et c'est toute la raison d'être de RefynMe.",
+      "value1": "Une attention individualisée",
+      "value2": "Une communication claire",
+      "value3": "Des soins menés par votre praticienne",
+      "value4": "Un lien avec la communauté locale"
     },
     "cta": {
       "label": "Commencez aujourd'hui",
@@ -124,8 +130,10 @@
       "headingEm": "Nous vous attendons.",
       "sub": "Réservez une consultation. Sans pression. Sans engagement.",
       "button": "Réserver une consultation →",
-      "phonePrefix": "Ou appelez-nous :"
-    }
+      "phonePrefix": "Ou appelez-nous :",
+      "call": "Appeler le"
+    },
+    "footerPractice": "La clinique"
   },
   "pageShell": {
     "defaultSubtitle": "Cette page arrive bientôt. Réservez une consultation en attendant.",

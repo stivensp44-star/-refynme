@@ -4,35 +4,51 @@
 
 ---
 
-## STATUS @ 2026-12-24 — HERO FROM THE OWNER'S PICTURE (branch staging-hero-mockup, NOT merged)
+## STATUS @ 2026-12-24 — FULL HOME PAGE REDESIGN (branch staging-hero-mockup, NOT merged)
 
-Stivo sent a finished picture of the home hero ("This is what I want can you
-make it Happen?"). It REPLACES the fog-wall / fog-bank / layoutHeroStage hero
-of 2026-12-10/12 (removed from the code; in git history).
-Files: src/App.jsx (Banner, Hero), src/components/Nav.jsx, HeroFalls.jsx,
-src/App.css (last block + the old stage blocks deleted), src/index.css
-(tokens, unused keyframes removed), index.html (DM Sans 700), 4 locales.
-1. PHOTO: same CC0 waterfall-v2 files, now full width. Position comes from
-   CSS object-position (HeroFalls reads it on resize). Nothing is measured
-   in JavaScript any more. Colour lift (saturation 1.3, brightness 1.12) is
-   in the shader AND as a CSS filter on the still: change both together.
-2. R + caption sit on the rock right of the falls. Assemble / explode on
-   scroll kept. --u in .hero-wrapper scales the whole composition.
-3. COLOURS (owner's picture, exception to Rule 1): --gold-bright, --pink,
-   --pink-deep. Used ONLY in the banner, nav and home hero. White on --pink
-   is fine for 19px+ bold only; small white text uses --pink-deep.
-4. LOGO in the nav: refynme-r-mark-v2-bright.svg (the R file with only its
-   fill colour changed; the original keeps MD5 5c0dff8b…) +
-   refynme-wordmark-v1.svg (traced from refynme-logo-gold.png) + live
-   tagline text. refynme-logo-gold.png stays for social previews.
-5. NAV: "Hormones & Vitamins" added (nav.hormones); Services has a dropdown.
-   The extra link shows from 1620px (EN) / 1800px (FR, ES); below that it
-   is in the Services dropdown. 1080/1081 breakpoint pair UNCHANGED.
-   Scrolled nav now sits at top 0 (was a 40px gap).
-6. Banner: "Book Now" pill removed (it covered the text on phones).
-7. Name stays "Mydwine" (the picture misspells it).
-OPEN: [ ] Stivo: approve + merge  [ ] Mydwine: pink + bright gold
-      [ ] real iPhone check
+Owner brief (Stivo, 2026-12-24): "Complete premium landing page redesign",
+home page only, waterfall mockup as the visual direction, NO deploy without
+his approval. This block REPLACES, for the home page: the hero blocks of
+2026-12-08 to 12-12, "Component-specific rules", "SECTION RULES" looks, and
+the first 2026-12-24 hero attempt (bright gold, traced wordmark: gone).
+Copy, links, order, i18n, FAQ schema, booking and Mydou are unchanged.
+
+WHERE IT LIVES: src/home/ — Home.jsx (all sections + footer), home.css (every
+rule scoped to .home, .nav--home or an h- class), faq.js (HOME_FAQ,
+re-exported by App.jsx for prerender), shards.js. The old home CSS is still
+in App.css, unused: remove it in its own pass after go-live. HeroFalls.jsx
+and LiquidRings.jsx (WebGL) deleted: git history has them.
+OTHER PAGES: unchanged (pixel-compared, 11 pages x 390 + 1440). Nav.jsx is
+shared; everything new in it sits behind the `banner` prop (home only).
+
+OWNER-BRIEF EXCEPTIONS TO THE ABSOLUTE RULES (home page only):
+- Rule 1/2: --ink --forest --emerald --ivory --soft-white --text --pink
+  #D81B60 --pink-dark --gold-ink, declared on .home. Gold stays the brand
+  --gold / --gold-light. Small gold words on ivory use --gold-ink (4.5:1).
+- Rule 6: section spacing clamp(64px, 8.6vw, 132px).
+- Component CSS + home keyframes live in home.css, not App.css / index.css.
+- Pill buttons. Banner "Book Now" pill gone (header button always visible).
+STILL IN FORCE: Rule 7 (no button in Why RefynMe), Rule 8 (no town outside
+contact/legal), no photo of Mydwine on Home, no before/after without a
+release, FAQ English only, logo file untouched.
+
+DECISIONS: (1) water no longer moves (brief: no fake moving water): still
+photo, very slow zoom, soft mist. (2) R still assembles / separates on
+scroll. (3) Aesthetics picture = close crop of the waterfall: both treatment
+photos show Mydwine + a needle. (4) Phones: Book Now in the header.
+(5) Fonts self-hosted in public/fonts (same two families; no Google call).
+(6) New pictures in public/images/home/ are crops of the same CC0 original.
+(7) New strings: nav.hormones, home.signal.value1-4, home.cta.call,
+home.services.moreLabel/moreAll, home.footerPractice; hero subHeading got its
+full stop. FR/ES are drafts: add to the native review.
+(8) Hormones link shows in the row from 1400px (EN) / 1720px (FR, ES), below
+that in the Services dropdown. 1080/1081 pair unchanged.
+
+MEASURED (lab, local): Lighthouse mobile 95-99, desktop 100; accessibility,
+best practices, SEO 100; LCP 2.0 s / 0.7 s; CLS 0. Chrome + WebKit engines.
+OPEN: [ ] Stivo: approve + merge  [ ] Mydwine: colours + new look
+  [ ] real iPhone check  [ ] Mydou position on the live page after deploy
+  [ ] FR/ES review of the new strings  [ ] react-router update (npm audit)
 
 ---
 

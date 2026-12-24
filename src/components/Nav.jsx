@@ -10,7 +10,7 @@ import { titleFor } from '../pageTitles'
    stops ancestor paths lighting up on /services/dot-exams. */
 const navLinkClass = (base) => ({ isActive }) => `${base}${isActive ? ' is-active' : ''}`
 
-/* Services + its dropdown (desktop row only, 2026-12-24). The word is still
+/* Services + its dropdown (HOME PAGE desktop row only, 2026-12-24). The word is still
    the link to /services; hovering the item or pressing the arrow opens the
    list. Escape, leaving the item or tabbing out closes it. */
 function ServicesMenu() {
@@ -52,12 +52,14 @@ function ServicesMenu() {
   )
 }
 
-
 /* ── THE shared Nav (unified 2026-08-07) ─────────────────────────────────
    One component for every page. There is no second Nav to update.
    banner prop: true on the homepage (nav sits below the 40px banner,
    transparent until scroll over the hero); false/absent everywhere else
-   (nav--no-banner: top 0, opaque espresso at rest). */
+   (nav--no-banner: top 0, opaque espresso at rest).
+   2026-12-24: banner also adds nav--home (styles in src/home/home.css), the
+   tagline, the Hormones & Vitamins link, the Services dropdown and the phone
+   Book button. Every other page renders exactly what it did before. */
 export default function Nav({ banner = false }) {
   const { t } = useTranslation()
   const pageTitle = titleFor(useLocation().pathname) // React 19 hoists <title> into <head>; articles set their own
@@ -127,7 +129,7 @@ export default function Nav({ banner = false }) {
   const close = () => setMenuOpen(false)
 
   return (
-    <nav className={`nav${banner ? '' : ' nav--no-banner'}${scrolled ? ' nav--solid' : ''}`}>
+    <nav className={`nav${banner ? ' nav--home' : ' nav--no-banner'}${scrolled ? ' nav--solid' : ''}`}>
       {pageTitle && <title>{pageTitle}</title>}
       <div
         id="nav-overlay-menu"
@@ -141,7 +143,7 @@ export default function Nav({ banner = false }) {
           <li><NavLink to="/services" end viewTransition className={navLinkClass('nav__overlay-link')} onClick={close}>{t('nav.services')}</NavLink></li>
           <li><NavLink to="/weight-loss" viewTransition className={navLinkClass('nav__overlay-link')} onClick={close}>{t('nav.weightLoss')}</NavLink></li>
           <li><NavLink to="/aesthetics" viewTransition className={navLinkClass('nav__overlay-link')} onClick={close}>{t('nav.aesthetics')}</NavLink></li>
-          <li><NavLink to="/services/hormone-vitamin-therapy" viewTransition className={navLinkClass('nav__overlay-link')} onClick={close}>{t('nav.hormones')}</NavLink></li>
+          {banner && <li><NavLink to="/services/hormone-vitamin-therapy" viewTransition className={navLinkClass('nav__overlay-link')} onClick={close}>{t('nav.hormones')}</NavLink></li>}
           <li><NavLink to="/services/dot-exams" viewTransition className={navLinkClass('nav__overlay-link')} onClick={close}>{t('nav.dotExams')}</NavLink></li>
           <li><NavLink to="/contact" viewTransition className={navLinkClass('nav__overlay-link')} onClick={close}>{t('nav.contact')}</NavLink></li>
         </ul>
@@ -151,23 +153,26 @@ export default function Nav({ banner = false }) {
 
       <div className="nav__inner">
         <Link to="/" viewTransition className="nav__logo">
-          <img src="/images/refynme-r-mark-v2-bright.svg" alt="" className="brand__mark" width="704" height="832" />
-          <span className="brand__text">
-            <img src="/images/refynme-wordmark-v1.svg" alt="RefynMe" className="brand__word" />
-            <span className="brand__tag">Medical Aesthetics &amp; Wellness</span>
-          </span>
+          <img
+            src="/images/refynme-logo-gold.png"
+            alt="RefynMe Medical Aesthetics & Wellness"
+            className="nav-logo-img"
+            {...(banner && { width: 147, height: 52 })}
+          />
+          {banner && <span className="nav__tagline" aria-hidden="true">Medical Aesthetics &amp; Wellness</span>}
         </Link>
         <ul className="nav__links">
           <li><NavLink to="/about" viewTransition className={navLinkClass('nav__link')}>{t('nav.about')}</NavLink></li>
-          <ServicesMenu />
+          {banner ? <ServicesMenu /> : <li><NavLink to="/services" end viewTransition className={navLinkClass('nav__link')}>{t('nav.services')}</NavLink></li>}
           <li><NavLink to="/weight-loss" viewTransition className={navLinkClass('nav__link')}>{t('nav.weightLoss')}</NavLink></li>
           <li><NavLink to="/aesthetics" viewTransition className={navLinkClass('nav__link')}>{t('nav.aesthetics')}</NavLink></li>
-          <li className="nav__item--wide"><NavLink to="/services/hormone-vitamin-therapy" viewTransition className={navLinkClass('nav__link')}>{t('nav.hormones')}</NavLink></li>
+          {banner && <li className="nav__item--wide"><NavLink to="/services/hormone-vitamin-therapy" viewTransition className={navLinkClass('nav__link')}>{t('nav.hormones')}</NavLink></li>}
           <li><NavLink to="/services/dot-exams" viewTransition className={navLinkClass('nav__link')}>{t('nav.dotExams')}</NavLink></li>
           <li><NavLink to="/contact" viewTransition className={navLinkClass('nav__link')}>{t('nav.contact')}</NavLink></li>
         </ul>
         <LanguageSwitcher />
         <a href={ZANDA_BOOKING_URL} target="_blank" rel="noopener noreferrer" className="btn btn--rose btn--sm nav__book-desktop">{t('nav.bookNow')}</a>
+        {banner && <a href={ZANDA_BOOKING_URL} target="_blank" rel="noopener noreferrer" className="btn btn--rose nav__book-mobile">{t('nav.bookNow')}</a>}
         <button
           ref={hamburgerRef}
           className="nav__hamburger"

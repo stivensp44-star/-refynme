@@ -1197,6 +1197,102 @@ p {
   z-index: 2;
 }
 
+/* Monogram panel — same footprint as the old provider photo */
+.hero__monogram {
+  width: 100%;
+  max-width: 460px;
+  aspect-ratio: 3 / 4;
+  background: var(--espresso);
+  border: 1px solid rgba(212, 168, 83, 0.2);
+  border-radius: 8px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 900px;
+  overflow: hidden;
+}
+
+.hero__monogram-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 78%;
+  aspect-ratio: 1;
+  border: 1px solid rgba(212, 168, 83, 0.3);
+  border-radius: 50%;
+  animation: heroRingPulse 7s ease-in-out infinite;
+}
+
+.hero__monogram-r {
+  width: 40%;
+  height: auto;
+}
+
+.hero__orbit-tilt {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: rotateX(-12deg);
+  transform-style: preserve-3d;
+}
+
+.hero__orbit-spin {
+  transform-style: preserve-3d;
+  animation: heroOrbit 20s linear infinite;
+}
+
+.hero__orbit-ch {
+  position: absolute;
+  left: -11px;
+  top: -11px;
+  width: 22px;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  color: var(--gold);
+  backface-visibility: hidden;
+}
+
+.hero__monogram-cred {
+  position: absolute;
+  bottom: 24px;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.hero__monogram-cred-title {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--gold);
+}
+
+.hero__monogram-cred-sub {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: rgba(250, 246, 240, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__orbit-spin,
+  .hero__monogram-ring {
+    animation: none;
+  }
+  .hero__orbit-spin {
+    display: none;
+  }
+}
+
 .hero__pulse {
   width: 8px;
   height: 8px;
@@ -1214,6 +1310,7 @@ p {
     gap: 40px;
   }
   .hero__right { justify-content: center; }
+  .hero__monogram { max-width: 100%; }
 }
 
 @media (max-width: 768px) {
@@ -3436,6 +3533,7 @@ p {
    scrolls (--ex from Hero in App.jsx), and loosen slightly on hover.
    The SVG file itself is untouched. Off under prefers-reduced-motion. */
 .hero-wrapper { overflow-x: clip; }
+.hero__monogram { overflow: visible; }
 .hero__shatter {
   --ex: 0; --hv: 0; --amp: 1;
   position: relative;
@@ -3465,7 +3563,7 @@ p {
   }
 }
 @media (hover: hover) and (pointer: fine) {
-  .hero__seal:hover .hero__shatter { --hv: 0.14; }
+  .hero__monogram:hover .hero__shatter { --hv: 0.14; }
 }
 @media (max-width: 900px) {
   .hero__shatter { --amp: 0.55; }
@@ -3530,6 +3628,414 @@ p {
   .nav--solid { -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
 
+
+/* ══ HERO WATERFALL (2026-12-08, additive — owner request) ════════════
+   A real waterfall photograph fills the monogram card. The still <img>
+   is the base and the fallback; the WebGL canvas above it
+   (components/HeroFalls.jsx) makes the water flow and lets mist spill
+   past the card onto the page. The canvas overhangs the card — these
+   negative insets MUST match PAD in HeroFalls.jsx. */
+.hero__falls-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+}
+.hero__falls {
+  position: absolute;
+  top: -8%;
+  right: -30%;
+  bottom: -34%;
+  left: -30%;
+  width: 160%;
+  height: 142%;
+  display: none;
+  pointer-events: none;
+}
+.hero__monogram[data-falls] .hero__falls { display: block; }
+/* still-photo fallback: shade the middle and the foot so the gold mark
+   and the credential read (the live layer does this itself) */
+.hero__monogram:not([data-falls])::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  background:
+    radial-gradient(closest-side at 50% 50%, rgba(28, 15, 10, 0.55), transparent),
+    linear-gradient(to top, rgba(28, 15, 10, 0.6), transparent 26%);
+  pointer-events: none;
+}
+/* everything else in the card sits above the photo and the shading */
+.hero__monogram-ring,
+.hero__shatter,
+.hero__orbit-tilt,
+.hero__monogram-cred { z-index: 1; }
+.hero__monogram-cred {
+  text-shadow: 0 1px 10px var(--espresso-dark), 0 0 2px var(--espresso-dark);
+}
+.hero__monogram-cred-sub { color: rgba(250, 246, 240, 0.85); }
+
+
+/* ══ HERO WATERFALL STAGE (2026-12-10, additive — owner request) ═════
+   The waterfall is no longer a card: it is a full-bleed layer behind the
+   hero (.hero__stage), filling the right side to the viewport edge, from
+   just below the nav to the hero floor. Its left boundary is a soft,
+   organic diagonal measured from the copy by layoutHeroStage (App.jsx):
+   level with headline line 1 just past the text column, right of the
+   paragraph, below both buttons, down to the floor. That edge is a
+   blurred SVG path set as the CSS mask of .hero__stage-photo, so it
+   shapes the still photo and the WebGL canvas identically (WebGL on /
+   off / reduced motion match). The exploded R mark sits on the fall.
+   Fog rolls right→left below the diagonal and merges into the existing
+   cream band (.hero-wrapper::after). Phones (≤900, stacked): the
+   waterfall is a full-width block under the copy.
+   Supersedes the 2026-12-08 card rules above (.hero__monogram frame,
+   .hero__falls overhang, overflow-x clip). */
+.hero-wrapper { overflow: hidden; overflow: clip; isolation: isolate; }  /* hidden = pre-Safari-16 fallback; isolate lets the stage sit at z -1 */
+.hero { pointer-events: none; }               /* the stage behind takes hover (R mark) … */
+.hero__left { pointer-events: auto; z-index: 3; }  /* … the copy and buttons stay fully interactive, above every layer */
+.hero__stage {
+  position: absolute;
+  top: 72px;                                    /* nav bottom (banner 40 + nav 72 = 112px viewport; the wrapper starts at 40) */
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: -1;                                  /* under the copy and under the cream band */
+  pointer-events: none;
+}
+.hero__stage-photo {
+  position: absolute;                           /* box, mask and object-position set by layoutHeroStage */
+  visibility: hidden;                           /* until laid out — no flash of an unmasked photo */
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+.hero__stage[data-laid] .hero__stage-photo { visibility: visible; }
+.hero__falls-img { border-radius: 0; }
+.hero__falls { top: 0; right: 0; bottom: 0; left: 0; width: 100%; height: 100%; }
+.hero__stage-photo[data-falls] .hero__falls { display: block; }
+.hero__stage-photo[data-falls] .hero__falls-img { visibility: hidden; }  /* the canvas draws the photo itself */
+
+/* The R mark's frame: same 460px width as the original card (so the R,
+   ring and orbit keep their size), shorter so the credential sits closer.
+   Centred on the fall by layoutHeroStage. Transparent — no card edges. */
+.hero__stage .hero__monogram {
+  position: absolute;
+  left: 75%;
+  top: 50%;
+  width: min(460px, calc(100vw - 40px));
+  max-width: none;
+  aspect-ratio: 460 / 520;
+  margin: 0;
+  /* --r-scale: the whole mark group (R, ring, orbit) is sized to the falls'
+     drop by layoutHeroStage; the assemble/explode animation is untouched */
+  transform: translate(-50%, -50%) scale(var(--r-scale, 1));
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  pointer-events: auto;                         /* keeps the hover loosen on the R */
+}
+/* a soft dark pocket so the gold mark and credential read over the bright
+   water (all states; closest-side ellipse — no straight edges) */
+.hero__stage .hero__monogram::after {
+  content: '';
+  position: absolute;
+  top: 10%;                                     /* hugs the mark: it scales with the group, so it */
+  right: 4%;                                    /* must not grow into a shade over the whole fall */
+  bottom: 10%;
+  left: 4%;
+  border-radius: 0;
+  background: radial-gradient(closest-side, rgba(28, 15, 10, 0.5), rgba(28, 15, 10, 0.22) 62%, transparent);
+  pointer-events: none;
+}
+/* Caption ("Board-Certified / Nurse Practitioner"): its own layer in the
+   hero wrapper, above the cream band (1) and the fog bank (2), placed by
+   layoutHeroStage (left/top = centre-x / top, in wrapper px).
+   Desktop: directly under the mark, off the water; --cap-k (≤1) steps the
+   type down where the gap beside the falls is narrow; a wide, soft
+   espresso feather behind it (no box, no border) — only as dark as the
+   gold line needs for 4.5:1 over bright grass.
+   Phones/tablets (≤900): on the cream band at the hero floor, in
+   espresso, no backing. */
+.hero__cap {
+  top: 0;
+  right: auto;
+  bottom: auto;
+  left: 50%;
+  z-index: 3;
+  gap: 6px;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+.hero__cap::before {
+  content: '';
+  position: absolute;
+  top: -150%;
+  bottom: -150%;
+  left: 50%;
+  width: calc(640px * var(--cap-k, 1));
+  transform: translateX(-50%);
+  background: radial-gradient(closest-side, rgba(28, 15, 10, 0.84), rgba(28, 15, 10, 0.82) 30%, rgba(28, 15, 10, 0.58) 50%, rgba(28, 15, 10, 0.28) 70%, rgba(28, 15, 10, 0.1) 86%, transparent);
+  pointer-events: none;
+}
+.hero__cap .hero__monogram-cred-title,
+.hero__cap .hero__monogram-cred-sub {
+  position: relative;
+  transition: opacity 0.45s ease;
+}
+.hero__cap .hero__monogram-cred-title { font-size: calc(34px * var(--cap-k, 1)); line-height: 1.15; }
+.hero__cap .hero__monogram-cred-sub {
+  font-size: calc(16px * var(--cap-k, 1));
+  letter-spacing: 0.16em;
+  color: var(--cream);
+}
+@media (max-width: 900px) {
+  .hero__cap { text-shadow: none; }
+  .hero__cap::before { display: none; }
+  .hero__cap .hero__monogram-cred-title { font-size: 22px; color: var(--espresso); --pc: var(--gold); }
+  .hero__cap .hero__monogram-cred-sub { font-size: 12px; color: var(--espresso); }
+}
+/* particle canvas: the caption's box plus 48px all round (PC_PAD) */
+.hero__cred-particles {
+  position: absolute;
+  top: -48px;
+  left: 50%;
+  width: calc(100% + 96px);
+  height: calc(100% + 96px);
+  transform: translateX(-50%);
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  pointer-events: none;
+}
+/* wait = before the particles arrive, run = particles on, done = crisp text */
+.hero__monogram-cred[data-pc='wait'] span,
+.hero__monogram-cred[data-pc='run'] span { opacity: 0; }
+.hero__monogram-cred[data-pc='run'] .hero__cred-particles { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .hero__monogram-cred[data-pc] span { opacity: 1; transition: none; }
+  .hero__cred-particles { display: none; }
+}
+/* Phones/tablets (stacked): the grid's right cell reserves the waterfall
+   block under the copy. */
+@media (max-width: 900px) {
+  .hero__right { min-height: min(120vw, 760px); }
+}
+
+/* Fog: closest-side ellipses (transparent at their own box edges — no
+   rectangle can show), each with its own drift so none move in lockstep.
+   Diagonal blobs anchor to points layoutHeroStage writes (--fog-*). */
+.hero__fog {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.hero__fog-blob {
+  position: absolute;
+  pointer-events: none;
+  animation: heroMistDrift 20s ease-in-out infinite alternate;
+}
+/* bank under the falls — the densest fog in the hero */
+.hero__fog-blob--f1 { left: 46%; width: 66%; bottom: -12%; height: 40%; --mx: 16px; --my: 6px; animation-duration: 19s; animation-delay: -3s;
+  background: radial-gradient(closest-side, rgba(250, 246, 240, 0.55), rgba(250, 246, 240, 0.248) 55%, transparent); }
+/* bank, middle — rolling left, thinner */
+.hero__fog-blob--f2 { left: 22%; width: 48%; bottom: -12%; top: max(82%, calc(var(--fog-cy, 0px) - 24px)); --mx: -18px; --my: 5px; animation-duration: 24s; animation-delay: -11s;
+  background: radial-gradient(closest-side, rgba(250, 246, 240, 0.38), rgba(250, 246, 240, 0.171) 55%, transparent); }
+/* bank, left — thinnest, stays below the buttons */
+.hero__fog-blob--f3 { left: -8%; width: 42%; bottom: -12%; top: max(88%, calc(var(--fog-cy, 0px) + 10px)); --mx: 14px; --my: 7px; animation-duration: 28s; animation-delay: -17s;
+  background: radial-gradient(closest-side, rgba(250, 246, 240, 0.24), rgba(250, 246, 240, 0.108) 55%, transparent); }
+/* diagonal: rolling left just below the buttons */
+.hero__fog-blob--f4 { left: calc(var(--fog-cx, 40%) - 260px); top: calc(var(--fog-cy, 80%) - 40px); width: 420px; height: 170px; --mx: -14px; --my: 6px; animation-duration: 22s; animation-delay: -7s;
+  background: radial-gradient(closest-side, rgba(250, 246, 240, 0.2), rgba(250, 246, 240, 0.09) 55%, transparent); }
+/* diagonal: a wisp right of the paragraph */
+.hero__fog-blob--f5 { left: calc(var(--fog-bx, 45%) + 10px); top: calc(var(--fog-by, 60%) - 60px); width: 300px; height: 220px; --mx: 10px; --my: -6px; animation-duration: 30s; animation-delay: -21s;
+  background: radial-gradient(closest-side, rgba(250, 246, 240, 0.14), rgba(250, 246, 240, 0.063) 55%, transparent); }
+/* under the falls, drifting down toward the bank */
+.hero__fog-blob--f6 { right: 2%; top: 52%; width: 34%; height: 26%; --mx: -12px; --my: -5px; animation-duration: 26s; animation-delay: -13s;
+  background: radial-gradient(closest-side, rgba(250, 246, 240, 0.16), rgba(250, 246, 240, 0.072) 55%, transparent); }
+/* Phones (stacked): the bank only, lighter. */
+@media (max-width: 900px) {
+  .hero__fog-blob--f4,
+  .hero__fog-blob--f5,
+  .hero__fog-blob--f6 { display: none; }
+}
+@media (max-width: 768px) {
+  .hero__fog { opacity: 0.8; }
+}
+/* Fog bank ON TOP of the cream band (the band itself is untouched — the
+   .hero-wrapper::after rule from main). A row of closest-side ellipses
+   whose centres sit inside the band and whose tops rise out of it, so
+   the band reads as the base the fog rolls on; cream on cream, so there
+   is no seam. z-index 2 = above the band (1). Right of the buttons it
+   rises 120–180px above the band; left of --bank-x it stops under the
+   buttons (--bank-h). Same drift keyframes as the rest of the fog. */
+.hero__bank {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 0;                                    /* blobs hang off the hero floor */
+  z-index: 2;
+  pointer-events: none;
+}
+/* under the waterfall — the heaviest billow, about 180px above the band */
+.hero__bank-blob--k1 { left: 52%; width: 56%; height: 460px; bottom: -120px; --mx: 14px; --my: -8px; animation-duration: 23s; animation-delay: -4s;
+  background: radial-gradient(closest-side, rgba(250, 246, 240, 0.8), rgba(250, 246, 240, 0.4) 55%, transparent); }
+/* centre — rolling left, about 115px above the band */
+.hero__bank-blob--k2 { left: max(30%, var(--bank-x, 30%)); width: 44%; height: 380px; bottom: -110px; --mx: -16px; --my: -6px; animation-duration: 27s; animation-delay: -12s;
+  background: radial-gradient(closest-side, rgba(250, 246, 240, 0.6), rgba(250, 246, 240, 0.3) 55%, transparent); }
+/* right edge — a second, lower billow so the top is uneven */
+.hero__bank-blob--k3 { left: 72%; width: 40%; height: 400px; bottom: -100px; --mx: -12px; --my: -10px; animation-duration: 19s; animation-delay: -9s;
+  background: radial-gradient(closest-side, rgba(250, 246, 240, 0.55), rgba(250, 246, 240, 0.275) 55%, transparent); }
+/* a low roll between the two big billows */
+.hero__bank-blob--k4 { left: max(44%, calc(var(--bank-x, 30%) + 8%)); width: 30%; height: 300px; bottom: -90px; --mx: 18px; --my: -5px; animation-duration: 31s; animation-delay: -20s;
+  background: radial-gradient(closest-side, rgba(250, 246, 240, 0.45), rgba(250, 246, 240, 0.225) 55%, transparent); }
+/* left, under the copy — never taller than the space below the buttons */
+.hero__bank-blob--l1 { left: -10%; width: 46%; height: calc(min(var(--bank-h, 200px), 250px) + 110px); bottom: -110px; --mx: 12px; --my: -4px; animation-duration: 29s; animation-delay: -15s;
+  background: radial-gradient(closest-side, rgba(250, 246, 240, 0.42), rgba(250, 246, 240, 0.21) 55%, transparent); }
+/* left-centre — thinner still */
+.hero__bank-blob--l2 { left: 12%; width: min(36%, calc(var(--bank-x, 36%) - 4%)); height: calc(calc(min(var(--bank-h, 200px), 250px) + 110px) * 0.86); bottom: -100px; --mx: -10px; --my: -4px; animation-duration: 24s; animation-delay: -6s;
+  background: radial-gradient(closest-side, rgba(250, 246, 240, 0.36), rgba(250, 246, 240, 0.18) 55%, transparent); }
+@media (max-width: 900px) {                     /* phones/tablets: two blobs, lighter, lower */
+  .hero__bank { opacity: 0.8; }
+  .hero__bank-blob--k2,
+  .hero__bank-blob--k3,
+  .hero__bank-blob--k4,
+  .hero__bank-blob--l2 { display: none; }
+  .hero__bank-blob--k1 { left: 18%; width: 100%; height: 320px; bottom: -100px; }
+  .hero__bank-blob--l1 { left: -30%; width: 90%; height: 280px; bottom: -100px; }
+}
+/* Birds: two small gull silhouettes ("M" strokes) crossing the sky of the
+   photo, one at a time, on a shared 30s loop (13s crossing each, the
+   second starts 15s after the first). Outer span = sideways travel +
+   fade in/out; inner span = the rise/dip (eased, so the path curves);
+   wings = rotate about the body. transform + opacity only. Lanes
+   (--bx0/--by0 → --bx1/--by1) come from layoutHeroStage. */
+.hero__birds {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.hero__bird {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  pointer-events: none;
+  animation: heroBirdX 30s linear 2s infinite backwards;
+}
+.hero__bird-rise {
+  display: block;
+  animation: heroBirdY 30s ease-out 2s infinite backwards;
+}
+.hero__bird--2,
+.hero__bird--2 .hero__bird-rise { animation-delay: 17s; }
+.hero__bird--2 .hero__bird-rise { animation-timing-function: ease-in; }
+.hero__bird-svg {
+  display: block;
+  width: 20px;
+  height: 9px;
+  margin: -4.5px 0 0 -10px;                     /* centred on its lane */
+  overflow: visible;
+  fill: none;
+  stroke: var(--espresso);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  opacity: 0.72;
+}
+.hero__bird--2 .hero__bird-svg { width: 15px; height: 6.75px; margin: -3.4px 0 0 -7.5px; opacity: 0.62; }
+.hero__bird-wing {
+  transform-box: fill-box;
+  transform-origin: 100% 100%;                  /* the body end of the wing */
+  animation: heroBirdFlap 4.6s ease-in-out infinite;
+}
+.hero__bird--2 .hero__bird-wing { animation-duration: 5.2s; }
+@media (max-width: 900px) {                     /* phones: one bird, smaller */
+  .hero__bird--2 { display: none; }
+  .hero__bird--1 .hero__bird-svg { width: 13px; height: 5.85px; margin: -2.9px 0 0 -6.5px; }
+}
+/* hero off screen (one IntersectionObserver in App.jsx): fog and birds hold still */
+.hero__stage[data-paused] .hero__fog-blob,
+.hero__bank[data-paused] .hero__fog-blob,
+.hero__stage[data-paused] .hero__bird,
+.hero__stage[data-paused] .hero__bird-rise,
+.hero__stage[data-paused] .hero__bird-wing { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .hero__fog-blob { animation: none; opacity: 0.85; }
+  .hero__birds { display: none; }
+}
+
+/* ══ HERO FOG WALL (2026-12-12, additive — owner request) ═══════════════
+   The fog bank at the hero floor, stood on end: the same closest-side
+   cream puffs (same colour stops 0.8 → 0.4 → transparent as .hero__bank
+   k1–k4) with the same heroMistDrift keyframes, stacked in a straight
+   column from the nav to the floor, between the copy and the waterfall.
+   Centred on --wall-x, where layoutHeroStage puts the photo's straight
+   left edge, so the puffs hide that edge. A soft base band under the
+   puffs keeps the column continuous (as the cream band does under the
+   bank). Top fades in under the transparent nav; the bottom runs into
+   the floor bank. Width = FOG_WALL in App.jsx. Split layout only. */
+.hero__fog-wall {
+  position: absolute;
+  top: 58px;                                    /* starts at the top line */
+  bottom: 0;
+  left: calc(var(--wall-x, 50%) - 240px);
+  width: 480px;                                 /* wide enough that no puff reaches the box edge */
+  z-index: 1;                                   /* over the photo, under the drifting fog */
+  pointer-events: none;
+  background: linear-gradient(to right, transparent, rgba(250, 246, 240, 0.85) 42%, rgba(250, 246, 240, 0.85) 58%, transparent) center / 200px 100% no-repeat;
+  /* flat at the top line AND a straight left edge 30px left of --wall-x
+     (owner 2026-12-12: "straight the vertical line to the left, keep the
+     heavy fog to the right"); right side and floor stay soft */
+  clip-path: inset(0 -200px -400px -200px);    /* flat at the top line */
+  /* Straight left edge 30px left of --wall-x (the 210px stop), EXCEPT over
+     the bottom 340px, where the edge fades away so the wall and the floor
+     bank blend into one fog (owner 2026-12-12). Two mask layers, unioned. */
+  -webkit-mask-image: linear-gradient(to right, transparent 210px, black 210px),
+                      linear-gradient(to bottom, transparent calc(100% - 340px), black calc(100% - 120px));
+  mask-image: linear-gradient(to right, transparent 210px, black 210px),
+              linear-gradient(to bottom, transparent calc(100% - 340px), black calc(100% - 120px));
+  -webkit-mask-composite: source-over;
+  mask-composite: add;
+}
+.hero__wall-puff { left: 50%; margin-left: calc(var(--pw) / -2); width: var(--pw); height: var(--ph);
+  background: radial-gradient(closest-side, rgba(250, 246, 240, 0.8), rgba(250, 246, 240, 0.4) 55%, transparent); }
+.hero__wall-puff--p1 { --pw: 220px; --ph: 260px; top: -60px;           --mx: 6px;  --my: 10px; animation-duration: 23s; animation-delay: -4s; }
+.hero__wall-puff--p2 { --pw: 230px; --ph: 300px; top: calc(14% - 40px); --mx: -8px; --my: 8px;  animation-duration: 27s; animation-delay: -12s; }
+.hero__wall-puff--p3 { --pw: 210px; --ph: 260px; top: calc(29% - 30px); --mx: 7px;  --my: -9px; animation-duration: 19s; animation-delay: -9s; }
+.hero__wall-puff--p4 { --pw: 230px; --ph: 320px; top: calc(43% - 40px); --mx: -6px; --my: 10px; animation-duration: 31s; animation-delay: -20s; }
+.hero__wall-puff--p5 { --pw: 220px; --ph: 280px; top: calc(58% - 30px); --mx: 8px;  --my: -7px; animation-duration: 24s; animation-delay: -6s; }
+.hero__wall-puff--p6 { --pw: 230px; --ph: 300px; top: calc(72% - 40px); --mx: -7px; --my: 9px;  animation-duration: 29s; animation-delay: -15s; }
+.hero__wall-puff--p7 { --pw: 240px; --ph: 340px; top: calc(86% - 40px); --mx: 6px;  --my: -8px; animation-duration: 21s; animation-delay: -2s; }
+.hero__wall-puff--p8 { --pw: 440px; --ph: 300px; top: auto; bottom: -70px; left: 210px; margin-left: -220px; --mx: -10px; --my: 6px; animation-duration: 26s; animation-delay: -11s;
+  background: radial-gradient(closest-side, rgba(250, 246, 240, 0.85), rgba(250, 246, 240, 0.45) 55%, transparent); } /* corner: rolls left into the floor bank */
+.hero__stage[data-paused] .hero__wall-puff { animation-play-state: paused; }
+/* Top line (owner 2026-12-12: "box the waterfall … the top line can be
+   thin"): the same fog, thinner, straight along the photo's (now straight)
+   top edge, from the wall to the screen edge. Closes the box with the wall
+   on the left and the bank at the floor; the right stays open. */
+.hero__fog-top {
+  position: absolute;
+  top: 57px;                                    /* the photo's top edge (topR = 58 in layoutHeroStage) */
+  height: 3px;                                  /* owner 2026-12-12: a plain straight line, no effect */
+  left: calc(var(--wall-x, 50%) - 30px);        /* starts at the wall's straight left edge: a square corner */
+  right: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: var(--espresso);                  /* owner 2026-12-12: brown, not white */
+}
+/* the photo stops exactly at the line — no soft haze above it */
+.hero__stage[data-laid='split'] .hero__stage-photo { clip-path: inset(58px 0 0 0); }
+/* phones: same clean straight top edge, at the line layoutHeroStage sets */
+.hero__stage[data-laid='stacked'] .hero__stage-photo { clip-path: inset(var(--top-cut, 0px) 0 0 0); }
+.hero__stage:not([data-laid='split']) .hero__fog-wall,
+.hero__stage:not([data-laid='split']) .hero__fog-top { display: none; }
+@media (max-width: 900px) {
+  .hero__fog-wall,
+  .hero__fog-top { display: none; }
+}
 
 /* ── Hero clarity (2026-12-12, design review): service line above the
    headline (reuses the .hero__location eyebrow) + location note under
@@ -3663,302 +4169,3 @@ p {
 .footer__copy a:hover { text-decoration-thickness: 2px; }
 .aes-faq__a a:focus-visible,
 .footer__copy a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
-
-/* ══ HERO + NAV FROM THE OWNER'S PICTURE (2026-12-24) ═════════════════
-   Replaces the 2026-12-10/12 stage, fog wall and floor band (in git
-   history). --u is one hundredth of the picture's width, held to the
-   screen's height too, so the whole composition scales as one. */
-.hero-wrapper {
-  --u: min(1vw, 1.777svh);
-  overflow: hidden;
-  overflow: clip;
-  isolation: isolate;                           /* photo, shade and mist sit at z -3…-1 inside */
-}
-.hero-wrapper::after { content: none; }         /* no cream floor band */
-
-/* ── banner ── */
-.banner { background: var(--gold-bright); padding: 0 16px; }
-.banner__text { font-size: 16px; font-weight: 700; letter-spacing: 0.13em; }
-@media (max-width: 768px) {
-  .banner__text { font-size: 12px; letter-spacing: 0.08em; }
-}
-
-/* ── logo: R + wordmark + tagline ── */
-.nav__logo { gap: 8px; flex: none; }
-.brand__mark { height: 60px; width: auto; display: block; transition: height 0.3s ease; }
-.brand__text { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; }
-.brand__word { height: 44px; margin: -4px 0 -2px; width: auto; display: block; transition: height 0.3s ease; }
-.brand__tag {
-  font-family: var(--font-sans);
-  font-size: 10px;
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  color: var(--cream);
-}
-
-/* ── nav row ── */
-.nav__inner {
-  max-width: none;
-  gap: clamp(12px, 1.5vw, 28px);
-  padding: 0 clamp(24px, 2.6vw, 64px) 0 clamp(24px, 6.1vw, 140px);
-}
-.nav__links { gap: clamp(14px, 2.35vw, 46px); margin-left: auto; }
-.nav__links > li { display: flex; align-items: center; }
-.nav__link {
-  font-size: clamp(11px, 0.8vw, 14px);
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: var(--cream);
-  white-space: nowrap;
-}
-.nav__link.is-active { text-decoration-color: var(--gold-bright); }
-.nav__link::after { background: var(--gold-bright); }
-.nav__drop { position: relative; }
-.nav__drop-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 24px;
-  height: 32px;
-  margin-right: -8px;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--cream);
-  cursor: pointer;
-}
-.nav__drop-btn svg { transition: transform 0.2s ease; }
-.nav__drop-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
-.nav__drop-btn:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 0; }
-.nav__drop-menu {
-  position: absolute;
-  top: 100%;
-  left: -16px;
-  min-width: 220px;
-  margin: 0;
-  padding: 6px 0;
-  list-style: none;
-  background: var(--espresso-dark);
-  border: 1px solid rgba(248, 200, 72, 0.35);
-  border-radius: 8px;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
-}
-.nav__drop-link {
-  display: block;
-  padding: 12px 18px;
-  font-family: var(--font-sans);
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--cream);
-  text-decoration: none;
-}
-.nav__drop-link:hover,
-.nav__drop-link:focus-visible { background: rgba(250, 246, 240, 0.08); color: var(--gold-bright); }
-.nav__drop-link:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: -2px; }
-.nav__inner .lang-dd__trigger { font-size: 14px; min-height: 40px; padding: 8px 13px; border-color: rgba(250, 246, 240, 0.75); border-radius: 6px; }
-.nav__book-desktop.btn {
-  flex: none;
-  min-height: 42px;
-  padding: 0 clamp(14px, 1.55vw, 28px);
-  border-radius: 7px;
-  font-size: 13.5px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-.nav__book-desktop.btn,
-.nav__overlay-book { background: var(--pink-deep); box-shadow: none; }
-/* the seventh link needs a wide row; below this it lives in the Services list */
-@media (max-width: 1619px) {
-  .nav__item--wide { display: none !important; }
-}
-@media (max-width: 1360px) {
-  .nav__inner { padding-left: 32px; }
-  .brand__tag { font-size: 8px; }
-  .brand__word { height: 36px; }
-  .nav__inner .lang-dd__trigger { font-size: 12px; padding: 6px 9px; }
-}
-@media (max-width: 1799px) {                    /* longer words in French and Spanish */
-  :is(:lang(fr), :lang(es)) .nav__item--wide { display: none !important; }
-}
-/* tightest desktop widths: French is the longest row */
-@media (max-width: 1260px) {
-  .nav__inner { gap: 12px; padding: 0 24px; }
-  .nav__links { gap: 13px; }
-  .nav__link { letter-spacing: 0.05em; }
-  .nav__inner .lang-dd__name { display: none; }
-}
-/* once the banner has scrolled away the bar sits at the very top (it used to
-   leave a 40px gap with the page showing above it) */
-.nav--solid { top: 0; }
-/* resting over the hero: the taller bar from the picture */
-@media (min-width: 1081px) {
-  .nav:not(.nav--no-banner):not(.nav--solid) .nav__inner { height: 96px; }
-  .nav:not(.nav--no-banner):not(.nav--solid) .brand__mark { height: 76px; }
-  .nav__inner { transition: height 0.3s ease; }
-}
-@media (max-width: 768px) {
-  .nav__inner { padding: 0 20px; }
-  .brand__mark { height: 50px; }
-  .brand__word { height: 36px; }
-  .brand__tag { font-size: 8px; }
-}
-
-/* ── the photo, edge to edge ── */
-.hero__photo { position: absolute; inset: 34px 0 0; z-index: -3; }  /* lip of the falls clears the nav */
-.hero__falls-img,
-.hero__falls { position: absolute; inset: 0; width: 100%; height: 100%; }
-.hero__falls-img { object-fit: cover; object-position: 88% 0%; filter: saturate(1.3) brightness(1.12); }
-.hero__falls { display: none; pointer-events: none; }
-.hero__photo[data-falls] .hero__falls { display: block; }
-.hero__photo[data-falls] .hero__falls-img { visibility: hidden; }  /* the canvas draws the photo itself */
-.hero__shade {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  background:
-    linear-gradient(to bottom, var(--espresso-dark) 36px, rgba(28, 15, 10, 0.55) 90px, transparent 185px),
-    radial-gradient(calc(17 * var(--u)) calc(15 * var(--u)) at 83.5% 63%, rgba(28, 15, 10, 0.8), rgba(28, 15, 10, 0.66) 55%, transparent),
-    linear-gradient(to right, var(--espresso-dark) 3%, rgba(28, 15, 10, 0.88) 20%, rgba(28, 15, 10, 0.76) 36%, rgba(28, 15, 10, 0.5) 45%, transparent 60%);
-}
-/* mist: closest-side ellipses, so no box edge can show */
-.hero__mist { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
-.hero__mist span {
-  position: absolute;
-  background: radial-gradient(closest-side, rgba(250, 246, 240, 0.95), rgba(250, 246, 240, 0.5) 50%, transparent);
-  animation: heroMistDrift 22s ease-in-out infinite alternate;
-}
-.hero__mist span:nth-child(1) { right: -26%; bottom: -42%; width: 62%; height: 84%; --mx: -14px; --my: -8px; }
-.hero__mist span:nth-child(2) { left: 50%; bottom: -16%; width: 34%; height: 36%; opacity: 0.35; --mx: 16px; --my: -6px; animation-duration: 27s; animation-delay: -9s; }
-.hero__mist span:nth-child(3) { left: 66%; bottom: -30%; width: 40%; height: 46%; opacity: 0.5; --mx: -12px; --my: 6px; animation-duration: 31s; animation-delay: -17s; }
-.hero-wrapper[data-paused] .hero__mist span { animation-play-state: paused; }
-
-/* ── copy ── */
-.hero {
-  display: block;
-  max-width: none;
-  min-height: max(560px, calc(100svh - 40px));
-  padding: clamp(116px, calc(10 * var(--u)), 210px) clamp(24px, 6.1vw, 140px) 40px;
-}
-.hero__left { max-width: 60%; }
-.hero__services {
-  gap: 17px;
-  margin-bottom: clamp(16px, calc(1.8 * var(--u)), 40px);
-  font-size: clamp(12px, calc(0.9 * var(--u)), 19px);
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: var(--gold-bright);
-}
-.hero__location-line { flex: none; width: 43px; height: 2px; background: var(--gold-bright); }
-.hero__heading { font-size: clamp(40px, calc(4.1 * var(--u)), 92px); line-height: 1.07; letter-spacing: -0.012em; }
-.hero__heading--italic em { color: var(--gold-bright); }
-.hero__sub-heading {
-  max-width: 24.5em;
-  margin: clamp(18px, calc(1.75 * var(--u)), 40px) 0 clamp(8px, calc(0.6 * var(--u)), 14px);
-  font-size: clamp(18px, calc(1.5 * var(--u)), 33px);
-  font-weight: 700;
-  line-height: 1.2;
-  color: var(--gold-bright);
-}
-.hero__sub {
-  max-width: 27em;
-  font-size: clamp(16px, calc(1.3 * var(--u)), 29px);
-  font-weight: 400;
-  line-height: 1.33;
-  color: var(--cream);
-}
-.hero__btns { gap: clamp(14px, calc(1.5 * var(--u)), 32px); margin-top: clamp(20px, calc(2.1 * var(--u)), 46px); }
-.hero__cta {
-  justify-content: center;
-  min-height: clamp(52px, calc(3.65 * var(--u)), 80px);
-  padding: 0 clamp(24px, calc(2.25 * var(--u)), 50px);
-  border-radius: 9px;
-  font-size: clamp(19px, calc(1.18 * var(--u)), 26px);  /* 19px bold = "large text": white on --pink needs 3:1 */
-  font-weight: 700;
-  letter-spacing: 0;
-}
-.hero__cta.btn--rose { background: var(--pink); box-shadow: 0 4px 22px rgba(251, 71, 139, 0.3); }
-.hero__cta.btn--outline-cream { min-width: clamp(170px, calc(13 * var(--u)), 290px); border: 2px solid var(--cream); color: var(--cream); background: rgba(28, 15, 10, 0.25); }
-@media (hover: hover) {
-  .hero__cta.btn--rose:hover,
-  .nav__book-desktop.btn:hover { background: var(--pink); filter: brightness(1.06); }
-  .hero__cta.btn--outline-cream:hover { background: rgba(250, 246, 240, 0.14); }
-}
-.hero__note { margin-top: clamp(16px, calc(1.35 * var(--u)), 30px); letter-spacing: 0.01em; color: var(--cream); }
-.hero__led { margin-bottom: 4px; font-size: clamp(15px, calc(1.1 * var(--u)), 24px); color: var(--cream); }
-.hero__led-name { margin-left: 3px; font-family: var(--font-sans); font-size: 1.33em; font-weight: 700; letter-spacing: 0; color: var(--gold-bright); }
-.hero__where { font-size: clamp(14px, calc(1.05 * var(--u)), 23px); font-style: italic; }
-
-/* ── the R and caption, on the rock right of the falls ── */
-.hero__right { position: absolute; left: 83.5%; top: 55%; z-index: 1; display: block; transform: translate(-50%, -50%); }
-.hero__seal { display: flex; flex-direction: column; align-items: center; perspective: 900px; pointer-events: auto; }
-.hero__shatter { width: clamp(120px, calc(11.6 * var(--u)), 260px); }
-.hero__cap { display: flex; flex-direction: column; align-items: center; margin-top: calc(-0.1 * var(--u)); white-space: nowrap; }
-.hero__cap-title {
-  font-family: var(--font-serif);
-  font-size: clamp(25px, calc(2.72 * var(--u)), 60px);
-  font-weight: 700;
-  line-height: 1.2;
-  color: var(--gold-bright);
-  text-shadow: 0 2px 16px rgba(28, 15, 10, 0.75);
-}
-.hero__cap-sub {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  font-size: clamp(13px, calc(1.32 * var(--u)), 29px);
-  font-weight: 600;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
-  color: var(--white);
-  text-shadow: 0 1px 10px var(--espresso-dark);
-}
-.hero__cap-sub::before,
-.hero__cap-sub::after { content: ''; width: clamp(20px, calc(3.1 * var(--u)), 68px); height: 2px; background: var(--gold-bright); }
-
-/* ── phones and tablets: copy first, then the same picture below it,
-   fading up out of the dark ── */
-@media (max-width: 900px) {
-  .hero { padding: 96px 20px 0; min-height: 0; }
-  .hero__left { max-width: none; }
-  .hero__heading { font-size: clamp(30px, 9.2vw, 56px); }
-  .hero__photo { inset: auto 0 0; height: min(150vw, 900px); }
-  .hero__falls-img { object-position: 100% 0%; }
-  .hero__shade {
-    top: auto;
-    height: calc(min(150vw, 900px) + 1px);
-    background:
-      linear-gradient(to bottom, var(--espresso-dark), rgba(28, 15, 10, 0.75) 14%, transparent 42%),
-      radial-gradient(closest-side at 72% 60%, rgba(28, 15, 10, 0.66), rgba(28, 15, 10, 0.4) 55%, transparent);
-  }
-  .hero__mist { top: auto; height: min(150vw, 900px); }
-  .hero__mist span:nth-child(1) { width: 110%; height: 50%; right: -50%; bottom: -26%; }
-  .hero__mist span:nth-child(2) { left: -20%; width: 90%; height: 34%; }
-  .hero__mist span:nth-child(3) { left: 30%; width: 80%; }
-  .hero__right {
-    position: static;
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    min-height: min(122vw, 740px);
-    padding: 20vw 0 0;
-    transform: none;
-  }
-  .hero__shatter { width: clamp(120px, 34vw, 230px); }
-  .hero__cap { margin-top: 10px; }
-  .hero__cap-title { font-size: clamp(25px, 6.6vw, 44px); }
-  .hero__cap-sub { font-size: clamp(12px, 3.2vw, 21px); }
-  .hero__cap-sub::before,
-  .hero__cap-sub::after { content: none; }
-}
-@media (max-width: 480px) {
-  .hero__services { font-size: 12px; letter-spacing: 0.06em; }
-  .hero__led-name { font-size: 18px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .hero__mist span { animation: none; }
-}

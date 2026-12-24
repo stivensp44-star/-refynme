@@ -109,13 +109,19 @@
         "tag4": "Jawline Sculpting",
         "cta": "Explore Aesthetics →",
         "badge": "Natural Results"
-      }
+      },
+      "moreLabel": "More ways we care for you",
+      "moreAll": "See all services"
     },
     "signal": {
       "label": "For Our Community",
       "heading": "Why",
       "headingEm": "RefynMe.",
-      "body": "Medical weight loss, aesthetics, DOT physicals, and preventive care — every one of them delivered by a board-certified nurse practitioner who takes the time to explain what she's doing and why. You get answers you actually understand. You get a provider who knows your name. That's the standard here, and it's the whole reason RefynMe exists."
+      "body": "Medical weight loss, aesthetics, DOT physicals, and preventive care — every one of them delivered by a board-certified nurse practitioner who takes the time to explain what she's doing and why. You get answers you actually understand. You get a provider who knows your name. That's the standard here, and it's the whole reason RefynMe exists.",
+      "value1": "Individualized attention",
+      "value2": "Clear communication",
+      "value3": "Provider-led care",
+      "value4": "Local community connection"
     },
     "cta": {
       "label": "Start Today",
@@ -123,8 +129,10 @@
       "headingEm": "We are ready for you.",
       "sub": "Book a consultation. No pressure. No commitment.",
       "button": "Book a Consultation →",
-      "phonePrefix": "Or call us:"
-    }
+      "phonePrefix": "Or call us:",
+      "call": "Call"
+    },
+    "footerPractice": "Practice"
   },
   "pageShell": {
     "defaultSubtitle": "This page is coming soon. Book a consultation while you wait.",

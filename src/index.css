@@ -1,3 +1,9 @@
+/* The site's two fonts, self-hosted (2026-12-24, was Google Fonts): same
+   families and weight ranges, one file per style. Licences in public/fonts/. */
+@font-face { font-family: 'Playfair Display'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('/fonts/playfair-v1.woff2') format('woff2'); }
+@font-face { font-family: 'Playfair Display'; font-style: italic; font-weight: 400 700; font-display: swap; src: url('/fonts/playfair-italic-v1.woff2') format('woff2'); }
+@font-face { font-family: 'DM Sans'; font-style: normal; font-weight: 300 600; font-display: swap; src: url('/fonts/dm-sans-v1.woff2') format('woff2'); }
+
 :root {
   --espresso: #2C1810;
   --espresso-dark: #1C0F0A;
@@ -9,11 +15,6 @@
   --rose: #C4687A;
   --rose-light: #CC7080;
   --white: #FFFCF8;
-  /* brighter pair from the owner's hero picture (2026-12-24): banner, nav
-     and home hero only */
-  --gold-bright: #F8C848;
-  --pink: #FB478B;
-  --pink-deep: #DB2468;   /* small white text needs this one (4.5:1) */
 
   --font-serif: 'Playfair Display', Georgia, serif;
   --font-sans: 'DM Sans', system-ui, sans-serif;
@@ -115,6 +116,16 @@ img {
 }
 
 /* Hero monogram animations (2026-07-17) — keyframes live here per file rule */
+@keyframes heroOrbit {
+  from { transform: rotateY(0deg); }
+  to   { transform: rotateY(360deg); }
+}
+
+@keyframes heroRingPulse {
+  0%, 100% { opacity: 0.2; }
+  50%      { opacity: 0.45; }
+}
+
 /* Hero exploded view (2026-12-08) — keyframes only */
 @keyframes heroShardIn {
   from {
@@ -134,4 +145,20 @@ img {
 
 /* Hero birds (2026-12-10) — keyframes only. 13s crossing inside a 30s
    loop; lanes come from --bx0/--by0 → --bx1/--by1. transform + opacity. */
+@keyframes heroBirdX {
+  0%   { transform: translate3d(var(--bx0, 0px), 0, 0); opacity: 0; }
+  5%   { opacity: 1; }
+  38%  { opacity: 1; }
+  43.3%, 100% { transform: translate3d(var(--bx1, 0px), 0, 0); opacity: 0; }
+}
+@keyframes heroBirdY {
+  0%   { transform: translate3d(0, var(--by0, 0px), 0); }
+  43.3%, 100% { transform: translate3d(0, var(--by1, 0px), 0); }
+}
 /* four wing beats (~0.77s each), then a glide */
+@keyframes heroBirdFlap {
+  0%, 16.6%, 33.3%, 50% { transform: rotate(-18deg); }
+  8.3%, 25%, 41.6%, 58% { transform: rotate(26deg); }
+  66%  { transform: rotate(-10deg); }
+  100% { transform: rotate(-18deg); }
+}
