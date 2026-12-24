@@ -4,6 +4,53 @@
 
 ---
 
+## STATUS @ 2026-12-24 — FULL HOME PAGE REDESIGN (approved by Stivo in chat 2026-12-24, "Reviewed and Approved"; merged to main)
+
+Owner brief (Stivo, 2026-12-24): "Complete premium landing page redesign",
+home page only, waterfall mockup as the visual direction. This block REPLACES, for the home page: the hero blocks of
+2026-12-08 to 12-12, "Component-specific rules", "SECTION RULES" looks, and
+the first 2026-12-24 hero attempt (bright gold, traced wordmark: gone).
+Copy, links, order, i18n, FAQ schema, booking and Mydou are unchanged.
+
+WHERE IT LIVES: src/home/ — Home.jsx (all sections + footer), home.css (every
+rule scoped to .home, .nav--home or an h- class), faq.js (HOME_FAQ,
+re-exported by App.jsx for prerender), shards.js. The old home CSS is still
+in App.css, unused: remove it in its own pass after go-live. HeroFalls.jsx
+and LiquidRings.jsx (WebGL) deleted: git history has them.
+OTHER PAGES: unchanged (pixel-compared, 11 pages x 390 + 1440). Nav.jsx is
+shared; everything new in it sits behind the `banner` prop (home only).
+
+OWNER-BRIEF EXCEPTIONS TO THE ABSOLUTE RULES (home page only):
+- Rule 1/2: --ink --forest --emerald --ivory --soft-white --text --pink
+  #D81B60 --pink-dark --gold-ink, declared on .home. Gold stays the brand
+  --gold / --gold-light. Small gold words on ivory use --gold-ink (4.5:1).
+- Rule 6: section spacing clamp(64px, 8.6vw, 132px).
+- Component CSS + home keyframes live in home.css, not App.css / index.css.
+- Pill buttons. Banner "Book Now" pill gone (header button always visible).
+STILL IN FORCE: Rule 7 (no button in Why RefynMe), Rule 8 (no town outside
+contact/legal), no photo of Mydwine on Home, no before/after without a
+release, FAQ English only, logo file untouched.
+
+DECISIONS: (1) water no longer moves (brief: no fake moving water): still
+photo, very slow zoom, soft mist. (2) R still assembles / separates on
+scroll. (3) Aesthetics picture = close crop of the waterfall: both treatment
+photos show Mydwine + a needle. (4) Phones: Book Now in the header.
+(5) Fonts self-hosted in public/fonts (same two families; no Google call).
+(6) New pictures in public/images/home/ are crops of the same CC0 original.
+(7) New strings: nav.hormones, home.signal.value1-4, home.cta.call,
+home.services.moreLabel/moreAll, home.footerPractice; hero subHeading got its
+full stop. FR/ES are drafts: add to the native review.
+(8) Hormones link shows in the row from 1400px (EN) / 1720px (FR, ES), below
+that in the Services dropdown. 1080/1081 pair unchanged.
+
+MEASURED (lab, local): Lighthouse mobile 94-99, desktop 100; accessibility,
+best practices, SEO 100; LCP 2.0 s / 0.7 s; CLS 0. Chrome + WebKit engines.
+OPEN: [x] Stivo: approve + merge
+  [ ] real iPhone check  [ ] Mydou position on the live page after deploy
+  [ ] FR/ES review of the new strings  [ ] react-router update (npm audit)
+
+---
+
 ## STATUS @ 2026-12-16 — GEO FIX (branch geo-crawlable, PR open, NOT merged)
 
 Brief: make refynme.com readable by search + AI crawlers. Owner (Stivo)

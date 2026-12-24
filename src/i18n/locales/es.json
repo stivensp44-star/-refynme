@@ -6,6 +6,7 @@
     "services": "Servicios",
     "weightLoss": "Pérdida de peso",
     "aesthetics": "Estética",
+    "hormones": "Hormonas y vitaminas",
     "dotExams": "Exámenes DOT",
     "contact": "Contacto",
     "bookNow": "Reservar",
@@ -48,7 +49,7 @@
       "heading1": "Cuidado refinado",
       "heading2": "para la imagen, la energía",
       "heading3": "y la vida que tú quieres.",
-      "subHeading": "Cuidado personalizado para tu mejor salud, energía y confianza",
+      "subHeading": "Cuidado personalizado para tu mejor salud, energía y confianza.",
       "sub": "En RefynMe Medical Aesthetics and Wellness, cada plan de cuidado se construye alrededor de tus metas — desde el control médico del peso hasta los tratamientos estéticos.",
       "ctaPrimary": "Reserva una consulta →",
       "ctaSecondary": "Nuestros servicios",
@@ -109,13 +110,19 @@
         "tag4": "Perfilado de mandíbula",
         "cta": "Explora estética →",
         "badge": "Resultados naturales"
-      }
+      },
+      "moreLabel": "Otras formas de cuidarte",
+      "moreAll": "Ver todos los servicios"
     },
     "signal": {
       "label": "Para nuestra comunidad",
       "heading": "Por qué",
       "headingEm": "RefynMe.",
-      "body": "Pérdida de peso médica, estética, exámenes físicos DOT y cuidado preventivo — todos a cargo de una enfermera practicante certificada que se toma el tiempo de explicar qué está haciendo y por qué. Recibes respuestas que de verdad entiendes. Tienes una profesional que sabe tu nombre. Ese es el estándar aquí, y es la razón entera por la que existe RefynMe."
+      "body": "Pérdida de peso médica, estética, exámenes físicos DOT y cuidado preventivo — todos a cargo de una enfermera practicante certificada que se toma el tiempo de explicar qué está haciendo y por qué. Recibes respuestas que de verdad entiendes. Tienes una profesional que sabe tu nombre. Ese es el estándar aquí, y es la razón entera por la que existe RefynMe.",
+      "value1": "Atención individualizada",
+      "value2": "Comunicación clara",
+      "value3": "Cuidado dirigido por tu especialista",
+      "value4": "Conexión con la comunidad local"
     },
     "cta": {
       "label": "Empieza hoy",
@@ -123,8 +130,10 @@
       "headingEm": "Te estamos esperando.",
       "sub": "Reserva una consulta. Sin presión. Sin compromiso.",
       "button": "Reserva una consulta →",
-      "phonePrefix": "O llámanos:"
-    }
+      "phonePrefix": "O llámanos:",
+      "call": "Llama al"
+    },
+    "footerPractice": "La clínica"
   },
   "pageShell": {
     "defaultSubtitle": "Esta página llega muy pronto. Reserva una consulta mientras tanto.",

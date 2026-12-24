@@ -1,3 +1,9 @@
+/* The site's two fonts, self-hosted (2026-12-24, was Google Fonts): same
+   families and weight ranges, one file per style. Licences in public/fonts/. */
+@font-face { font-family: 'Playfair Display'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('/fonts/playfair-v1.woff2') format('woff2'); }
+@font-face { font-family: 'Playfair Display'; font-style: italic; font-weight: 400 700; font-display: swap; src: url('/fonts/playfair-italic-v1.woff2') format('woff2'); }
+@font-face { font-family: 'DM Sans'; font-style: normal; font-weight: 300 600; font-display: swap; src: url('/fonts/dm-sans-v1.woff2') format('woff2'); }
+
 :root {
   --espresso: #2C1810;
   --espresso-dark: #1C0F0A;

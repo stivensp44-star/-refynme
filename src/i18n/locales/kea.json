@@ -6,6 +6,7 @@
     "services": "Servisus",
     "weightLoss": "Perda di pezu",
     "aesthetics": "Estétika",
+    "hormones": "Hormones & Vitamins",
     "dotExams": "Izami DOT",
     "contact": "Kontaktu",
     "bookNow": "Marka gósi",
@@ -48,7 +49,7 @@
       "heading1": "Kuidadu rafinadu",
       "heading2": "pa imaji, enerjia",
       "heading3": "y vida ki bu krê.",
-      "subHeading": "Kuidadu personalizadu pa bu midjór saúdi, enerjia y konfiansa",
+      "subHeading": "Kuidadu personalizadu pa bu midjór saúdi, enerjia y konfiansa.",
       "sub": "Na RefynMe Medical Aesthetics and Wellness, kada planu di kuidadu é fetu na volta di bu objetivu — di jeston médiku di pezu ti tratamentu stétiku.",
       "ctaPrimary": "Marka un konsulta →",
       "ctaSecondary": "Nos servisus",
@@ -109,13 +110,19 @@
         "tag4": "Modelaji di kexada",
         "cta": "Diskubri estétika →",
         "badge": "Rezultadu natural"
-      }
+      },
+      "moreLabel": "More ways we care for you",
+      "moreAll": "See all services"
     },
     "signal": {
       "label": "Pa nos kumunidadi",
       "heading": "Why",
       "headingEm": "RefynMe.",
-      "body": "Medical weight loss, aesthetics, DOT physicals, and preventive care — every one of them delivered by a board-certified nurse practitioner who takes the time to explain what she's doing and why. You get answers you actually understand. You get a provider who knows your name. That's the standard here, and it's the whole reason RefynMe exists."
+      "body": "Medical weight loss, aesthetics, DOT physicals, and preventive care — every one of them delivered by a board-certified nurse practitioner who takes the time to explain what she's doing and why. You get answers you actually understand. You get a provider who knows your name. That's the standard here, and it's the whole reason RefynMe exists.",
+      "value1": "Individualized attention",
+      "value2": "Clear communication",
+      "value3": "Provider-led care",
+      "value4": "Local community connection"
     },
     "cta": {
       "label": "Kumesa oji",
@@ -123,8 +130,10 @@
       "headingEm": "Nu sta spera bo.",
       "sub": "Marka un konsulta. Sen preson. Sen kompromisu.",
       "button": "Marka un konsulta →",
-      "phonePrefix": "Ô liga-nu:"
-    }
+      "phonePrefix": "Ô liga-nu:",
+      "call": "Call"
+    },
+    "footerPractice": "Practice"
   },
   "pageShell": {
     "defaultSubtitle": "Es pájina ta ben logu. Marka un konsulta timenti bu ta spera.",
