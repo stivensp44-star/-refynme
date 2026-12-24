@@ -12,7 +12,7 @@ import { useEffect, useRef } from 'react'
    marks (Absolute Rule 18): none.
    v2 files (2026-12-10): the full 3840×2323 original exported at 1280 /
    1920 / 2880 wide (webp + jpg). The browser picks one through srcset +
-   sizes (the Hero sets sizes to the photo's real drawn width), and the
+   sizes (sizes = the photo's drawn width), and the
    WebGL layer textures whatever file the still picked — one download,
    never wider than 2880 (under the 4096 texture cap). waterfall-v1 (a
    960×1280 crop of the same shot) is kept on disk, no longer referenced.
@@ -20,10 +20,8 @@ import { useEffect, useRef } from 'react'
    The <img> underneath is the fallback AND what paints first: reduced
    motion, no WebGL, a failed texture or a lost context all leave the
    still photo in place. The still is object-fit: cover with an
-   object-position the Hero sets inline (App.jsx); the canvas reads that
-   same object-position each frame and crops the texture identically, so
-   the two always line up. The organic edge is a CSS mask on the parent
-   (.hero__stage-photo), so it shapes the still and the canvas alike.
+   object-position set in App.css; the canvas reads that same value on
+   every resize and crops the texture identically, so the two line up.
    Decorative (aria-hidden). Pauses when off screen. Mist colour comes
    from the --cream token. */
 
@@ -97,7 +95,10 @@ void main(){
   float wisps = fbm(vec2(q.x * 2.6 + t * .06, q.y * 2.2 - t * .10)) * fbm(vec2(q.x * 5.5 - t * .11, q.y * 4.6 + t * .05) + 4.);
   float spray = exp(-dot(d, d) * 16.) * (.55 + .45 * fbm(vec2(q.x * 9. - t * .4, q.y * 9. - t * .7)));
   float mist = clamp(plume * wisps * 2.7 + spray * .55, 0., 1.);
-  col = mix(col, uMist, mist * .62);
+  col = mix(col, uMist, mist * .42);
+
+  // richer colour, as in the owner's picture (the still gets the same in App.css)
+  col = mix(vec3(dot(col, vec3(.213, .715, .072))), col, 1.3) * 1.12;
 
   gl_FragColor = vec4(clamp(col, 0., 1.), 1.);   // opaque; the parent's CSS mask shapes it
 }`
@@ -159,7 +160,9 @@ export default function HeroFalls({ paused = false }) {
     const uRes = U('uRes'), uTime = U('uTime'), uCover = U('uCover')
     const still = host.querySelector('.hero__falls-img')
 
+    let pos = ''
     const resize = () => {
+      if (still) pos = getComputedStyle(still).objectPosition     // set per breakpoint in App.css
       const dpr = Math.min(window.devicePixelRatio || 1, 1.5)
       const w = Math.max(1, Math.round(host.clientWidth * dpr)), h = Math.max(1, Math.round(host.clientHeight * dpr))
       canvas.width = w; canvas.height = h
@@ -177,10 +180,10 @@ export default function HeroFalls({ paused = false }) {
       raf = 0
       if (!ready || pausedRef.current || lost || document.hidden) return
       // keep the texture crop identical to the still's object-fit/position
-      const key = `${host.clientWidth}x${host.clientHeight}|${still ? still.style.objectPosition : ''}`
+      const key = `${host.clientWidth}x${host.clientHeight}|${pos}`
       if (key !== coverKey) {
         coverKey = key
-        gl.uniform4f(uCover, ...coverRect(host.clientWidth || 1, host.clientHeight || 1, PHOTO_W, PHOTO_H, still && still.style.objectPosition))
+        gl.uniform4f(uCover, ...coverRect(host.clientWidth || 1, host.clientHeight || 1, PHOTO_W, PHOTO_H, pos))
       }
       gl.uniform1f(uTime, (now - t0) / 1000)
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4)
@@ -240,12 +243,11 @@ export default function HeroFalls({ paused = false }) {
   return (
     <>
       <picture>
-        {/* sizes here is only the first guess (stacked, the photo is drawn about
-            2x the screen width); the Hero then sets the exact drawn width */}
+        {/* sizes = drawn width: the photo is wider than its box on tall screens */}
         <source media={PHONE} srcSet={srcSet('webp', 1920)} sizes="200vw" type="image/webp" />
         <source media={PHONE} srcSet={srcSet('jpg', 1920)} sizes="200vw" />
-        <source srcSet={srcSet('webp')} sizes="100vw" type="image/webp" />
-        <img src={SRC_FALLBACK} srcSet={srcSet('jpg')} sizes="100vw" alt="" className="hero__falls-img" width="1920" height="1162" decoding="async" />
+        <source srcSet={srcSet('webp')} sizes="max(100vw, 166vh)" type="image/webp" />
+        <img src={SRC_FALLBACK} srcSet={srcSet('jpg')} sizes="max(100vw, 166vh)" alt="" className="hero__falls-img" width="1920" height="1162" decoding="async" />
       </picture>
       <canvas ref={ref} className="hero__falls" aria-hidden="true" />
     </>

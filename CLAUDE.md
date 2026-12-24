@@ -4,6 +4,38 @@
 
 ---
 
+## STATUS @ 2026-12-24 — HERO FROM THE OWNER'S PICTURE (branch staging-hero-mockup, NOT merged)
+
+Stivo sent a finished picture of the home hero ("This is what I want can you
+make it Happen?"). It REPLACES the fog-wall / fog-bank / layoutHeroStage hero
+of 2026-12-10/12 (removed from the code; in git history).
+Files: src/App.jsx (Banner, Hero), src/components/Nav.jsx, HeroFalls.jsx,
+src/App.css (last block + the old stage blocks deleted), src/index.css
+(tokens, unused keyframes removed), index.html (DM Sans 700), 4 locales.
+1. PHOTO: same CC0 waterfall-v2 files, now full width. Position comes from
+   CSS object-position (HeroFalls reads it on resize). Nothing is measured
+   in JavaScript any more. Colour lift (saturation 1.3, brightness 1.12) is
+   in the shader AND as a CSS filter on the still: change both together.
+2. R + caption sit on the rock right of the falls. Assemble / explode on
+   scroll kept. --u in .hero-wrapper scales the whole composition.
+3. COLOURS (owner's picture, exception to Rule 1): --gold-bright, --pink,
+   --pink-deep. Used ONLY in the banner, nav and home hero. White on --pink
+   is fine for 19px+ bold only; small white text uses --pink-deep.
+4. LOGO in the nav: refynme-r-mark-v2-bright.svg (the R file with only its
+   fill colour changed; the original keeps MD5 5c0dff8b…) +
+   refynme-wordmark-v1.svg (traced from refynme-logo-gold.png) + live
+   tagline text. refynme-logo-gold.png stays for social previews.
+5. NAV: "Hormones & Vitamins" added (nav.hormones); Services has a dropdown.
+   The extra link shows from 1620px (EN) / 1800px (FR, ES); below that it
+   is in the Services dropdown. 1080/1081 breakpoint pair UNCHANGED.
+   Scrolled nav now sits at top 0 (was a 40px gap).
+6. Banner: "Book Now" pill removed (it covered the text on phones).
+7. Name stays "Mydwine" (the picture misspells it).
+OPEN: [ ] Stivo: approve + merge  [ ] Mydwine: pink + bright gold
+      [ ] real iPhone check
+
+---
+
 ## STATUS @ 2026-12-16 — GEO FIX (branch geo-crawlable, PR open, NOT merged)
 
 Brief: make refynme.com readable by search + AI crawlers. Owner (Stivo)

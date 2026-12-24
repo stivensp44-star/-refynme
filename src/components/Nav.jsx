@@ -10,6 +10,49 @@ import { titleFor } from '../pageTitles'
    stops ancestor paths lighting up on /services/dot-exams. */
 const navLinkClass = (base) => ({ isActive }) => `${base}${isActive ? ' is-active' : ''}`
 
+/* Services + its dropdown (desktop row only, 2026-12-24). The word is still
+   the link to /services; hovering the item or pressing the arrow opens the
+   list. Escape, leaving the item or tabbing out closes it. */
+function ServicesMenu() {
+  const { t } = useTranslation()
+  const [open, setOpen] = useState(false)
+  const btnRef = useRef(null)
+  const items = [
+    ['/weight-loss', 'nav.weightLoss'],
+    ['/aesthetics', 'nav.aesthetics'],
+    ['/services/hormone-vitamin-therapy', 'nav.hormones'],
+    ['/services/dot-exams', 'nav.dotExams'],
+  ]
+  return (
+    <li
+      className="nav__drop"
+      onMouseEnter={() => setOpen(true)}
+      onMouseLeave={() => setOpen(false)}
+      onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false) }}
+      onKeyDown={(e) => { if (e.key === 'Escape' && open) { setOpen(false); btnRef.current?.focus() } }}
+    >
+      <NavLink to="/services" end viewTransition className={navLinkClass('nav__link')} onClick={() => setOpen(false)}>{t('nav.services')}</NavLink>
+      <button
+        type="button"
+        ref={btnRef}
+        className="nav__drop-btn"
+        aria-expanded={open}
+        aria-controls="nav-services-menu"
+        aria-label={t('nav.services')}
+        onClick={(e) => setOpen(e.detail ? true : !open)}
+      >
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" aria-hidden="true"><path d="M5 9l7 7 7-7" /></svg>
+      </button>
+      <ul id="nav-services-menu" className="nav__drop-menu" hidden={!open}>
+        {items.map(([to, key]) => (
+          <li key={to}><Link to={to} viewTransition className="nav__drop-link" onClick={() => setOpen(false)}>{t(key)}</Link></li>
+        ))}
+      </ul>
+    </li>
+  )
+}
+
+
 /* ── THE shared Nav (unified 2026-08-07) ─────────────────────────────────
    One component for every page. There is no second Nav to update.
    banner prop: true on the homepage (nav sits below the 40px banner,
@@ -98,6 +141,7 @@ export default function Nav({ banner = false }) {
           <li><NavLink to="/services" end viewTransition className={navLinkClass('nav__overlay-link')} onClick={close}>{t('nav.services')}</NavLink></li>
           <li><NavLink to="/weight-loss" viewTransition className={navLinkClass('nav__overlay-link')} onClick={close}>{t('nav.weightLoss')}</NavLink></li>
           <li><NavLink to="/aesthetics" viewTransition className={navLinkClass('nav__overlay-link')} onClick={close}>{t('nav.aesthetics')}</NavLink></li>
+          <li><NavLink to="/services/hormone-vitamin-therapy" viewTransition className={navLinkClass('nav__overlay-link')} onClick={close}>{t('nav.hormones')}</NavLink></li>
           <li><NavLink to="/services/dot-exams" viewTransition className={navLinkClass('nav__overlay-link')} onClick={close}>{t('nav.dotExams')}</NavLink></li>
           <li><NavLink to="/contact" viewTransition className={navLinkClass('nav__overlay-link')} onClick={close}>{t('nav.contact')}</NavLink></li>
         </ul>
@@ -107,17 +151,18 @@ export default function Nav({ banner = false }) {
 
       <div className="nav__inner">
         <Link to="/" viewTransition className="nav__logo">
-          <img
-            src="/images/refynme-logo-gold.png"
-            alt="RefynMe Medical Aesthetics & Wellness"
-            className="nav-logo-img"
-          />
+          <img src="/images/refynme-r-mark-v2-bright.svg" alt="" className="brand__mark" width="704" height="832" />
+          <span className="brand__text">
+            <img src="/images/refynme-wordmark-v1.svg" alt="RefynMe" className="brand__word" />
+            <span className="brand__tag">Medical Aesthetics &amp; Wellness</span>
+          </span>
         </Link>
         <ul className="nav__links">
           <li><NavLink to="/about" viewTransition className={navLinkClass('nav__link')}>{t('nav.about')}</NavLink></li>
-          <li><NavLink to="/services" end viewTransition className={navLinkClass('nav__link')}>{t('nav.services')}</NavLink></li>
+          <ServicesMenu />
           <li><NavLink to="/weight-loss" viewTransition className={navLinkClass('nav__link')}>{t('nav.weightLoss')}</NavLink></li>
           <li><NavLink to="/aesthetics" viewTransition className={navLinkClass('nav__link')}>{t('nav.aesthetics')}</NavLink></li>
+          <li className="nav__item--wide"><NavLink to="/services/hormone-vitamin-therapy" viewTransition className={navLinkClass('nav__link')}>{t('nav.hormones')}</NavLink></li>
           <li><NavLink to="/services/dot-exams" viewTransition className={navLinkClass('nav__link')}>{t('nav.dotExams')}</NavLink></li>
           <li><NavLink to="/contact" viewTransition className={navLinkClass('nav__link')}>{t('nav.contact')}</NavLink></li>
         </ul>
