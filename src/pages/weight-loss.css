@@ -1,0 +1,534 @@
+/* ════════════════════════════════════════════
+   MEDICAL WEIGHT LOSS — Espresso Gold
+   Every rule is scoped to .wl-espresso, so no other page is touched.
+   Brand variables only (no new colours, no new fonts). Keyframes live in
+   index.css. The wording, the gallery component and the shared nav and
+   footer are unchanged.
+════════════════════════════════════════════ */
+.wl-espresso { background: var(--espresso-dark); }
+
+/* ── Hero ─────────────────────────────────── */
+.wl-espresso .page-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  justify-content: flex-start;
+  text-align: left;
+  padding: 168px 7% 88px;
+  min-height: clamp(640px, 53vw, 940px);
+}
+/* The portrait: sized to the photo's own shape and pinned right, so it is
+   never stretched. It fades into the espresso on the left and at the foot:
+   no frame, no card, no edge. */
+.wl-hero-art {
+  position: absolute;
+  z-index: -1;
+  top: 72px;
+  right: 0;
+  height: calc(100% - 72px);
+  aspect-ratio: 1860 / 846;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask-image:
+    linear-gradient(90deg, transparent 6%, var(--espresso-dark) 48%),
+    linear-gradient(0deg, transparent 0, var(--espresso-dark) 18%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(90deg, transparent 6%, var(--espresso-dark) 48%),
+    linear-gradient(0deg, transparent 0, var(--espresso-dark) 18%);
+  mask-composite: intersect;
+}
+.wl-hero-art__cam {
+  position: absolute;
+  inset: 0;
+  /* Anchored to the top edge, so the camera move never crops her hair. */
+  transform-origin: 76% 0;
+}
+.wl-hero-art picture,
+.wl-hero-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+.wl-hero-art :is(.wl-hero-art__glow, .wl-hero-art__ray, .wl-hero-art__sheen, .wl-hero-art__grain) {
+  position: absolute;
+  display: block;
+}
+/* Warm bloom behind the head and shoulders. */
+.wl-hero-art__glow {
+  left: 60%;
+  top: -8%;
+  width: 34%;
+  height: 78%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--gold-light) 34%, transparent), transparent);
+  mix-blend-mode: screen;
+  opacity: .35;
+}
+/* A soft shaft of light, slanted like the one already in the photograph. */
+.wl-hero-art__ray {
+  left: 50%;
+  top: -12%;
+  width: 26%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--gold-light) 24%, transparent) 50%, transparent);
+  -webkit-mask-image: linear-gradient(180deg, var(--espresso-dark) 30%, transparent 82%);
+  mask-image: linear-gradient(180deg, var(--espresso-dark) 30%, transparent 82%);
+  mix-blend-mode: screen;
+  transform: skewX(-22deg);
+  opacity: .3;
+}
+/* Light travelling up the satin drape only. A soft-edged window over the
+   fabric on the right, clear of the figure. */
+.wl-hero-art__sheen {
+  inset: 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 87%, var(--espresso-dark) 95%);
+  mask-image: linear-gradient(90deg, transparent 87%, var(--espresso-dark) 95%);
+  mix-blend-mode: overlay;
+}
+.wl-hero-art__sheen::before {
+  content: "";
+  position: absolute;
+  left: 82%;
+  right: 0;
+  top: 0;
+  height: 34%;
+  background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--gold-light) 70%, transparent) 50%, transparent);
+  opacity: 0;
+}
+/* Very fine film grain. Still, not animated. */
+.wl-hero-art__grain {
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+  opacity: .1;
+}
+/* Keeps the words readable where they sit near the light. */
+.wl-espresso .page-hero::after {
+  content: "";
+  position: absolute;
+  inset: 72px 0 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(90deg, var(--espresso-dark) 18%, color-mix(in srgb, var(--espresso-dark) 55%, transparent) 44%, transparent 62%);
+}
+.wl-espresso .page-hero__inner {
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+  align-items: flex-start;
+  color: var(--white);
+}
+.wl-espresso .page-hero__label {
+  font: 400 1.5rem var(--font-serif);
+  text-transform: none;
+  letter-spacing: normal;
+  color: var(--gold-light);
+}
+.wl-espresso .page-hero__heading {
+  max-width: min(58%, 9em);
+  font-size: clamp(3.2rem, 6.6vw, 6.8rem);
+  line-height: 1.05;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+.wl-espresso .page-hero__title-gold { color: var(--gold-light); }
+.wl-espresso .wl-title__a {
+  display: block;
+  color: var(--white);
+  font-style: normal;
+}
+.wl-espresso .page-hero__credential {
+  max-width: 54%;
+  margin-top: 4px;
+  font-size: clamp(1rem, 1.5vw, 1.35rem);
+  font-weight: 400;
+  color: var(--gold-light);
+  text-transform: none;
+  letter-spacing: 0.01em;
+}
+.wl-espresso .page-hero__sub {
+  max-width: min(50%, 52ch);
+  font-size: clamp(1rem, 1.3vw, 1.2rem);
+  line-height: 1.6;
+  letter-spacing: 0.01em;
+  color: var(--cream);
+}
+.wl-espresso :is(.page-hero, .dot-cta-section) .btn--rose {
+  border-radius: 999px;
+  padding: 16px 32px;
+  font-size: 15px;
+}
+.wl-espresso :is(.page-hero, .dot-cta-section) .btn--rose:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 3px;
+}
+/* Pause / play for the slow background motion. */
+.wl-motion {
+  position: absolute;
+  z-index: 2;
+  top: 88px;
+  right: 20px;
+  display: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent);
+  background: color-mix(in srgb, var(--espresso-dark) 60%, transparent);
+  fill: var(--cream);
+  opacity: .7;
+  cursor: pointer;
+  transition: opacity .2s ease-out, transform .16s ease-out;
+}
+.wl-motion:active { transform: scale(0.97); }
+.wl-motion:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; opacity: 1; }
+@media (hover: hover) { .wl-motion:hover { opacity: 1; } }
+
+/* ── Sections (shared look) ───────────────── */
+.wl-espresso :is(.dot-section, .dot-cta-section) {
+  padding: 96px 6%;
+  text-align: center;
+}
+.wl-espresso .dot-section__inner { max-width: 1280px; gap: 56px; }
+.wl-espresso :is(.dot-heading, .dot-cta-heading) {
+  font: 400 clamp(2.2rem, 4vw, 4rem)/1.15 var(--font-serif);
+  letter-spacing: -0.01em;
+  color: var(--cream);
+  text-wrap: balance;
+}
+.wl-espresso :is(.dot-card__body, .wl-step__body, .dot-body, .wl-results__disclaimer) {
+  color: color-mix(in srgb, var(--cream) 86%, transparent);
+  font-size: 1.0625rem;
+  font-weight: 400;
+  line-height: 1.7;
+  letter-spacing: 0.01em;
+}
+
+/* ── How We Help ──────────────────────────── */
+.wl-help__head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(16px, 3vw, 48px);
+}
+.wl-thread {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 300px;
+  height: 44px;
+  stroke: var(--gold);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  overflow: visible;
+  opacity: .85;
+  -webkit-mask-image: linear-gradient(90deg, transparent, var(--espresso-dark) 22%, var(--espresso-dark) 78%, transparent);
+  mask-image: linear-gradient(90deg, transparent, var(--espresso-dark) 22%, var(--espresso-dark) 78%, transparent);
+}
+.wl-thread path + path { stroke-width: .8; opacity: .55; }
+.wl-thread--flip { transform: scaleX(-1); }
+.wl-espresso .dot-cards { grid-template-columns: repeat(4, 1fr); gap: 0; }
+.wl-espresso .dot-card {
+  padding: 12px clamp(16px, 2.2vw, 36px);
+  gap: 14px;
+  background-color: transparent;
+  border: 0;
+  border-radius: 0;
+}
+.wl-espresso .dot-card + .dot-card {
+  border-left: 1px solid color-mix(in srgb, var(--gold) 38%, transparent);
+}
+.wl-espresso :is(.dot-card__title, .wl-step__title) {
+  font: 400 clamp(1.35rem, 1.8vw, 1.75rem)/1.3 var(--font-serif);
+  color: var(--gold-light);
+}
+@media (hover: hover) {
+  .wl-espresso .dot-card:hover { background-color: color-mix(in srgb, var(--espresso-mid) 55%, transparent); }
+}
+
+/* ── Is This Right For You? ───────────────── */
+.wl-espresso .wl-fit .dot-section__inner {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  align-items: center;
+  gap: clamp(32px, 6vw, 96px);
+  text-align: left;
+}
+.wl-espresso .wl-fit__b {
+  display: block;
+  font-style: italic;
+  color: var(--gold-light);
+}
+.wl-espresso .wl-fit .dot-body {
+  position: relative;
+  padding: 8px 0 8px clamp(28px, 5vw, 80px);
+  font-size: clamp(1.0625rem, 1.35vw, 1.25rem);
+}
+.wl-espresso .wl-fit .dot-body::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: color-mix(in srgb, var(--gold) 70%, transparent);
+  transform-origin: top;
+}
+
+/* ── What to Expect ───────────────────────── */
+.wl-espresso .wl-steps { position: relative; gap: 0; }
+.wl-espresso .wl-steps::before {
+  content: "";
+  position: absolute;
+  top: 32px;
+  left: 16.666%;
+  right: 16.666%;
+  height: 1px;
+  background: color-mix(in srgb, var(--gold) 60%, transparent);
+  transform-origin: left;
+}
+.wl-espresso .wl-step {
+  position: relative;
+  align-items: center;
+  gap: 12px;
+  padding: 0 clamp(16px, 3vw, 48px);
+  border: 0;
+}
+.wl-espresso .wl-step__num {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 10px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--gold) 60%, transparent);
+  background: var(--espresso-dark);
+  color: var(--gold-light);
+  font-size: 1.45rem;
+  font-weight: 400;
+  opacity: 1;
+}
+.wl-espresso .wl-step__title { color: var(--cream); }
+
+/* ── Real patient. Real results. ──────────────
+   Layout only. The four photographs are shown whole (contain), at equal
+   size, with no filter, no grade and no movement. */
+.wl-espresso .wl-results__head .dot-body { max-width: 60ch; margin: 0 auto; }
+.wl-espresso .wl-results__pairs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 44px);
+}
+.wl-espresso .wl-results__pair { gap: 8px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.wl-espresso .wl-results__imgwrap {
+  aspect-ratio: auto;
+  overflow: visible;
+  background: transparent;
+  border-radius: 0;
+}
+.wl-espresso .wl-results__img { height: auto; aspect-ratio: 3 / 4; border-radius: 4px; }
+.wl-espresso .wl-results__label {
+  position: static;
+  display: block;
+  padding: 12px 0 0;
+  background: transparent;
+  border-radius: 0;
+  color: var(--cream);
+  font: 400 1.15rem var(--font-serif);
+  text-transform: none;
+  letter-spacing: normal;
+}
+.wl-espresso .wl-results__caption { color: var(--gold-light); font-size: 1rem; }
+.wl-espresso .wl-results__disclaimer { max-width: 96ch; margin: 0 auto; font-size: 1rem; }
+
+/* ── Ready to Start? ──────────────────────── */
+.wl-espresso .dot-cta-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  gap: 32px;
+  padding-block: 120px;
+  background: radial-gradient(ellipse 62% 95% at 50% 100%, var(--espresso-mid), var(--espresso-dark) 78%);
+}
+.wl-espresso .dot-cta-heading { font-style: normal; }
+.wl-sweep {
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  bottom: 0;
+  width: 50%;
+  height: 82%;
+  stroke: var(--gold);
+  opacity: .55;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, var(--espresso-dark) 62%, transparent 99%);
+  mask-image: linear-gradient(90deg, var(--espresso-dark) 62%, transparent 99%);
+}
+.wl-sweep path { stroke-width: 1; vector-effect: non-scaling-stroke; }
+.wl-sweep--flip { left: auto; right: 0; transform: scaleX(-1); }
+
+/* ── Tablet ───────────────────────────────── */
+@media (max-width: 1050px) {
+  .wl-espresso .dot-cards { grid-template-columns: repeat(2, 1fr); row-gap: 40px; }
+  .wl-espresso .dot-card:nth-child(3) { border-left: 0; }
+  .wl-espresso .wl-results__pairs { grid-template-columns: 1fr; max-width: 680px; margin: 0 auto; width: 100%; }
+}
+@media (max-width: 900px) {
+  .wl-espresso .page-hero__heading { max-width: 52%; }
+  .wl-espresso :is(.page-hero__credential, .page-hero__sub) { max-width: 46%; }
+}
+@media (max-width: 768px) {
+  .wl-espresso :is(.dot-section, .dot-cta-section) { padding: 64px 6%; }
+  .wl-espresso .dot-cta-section { padding-block: 80px; }
+  .wl-espresso .dot-section__inner { gap: 36px; }
+  .wl-espresso .wl-fit .dot-section__inner { grid-template-columns: 1fr; gap: 28px; }
+  .wl-espresso .wl-fit__b { display: inline; }
+  .wl-espresso .wl-fit .dot-body { padding: 28px 0 0; }
+  .wl-espresso .wl-fit .dot-body::before { bottom: auto; width: 56px; height: 1px; transform-origin: left; }
+  /* The three steps read top to bottom, joined by a fine line. */
+  .wl-espresso .wl-steps { grid-template-columns: 1fr; gap: 36px; }
+  .wl-espresso .wl-steps::before { display: none; }
+  .wl-espresso .wl-step {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    column-gap: 20px;
+    row-gap: 6px;
+    align-items: start;
+    padding: 0;
+    text-align: left;
+  }
+  .wl-espresso .wl-step__num { grid-row: span 2; margin: 0; }
+  .wl-espresso .wl-step__title { align-self: end; padding-top: 6px; }
+  .wl-espresso .wl-step:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 32px;
+    top: 64px;
+    bottom: -36px;
+    width: 1px;
+    background: color-mix(in srgb, var(--gold) 45%, transparent);
+  }
+  .wl-sweep { height: 36%; opacity: .34; }
+}
+
+/* ── Phone: portrait first, then the words ── */
+@media (max-width: 700px) {
+  .wl-espresso .page-hero {
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    padding: 72px 0 64px;
+    min-height: 0;
+  }
+  .wl-espresso .page-hero::after { display: none; }
+  .wl-hero-art {
+    position: relative;
+    z-index: 0;
+    top: auto;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 850 / 680;
+    -webkit-mask-image: linear-gradient(0deg, transparent 0, var(--espresso-dark) 32%);
+    -webkit-mask-composite: source-over;
+    mask-image: linear-gradient(0deg, transparent 0, var(--espresso-dark) 32%);
+    mask-composite: add;
+  }
+  .wl-hero-art__cam { transform-origin: 48% 0; }
+  .wl-hero-art__glow { left: 26%; top: -6%; width: 56%; height: 74%; }
+  .wl-hero-art__ray { left: 4%; width: 42%; }
+  .wl-hero-art__sheen {
+    -webkit-mask-image: linear-gradient(90deg, transparent 74%, var(--espresso-dark) 88%);
+    mask-image: linear-gradient(90deg, transparent 74%, var(--espresso-dark) 88%);
+  }
+  .wl-hero-art__sheen::before { left: 62%; }
+  .wl-espresso .page-hero__inner {
+    position: relative;
+    z-index: 1;
+    margin-top: -72px;
+    padding: 0 6%;
+    gap: 10px;
+  }
+  .wl-espresso .page-hero__label { font-size: 1.25rem; margin-bottom: 0; }
+  .wl-espresso .page-hero__heading { max-width: 100%; font-size: clamp(2.5rem, 10.6vw, 4rem); }
+  .wl-espresso :is(.page-hero__credential, .page-hero__sub) { max-width: 100%; }
+  .wl-espresso .page-hero__credential { margin-top: 0; }
+  .wl-motion { top: 84px; right: 12px; }
+}
+@media (max-width: 580px) {
+  .wl-thread { display: none; }
+  .wl-espresso .dot-cards { grid-template-columns: 1fr; row-gap: 0; }
+  .wl-espresso .dot-card { padding: 26px 0; }
+  .wl-espresso .dot-card:first-child { padding-top: 0; }
+  .wl-espresso .dot-card + .dot-card {
+    border-left: 0;
+    border-top: 1px solid color-mix(in srgb, var(--gold) 28%, transparent);
+  }
+}
+
+/* ── Motion ───────────────────────────────────
+   Runs only for visitors who have not asked for reduced motion. Without
+   JavaScript every section is simply visible. */
+@media (prefers-reduced-motion: no-preference) {
+  .wl-motion { display: grid; }
+
+  /* Hero: one slow push in, then a slow continuous drift. Text settles once. */
+  .wl-hero-art__cam {
+    animation: wlPush 5.2s cubic-bezier(.22, .61, .36, 1) both,
+      wlDrift 13s ease-in-out 5.2s infinite alternate;
+  }
+  .wl-hero-art__glow { animation: wlGlow 7s ease-in-out infinite; }
+  .wl-hero-art__ray { animation: wlRay 9s ease-in-out infinite; }
+  .wl-hero-art__sheen::before { animation: wlSheen 8s linear 1.5s infinite; }
+  .wl-espresso:is([data-motion="paused"], [data-hero-off], [data-tab-off]) .wl-hero-art :is(.wl-hero-art__cam, .wl-hero-art__glow, .wl-hero-art__ray),
+  .wl-espresso:is([data-motion="paused"], [data-hero-off], [data-tab-off]) .wl-hero-art__sheen::before {
+    animation-play-state: paused;
+  }
+  .wl-espresso .page-hero__inner > * { animation: wlRise .7s cubic-bezier(.23, 1, .32, 1) both; }
+  .wl-espresso .page-hero__inner > :nth-child(2) { animation-delay: .07s; }
+  .wl-espresso .page-hero__inner > :nth-child(3) { animation-delay: .14s; }
+  .wl-espresso .page-hero__inner > :nth-child(4) { animation-delay: .21s; }
+  .wl-espresso .page-hero__inner > :nth-child(5) { animation-delay: .28s; }
+
+  .wl-espresso .dot-card { transition: background-color .35s ease-out; }
+
+  /* Sections settle into place once, as they come into view. */
+  .wl-espresso[data-js] [data-reveal] :is(.dot-heading, .dot-card, .dot-body, .wl-step__num, .wl-step__title, .wl-step__body),
+  .wl-espresso[data-js] .wl-results .wl-results__head,
+  .wl-espresso[data-js] .dot-cta-section :is(.dot-cta-heading, .btn) {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity .7s ease-out, transform .7s cubic-bezier(.23, 1, .32, 1), background-color .35s ease-out;
+    transition-delay: calc(var(--i, 0) * 110ms);
+  }
+  .wl-espresso[data-js] [data-in] :is(.dot-heading, .dot-card, .dot-body, .wl-step__num, .wl-step__title, .wl-step__body),
+  .wl-espresso[data-js] .wl-results[data-in] .wl-results__head,
+  .wl-espresso[data-js] .dot-cta-section[data-in] :is(.dot-cta-heading, .btn) {
+    opacity: 1;
+    transform: none;
+  }
+  .wl-espresso[data-js] .wl-fit .dot-body { transition-delay: .15s; }
+  .wl-espresso[data-js] .dot-cta-section .btn { transition-delay: .12s; }
+  /* Timeline: the line first, then 01, 02, 03, then the words. */
+  .wl-espresso[data-js] .wl-step__num { transition-delay: calc(.25s + var(--i, 0) * .22s); }
+  .wl-espresso[data-js] :is(.wl-step__title, .wl-step__body) { transition-delay: calc(.45s + var(--i, 0) * .22s); }
+  .wl-espresso[data-js] .wl-steps::before { transform: scaleX(0); transition: transform 1.1s cubic-bezier(.23, 1, .32, 1); }
+  .wl-espresso[data-js] [data-in] .wl-steps::before { transform: none; }
+  .wl-espresso[data-js] .wl-fit .dot-body::before { transform: scaleY(0); transition: transform .9s cubic-bezier(.23, 1, .32, 1) .2s; }
+  .wl-espresso[data-js] .wl-fit[data-in] .dot-body::before { transform: none; }
+  /* Gold threads draw themselves in. */
+  .wl-espresso[data-js] :is(.wl-thread, .wl-sweep) path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 1.5s cubic-bezier(.4, 0, .2, 1);
+    transition-delay: calc(.1s + var(--i, 0) * 90ms);
+  }
+  .wl-espresso[data-js] [data-in] :is(.wl-thread, .wl-sweep) path { stroke-dashoffset: 0; }
+}
+@media (max-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .wl-espresso[data-js] .wl-fit .dot-body::before { transform: scaleX(0); }
+}

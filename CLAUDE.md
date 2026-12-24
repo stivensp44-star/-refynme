@@ -4,6 +4,41 @@
 
 ---
 
+## STATUS @ 2026-12-24 — WEIGHT LOSS PAGE "ESPRESSO GOLD" (approved by Stivo in chat 2026-12-24, "Please do"; merged to main)
+
+Owner brief (Stivo, 2026-12-24): design-only redesign of /weight-loss to his
+approved "Espresso Gold" mockup, with slow cinematic motion on the hero
+portrait. He reviewed the recordings and screenshots, then approved go-live.
+WHERE IT LIVES: src/pages/weight-loss.css (new; every rule scoped to
+.wl-espresso), src/pages/WeightLoss.jsx, keyframes wl* in src/index.css,
+public/images/weight-loss/portrait.webp (supplied) + portrait-phone.webp
+(a crop of the same file, nothing redrawn).
+SHARED FILE TOUCHED: src/pages/PageShell.jsx gained ONE optional prop,
+heroExtra (decorative layers inside the hero). Pages that pass nothing are
+unchanged (10 other pages pixel-identical at 1440 + 390).
+NOT TOUCHED: wording (rendered text identical in EN/FR/ES), locale files,
+ResultsGallery.jsx, the 4 patient photos and their alts, Nav, Footer, booking
+(still ZANDA_BOOKING_URL), titles/meta/JSON-LD/sitemap, Mydou script tag.
+The two-tone headings split the SAME string in the page code (first word /
+last two words); no translation key was added or edited.
+OWNER-BRIEF EXCEPTIONS (this page only): pill booking buttons in the hero and
+closing section; section headings in regular-weight Playfair.
+MOTION = CAMERA + LIGHT ONLY. The woman is NOT animated (no image-to-video
+tool was available without a paid outside service; brief forbids that without
+approval). The whole photo scales as one piece (never bent), light layers
+move over it, a pause button stops it, it stops off screen / hidden tab, and
+reduced-motion visitors get the still photo. Do not describe it as her moving.
+PORTRAIT: an AI-made model image supplied by the owner. It is decoration
+(empty alt, aria-hidden). NEVER caption or present her as a patient or as a
+result: the real patient photos are further down the same page.
+Rule 18 check on the portrait: no brand marks.
+OPEN: [x] Stivo: review + approve go-live  [ ] real iPhone check
+  [ ] Mydou position could not be checked off the real domain
+  [ ] booking button text on rose is 3.66:1 (sitewide, older than this work;
+      needs 4.5:1) - owner decision  [ ] pause button label is English only
+
+---
+
 ## STATUS @ 2026-12-24 — FLOWING WATER (approved by Stivo in chat 2026-12-24, "yes now i can see it"; merged to main)
 
 Stivo 2026-12-24: "the waterfall remains animated like a real waterfall",

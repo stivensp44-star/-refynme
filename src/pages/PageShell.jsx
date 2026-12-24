@@ -71,7 +71,9 @@ export function Footer() {
 }
 
 /* ── Page Shell ─────────────────────────────────────────── */
-export function PageShell({ title, subtitle, credential, children }) {
+/* heroExtra (optional): decorative layers a page places inside its hero.
+   Pages that pass nothing render exactly as before. */
+export function PageShell({ title, subtitle, credential, heroExtra, children }) {
   const { t } = useTranslation()
   useEffect(() => {
     window.scrollTo(0, 0)
@@ -82,6 +84,7 @@ export function PageShell({ title, subtitle, credential, children }) {
       <Nav />
 
       <main className="page-hero">
+        {heroExtra}
         <div className="page-hero__inner">
           <p className="label label--gold page-hero__label">RefynMe</p>
           <h1 className="page-hero__heading">
