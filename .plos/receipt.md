@@ -21,3 +21,10 @@ Checked: project CLAUDE.md, owner brief + RefynMe-About.html reference, the live
 Design consultation: skipped - the owner supplied the reference design. The .patch named in the brief was not attached; built from the HTML reference.
 Not used: GSAP (CSS only, no new dependency), security-audit (no forms, logins or payments changed).
 QA: Playwright Chrome + WebKit, Lighthouse. Emulation only, no physical phone.
+
+## 2026-12-24 — Aesthetics "The Art of Precision" (branch design/aesthetics-art-of-precision)
+Checked: project CLAUDE.md, owner brief, RefynMe-Portrait.html (images extracted from the file, not screenshots), the two reference screenshots, current Aesthetics page. PLOS map, design list and plo-skills were read earlier this session (not re-opened).
+Design consultation: skipped - the owner supplied the reference design.
+Hero photo: AI-edited version rejected after a face-by-face comparison (people redrawn). Wall recolour of the original: HSV blue mask (hue 106 +/-16..24, saturation > 22), kept only where connected to the frame edge, colour swapped in Lab with each pixel's own lightness kept; dark trim neutralised instead of tinted.
+Not used: GSAP (CSS only), security-audit (no forms, logins or payments changed).
+QA: Playwright Chrome (11 widths x 3 languages) + WebKit (3), Lighthouse. Emulation only, no physical phone.

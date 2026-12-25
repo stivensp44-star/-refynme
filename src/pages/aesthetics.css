@@ -292,3 +292,327 @@
 @media (max-width: 768px) and (prefers-reduced-motion: no-preference) {
   .aes-espresso[data-js] .aes-creds__content::before { transform: scaleX(0); }
 }
+
+
+/* ════════════════════════════════════════════════════════════════════
+   "THE ART OF PRECISION" (owner brief 2026-12-24) — layered on top of the
+   Espresso Gold rules above. Still scoped to .aes-espresso, brand variables
+   only, keyframes in index.css. Wording, links and the clinical photographs
+   are unchanged. Two pictures are new:
+   - the hero photograph with its wall recoloured to beige (same photo,
+     people untouched);
+   - a large faded portrait behind the treatments heading. It is an artistic
+     decoration (CSS background, not in the reading order). It is NOT a
+     patient and NOT a result, and must never be captioned as one.
+   ════════════════════════════════════════════════════════════════════ */
+
+/* ── Hero: photograph blended into the page, no frame ───────────── */
+.aes-espresso .aes-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  min-height: clamp(720px, 62vw, 980px);
+  padding: 140px max(6%, calc((100% - 1440px) / 2)) 96px;
+  background: radial-gradient(ellipse at 32% 55%, var(--espresso-mid), var(--espresso-dark) 69%);
+}
+.aes-espresso .aes-hero__left {
+  position: relative;
+  z-index: 1;
+  width: 50%;
+  align-items: flex-start;
+  text-align: left;
+}
+.aes-espresso .aes-hero__left .label {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.aes-espresso .aes-hero__left .label::before {
+  content: "";
+  flex: none;
+  width: 54px;
+  height: 1px;
+  background: var(--gold);
+  transform-origin: left;
+}
+.aes-espresso .aes-hero__heading { font-size: clamp(40px, 4.5vw, 80px); line-height: 1.1; }
+.aes-espresso .aes-hero__body { max-width: min(42ch, 95%); }
+
+/* The whole photograph is shown (its own 920:1227 shape, nothing cropped on
+   computers); its edges dissolve into the espresso. */
+.aes-espresso .aes-hero__right {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: auto;
+  right: max(0px, calc((100% - 1680px) / 2));
+  display: block;
+  width: auto;
+  height: 100%;
+  min-height: 0;
+  aspect-ratio: 920 / 1227;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask-image:
+    linear-gradient(90deg, transparent 0%, #000 34%, #000 88%, transparent 100%),
+    linear-gradient(180deg, transparent 2%, #000 9%, #000 80%, transparent 99%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(90deg, transparent 0%, #000 34%, #000 88%, transparent 100%),
+    linear-gradient(180deg, transparent 2%, #000 9%, #000 80%, transparent 99%);
+  mask-composite: intersect;
+}
+.aes-espresso .aes-hero__right picture {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  animation: none;
+}
+.aes-espresso .aes-hero__photo,
+.aes-espresso .aes-hero__photo:hover {
+  object-fit: cover;
+  object-position: 50% 0;
+  transform-origin: 56% 46%;
+}
+/* a little espresso over the far left of the photo so the join never bands */
+.aes-espresso .aes-hero__right::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, color-mix(in srgb, var(--espresso) 70%, transparent) 0%, transparent 42%);
+  pointer-events: none;
+}
+/* browsers without masks: keep the photo, soften it with overlays instead */
+@supports not ((mask-image: linear-gradient(#000, #000)) or (-webkit-mask-image: linear-gradient(#000, #000))) {
+  .aes-espresso .aes-hero__right::after {
+    background:
+      linear-gradient(90deg, var(--espresso-dark) 0%, transparent 40%),
+      linear-gradient(0deg, var(--espresso-dark) 0%, transparent 22%);
+  }
+  .aes-espresso .aes-treatments::before { display: none; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .aes-espresso :is(.aes-hero, .aes-cta-strip) .btn { transition: transform .3s cubic-bezier(.22, 1, .36, 1), box-shadow .3s ease-out, background-color .3s ease-out, border-color .3s ease-out; }
+  .aes-espresso :is(.aes-hero, .aes-cta-strip) .btn:hover { transform: translateY(-2px); }
+  .aes-espresso :is(.aes-hero, .aes-cta-strip) .btn--rose:hover,
+  .aes-espresso .aes-cta-strip .btn:hover { box-shadow: 0 12px 26px -10px color-mix(in srgb, var(--rose) 70%, transparent); }
+}
+.aes-espresso :is(.aes-hero, .aes-cta-strip) .btn:active { transform: scale(.97); }
+
+/* gold rule with a small diamond between hero and treatments */
+.aes-espresso .aes-divider {
+  position: relative;
+  z-index: 1;
+  width: 88%;
+  margin: 0 auto;
+}
+.aes-espresso .aes-divider::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -5px;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  background: var(--gold);
+  outline: 6px solid var(--espresso-dark);
+  transform: rotate(45deg);
+}
+
+/* ── Treatments: the oversized faded portrait ───────────────────── */
+.aes-espresso .aes-treatments {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.aes-espresso .aes-treatments::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -6vw;
+  z-index: -1;
+  width: min(52vw, 850px);
+  aspect-ratio: 1;
+  pointer-events: none;
+  background: url(/images/aesthetics/bronze-portrait.jpg) center / cover no-repeat;
+  background-image: image-set(
+    url(/images/aesthetics/bronze-portrait.webp) type("image/webp"),
+    url(/images/aesthetics/bronze-portrait.jpg) type("image/jpeg"));
+  mix-blend-mode: screen;
+  opacity: .49;
+  transform-origin: 40% 40%;
+  -webkit-mask-image:
+    linear-gradient(90deg, #000 45%, transparent 96%),
+    linear-gradient(180deg, transparent 0%, #000 17%, #000 50%, transparent 94%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(90deg, #000 45%, transparent 96%),
+    linear-gradient(180deg, transparent 0%, #000 17%, #000 50%, transparent 94%);
+  mask-composite: intersect;
+}
+
+/* three columns, each under a small gold symbol (the boxes that used to be
+   empty placeholders) */
+.aes-espresso .aes-card__placeholder {
+  display: block;
+  position: relative;
+  width: 46px;
+  height: 46px;
+  min-height: 0;
+  aspect-ratio: auto;
+  margin: 0 auto 6px;
+  background: none;
+  border: 1px solid var(--gold);
+  border-radius: 50% 0 50% 50%;
+  transform: rotate(-45deg);
+  transition: transform .5s cubic-bezier(.22, 1, .36, 1), border-color .5s ease-out;
+}
+.aes-espresso .aes-card:nth-child(2) .aes-card__placeholder { border-radius: 100% 0; }
+.aes-espresso .aes-card:nth-child(3) .aes-card__placeholder { border-radius: 50%; }
+.aes-espresso .aes-card__placeholder::before {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border: 1px solid var(--gold-light);
+  border-radius: inherit;
+}
+@media (hover: hover) and (pointer: fine) {
+  .aes-espresso .aes-card:hover { background-color: transparent; background-image: radial-gradient(ellipse 70% 60% at 50% 30%, color-mix(in srgb, var(--gold) 9%, transparent), transparent); }
+  .aes-espresso .aes-card:hover .aes-card__placeholder { transform: rotate(-45deg) scale(1.1); border-color: var(--gold-light); }
+}
+
+/* gallery: alternating heights, one large soft corner each */
+.aes-espresso .aes-shots__grid { gap: clamp(14px, 2vw, 28px); padding-bottom: 28px; }
+.aes-espresso .aes-shots__grid picture:nth-child(even) { margin-top: 28px; margin-bottom: -28px; }
+.aes-espresso .aes-shots__photo {
+  border-color: color-mix(in srgb, var(--gold) 45%, transparent);
+  border-radius: clamp(40px, 5vw, 76px) 4px 4px 4px;
+}
+.aes-espresso .aes-shots__grid picture:nth-child(even) .aes-shots__photo { border-radius: 4px 4px clamp(40px, 5vw, 76px) 4px; }
+
+/* ── Medical training: the photo's edges melt into the section ───── */
+.aes-espresso .aes-creds { background: radial-gradient(ellipse 60% 80% at 22% 50%, var(--espresso-mid), var(--espresso) 72%); }
+.aes-espresso .aes-creds__photo,
+.aes-espresso .aes-creds__photo:hover {
+  height: auto;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  -webkit-mask-image:
+    linear-gradient(90deg, transparent 0%, #000 12%, #000 70%, transparent 100%),
+    linear-gradient(180deg, transparent 0%, #000 10%, #000 74%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(90deg, transparent 0%, #000 12%, #000 70%, transparent 100%),
+    linear-gradient(180deg, transparent 0%, #000 10%, #000 74%, transparent 100%);
+  mask-composite: intersect;
+}
+@media (min-width: 769px) {
+  .aes-espresso .aes-creds__grid { grid-template-columns: minmax(260px, 420px) 1fr; }
+}
+
+/* ── Closing ─────────────────────────────────────────────────────── */
+.aes-espresso .aes-cta-strip {
+  border-top: 1px solid color-mix(in srgb, var(--gold) 38%, transparent);
+  background: radial-gradient(ellipse at 50% 130%, var(--espresso-mid), var(--espresso-dark));
+}
+
+/* ── Questions: heading left, answers right ─────────────────────── */
+@media (min-width: 901px) {
+  .aes-espresso .aes-faq__inner {
+    display: grid;
+    grid-template-columns: 35% 1fr;
+    column-gap: 8%;
+    align-items: start;
+    max-width: 1200px;
+  }
+  .aes-espresso .aes-faq .aes-section-header { align-items: flex-start; text-align: left; }
+}
+
+/* ── Tablet and phone ───────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .aes-espresso .aes-hero {
+    --shot: min(100vw, 540px);
+    display: block;
+    min-height: 0;
+    padding: calc(72px + var(--shot) * 1.14 - 16px) 6% 64px;
+  }
+  .aes-espresso .aes-hero__left { width: 100%; gap: 16px; padding: 0; }
+  .aes-espresso .aes-hero__heading { font-size: clamp(30px, 8.8vw, 56px); }
+  .aes-espresso .aes-hero__btns { width: 100%; justify-content: flex-start; }
+  .aes-espresso .aes-hero__right {
+    top: 72px;
+    bottom: auto;
+    left: 50%;
+    right: auto;
+    width: var(--shot);
+    height: calc(var(--shot) * 1.14);
+    aspect-ratio: auto;
+    translate: -50% 0;
+    -webkit-mask-image:
+      linear-gradient(90deg, transparent 0%, #000 9%, #000 91%, transparent 100%),
+      linear-gradient(180deg, transparent 0%, #000 5%, #000 86%, transparent 100%);
+    mask-image:
+      linear-gradient(90deg, transparent 0%, #000 9%, #000 91%, transparent 100%),
+      linear-gradient(180deg, transparent 0%, #000 5%, #000 86%, transparent 100%);
+  }
+  .aes-espresso .aes-hero__photo,
+  .aes-espresso .aes-hero__photo:hover { object-position: 50% 40%; min-height: 0; }
+  .aes-espresso .aes-hero__right::after { display: none; }
+  .aes-espresso .aes-card__content { padding: 14px 0 30px; }
+  .aes-espresso .aes-card:first-child .aes-card__content { padding-top: 14px; }
+  .aes-espresso .aes-card + .aes-card { padding-top: 30px; }
+}
+/* short phones: a smaller photograph so the headline and booking button come sooner */
+@media (max-width: 900px) and (max-height: 720px) {
+  .aes-espresso .aes-hero { --shot: min(100vw, 540px, 52vh); }
+}
+@media (max-width: 760px) {
+  .aes-espresso .aes-treatments { padding-top: 42vw; }
+  .aes-espresso .aes-treatments::before {
+    left: -25vw;
+    width: 105vw;
+    opacity: .32;
+    background-image: url(/images/aesthetics/bronze-portrait-640.webp);
+  }
+  .aes-espresso .aes-shots__grid picture:nth-child(even) { margin-top: 18px; margin-bottom: -18px; }
+  .aes-espresso .aes-shots__grid { padding-bottom: 18px; }
+  .aes-espresso .aes-creds__photo { max-width: 380px; }
+}
+
+/* ── Motion: each thing happens once ────────────────────────────── */
+@media (prefers-reduced-motion: no-preference) {
+  .aes-espresso .aes-hero__left > * { animation: wlRise .85s cubic-bezier(.22, 1, .36, 1) both; }
+  .aes-espresso .aes-hero__left > :nth-child(2) { animation-delay: .1s; }
+  .aes-espresso .aes-hero__left > :nth-child(3) { animation-delay: .2s; animation-duration: .8s; }
+  .aes-espresso .aes-hero__left > :nth-child(4) { animation-delay: .3s; animation-duration: .7s; }
+  .aes-espresso .aes-hero__left .label::before { animation: aesLine .9s cubic-bezier(.22, 1, .36, 1) .25s both; }
+  .aes-espresso .aes-hero__right picture { animation: none; }
+  /* the camera settles on the photograph: the whole picture as one piece */
+  .aes-espresso .aes-hero__photo { animation: aesSettle 4.8s cubic-bezier(.22, .61, .36, 1) both; }
+
+  /* the portrait settles in when its section arrives */
+  .aes-espresso[data-js] .aes-treatments::before {
+    opacity: 0;
+    transform: scale(1.025);
+    transition: opacity 4s cubic-bezier(.22, 1, .36, 1), transform 4s cubic-bezier(.22, 1, .36, 1);
+  }
+  .aes-espresso[data-js] .aes-treatments[data-in]::before { opacity: .49; transform: none; }
+  .aes-espresso[data-js] .aes-shots[data-reveal] picture {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity .85s ease-out, transform .85s cubic-bezier(.22, 1, .36, 1);
+  }
+  .aes-espresso[data-js] .aes-shots[data-reveal] picture:nth-child(2) { transition-delay: .09s; }
+  .aes-espresso[data-js] .aes-shots[data-reveal] picture:nth-child(3) { transition-delay: .18s; }
+  .aes-espresso[data-js] .aes-shots[data-reveal] picture:nth-child(4) { transition-delay: .27s; }
+  .aes-espresso[data-js] .aes-shots[data-in] picture { opacity: 1; transform: none; }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  .aes-espresso[data-js] .aes-treatments[data-in]::before { opacity: .32; }
+}
