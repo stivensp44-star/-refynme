@@ -134,6 +134,23 @@
   border-radius: 4px;
 }
 
+/* Treatment-room photos lift toward the visitor under the pointer (devices
+   with a mouse only). The photo itself is not altered: same crop, no filter. */
+.aes-espresso .aes-shots__grid picture { position: relative; display: block; }
+.aes-espresso .aes-shots__photo {
+  transition: transform .28s cubic-bezier(.23, 1, .32, 1), box-shadow .28s ease-out, border-color .28s ease-out;
+}
+@media (hover: hover) and (pointer: fine) {
+  .aes-espresso .aes-shots__grid picture:hover { z-index: 2; }
+  .aes-espresso .aes-shots__grid picture:hover .aes-shots__photo {
+    transform: translateY(-8px) scale(1.07);
+    border-color: color-mix(in srgb, var(--gold) 75%, transparent);
+    box-shadow: 0 26px 50px -14px color-mix(in srgb, var(--espresso-dark) 15%, transparent),
+      0 0 0 1px color-mix(in srgb, var(--gold) 35%, transparent),
+      0 0 60px color-mix(in srgb, var(--gold) 14%, transparent);
+  }
+}
+
 /* ── Who holds the needle ─────────────────── */
 .aes-espresso .aes-creds__inner { max-width: 1180px; gap: 52px; }
 .aes-espresso .aes-creds__heading .aes-two__a { display: inline; }
