@@ -73,11 +73,21 @@ export default function Aesthetics() {
           </div>
         </div>
         <div className="aes-hero__right">
+          {/* Same photograph as before (botox-treatment2), same people, same
+              pixels: only the blue wall was recoloured to beige (2026-12-24,
+              master in assets-source/aesthetics-2026-12-24/). Alt unchanged. */}
           <picture>
-            <source srcSet="/images/botox-treatment2.webp" type="image/webp" />
+            <source
+              srcSet="/images/aesthetics/treatment-beige-640.webp 640w, /images/aesthetics/treatment-beige.webp 920w"
+              sizes="(max-width: 900px) 60vw, 50vw"
+              type="image/webp"
+            />
             <img
-              src="/images/botox-treatment2.png"
+              src="/images/aesthetics/treatment-beige.jpg"
               alt="Nurse Practitioner administering Botox at RefynMe Medical and Wellness"
+              width="920"
+              height="1227"
+              fetchPriority="high"
               className="aes-hero__photo"
             />
           </picture>
@@ -156,6 +166,10 @@ export default function Aesthetics() {
               <img
                 src="/images/botox-treatment3.png"
                 alt="Nurse Practitioner administering Botox injection at RefynMe Medical and Wellness"
+                width="840"
+                height="1120"
+                loading="lazy"
+                decoding="async"
                 className="aes-creds__photo"
               />
             </picture>

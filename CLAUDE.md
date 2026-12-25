@@ -4,6 +4,57 @@
 
 ---
 
+## STATUS @ 2026-12-24 — AESTHETICS "THE ART OF PRECISION" (branch design/aesthetics-art-of-precision, PUSHED, NOT MERGED — waits for Stivo's visual approval)
+
+Owner brief (Stivo, 2026-12-24) + reference RefynMe-Portrait.html: design and
+motion only, on top of the Espresso Gold Aesthetics page. DO NOT MERGE until
+he approves in chat.
+WHERE IT LIVES: the block "THE ART OF PRECISION" at the end of
+src/pages/aesthetics.css (scoped .aes-espresso), src/pages/Aesthetics.jsx
+(hero <picture> + size/lazy attributes on the training photo), keyframes
+aesSettle (now 1.065) + aesLine in src/index.css, 6 new image files.
+NOT TOUCHED: wording (rendered text identical EN/FR/ES), locale files, all
+alts, links, #treatments / #faq jumps (88px), booking, titles/meta, Nav,
+Footer. 10 other pages pixel-identical at 1440 + 390.
+HERO PHOTO — READ THIS: the brief supplied an AI-edited beige version of the
+hero photo. Compared with the original it had REDRAWN the people (hair,
+smoother patient skin, coat lettering), so it is NOT used (kept only as
+assets-source/aesthetics-2026-12-24/treatment-beige-AI-reference-NOT-USED.png).
+The live candidate is the ORIGINAL botox-treatment2 photo with only the blue
+wall / trim recoloured (colour mask limited to room surfaces that reach the
+frame edge; clothing, hair, skin, hands, syringe untouched; script logic in
+the receipt). Files public/images/aesthetics/treatment-beige.webp/.jpg
+(920x1227) + treatment-beige-640.webp (phones). The old
+/images/botox-treatment2.* files stay in the repo. A smoothed patient face on
+a Botox page would read as a result: never swap in an AI-redrawn clinical
+photo.
+PORTRAIT: public/images/aesthetics/bronze-portrait.webp/.jpg/-640.webp, from
+the reference file. An AI-made artistic face used as a faded CSS background
+behind the treatments heading (not in the page's reading order). It is NOT a
+patient and NOT a treatment result: never caption it, never give it alt
+text, never use it as a before/after. Rule 18 check: no brand marks.
+LOOK: hero photo shown whole (desktop) and dissolved into the espresso with
+CSS masks, no frame; gold line beside the label; diamond divider; three gold
+symbols above the treatments (the former empty placeholder boxes); gallery
+photos staggered with one large soft corner; training photo with melted
+edges; FAQ heading left / answers right on computers.
+KEPT ON PURPOSE: the Botox photo hover lift Stivo asked for earlier the same
+day (brief suggested a smaller 2.5% zoom). The training photo still has its
+blue wall (brief authorised only two picture changes).
+MOTION: text rises once, gold line draws once, the hero photo settles once
+(4.8 s, whole picture as one piece), the portrait fades and settles once
+(4 s) when its section arrives, sections fade up. Nothing loops. Reduced
+motion / no JS: everything visible and still.
+MEASURED (lab, phone profile): performance 92-95 (93-96 before), LCP 1.7 s
+(1.0 s before: the photo is now the first thing on a phone), CLS 0;
+accessibility 93 before and after (same older footer / landmark items).
+OPEN: [ ] Stivo: review + approve go-live  [ ] real iPhone check
+  [ ] short phones (e.g. 375x667): the booking button starts just below the
+      first screen because the photo now leads
+  [ ] Mydou position on this page
+
+---
+
 ## STATUS @ 2026-12-24 — ABOUT PAGE "ESPRESSO GOLD" (approved by Stivo in chat 2026-12-24, "please do merge"; merged to main)
 
 Owner brief (Stivo, 2026-12-24): design-only "founder editorial" redesign of

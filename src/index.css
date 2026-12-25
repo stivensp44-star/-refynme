@@ -193,8 +193,13 @@ img {
 }
 /* Aesthetics page hero photo: one slow settle, then still. */
 @keyframes aesSettle {
-  from { transform: scale(1.06); }
+  from { transform: scale(1.065); }
   to { transform: scale(1); }
+}
+/* Aesthetics: the small gold line beside the hero label draws in once. */
+@keyframes aesLine {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
 }
 /* About page: entrance (12px), one slow warm-up of the light behind the
    portrait, and the outline's scroll-linked drift. */
