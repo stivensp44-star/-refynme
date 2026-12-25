@@ -1,0 +1,271 @@
+/* ════════════════════════════════════════════════════════════════════
+   ABOUT PAGE — "ESPRESSO GOLD" FOUNDER EDITORIAL (2026-12-24)
+   Design only. Every rule is scoped to .about-page, so no other page can
+   pick any of it up. Brand variables only (tints via color-mix), the two
+   brand fonts, no new keyframes here (they live in index.css).
+   The wording, the portrait file and its alt text are untouched.
+   ════════════════════════════════════════════════════════════════════ */
+
+/* ── 1. Founder ─────────────────────────────────────────────────── */
+.about-page .about-intro {
+  background:
+    radial-gradient(ellipse 52% 62% at 20% 44%, color-mix(in srgb, var(--espresso-mid) 90%, transparent), transparent 72%),
+    var(--espresso-dark);
+}
+.about-page .about-intro .about-section__inner { max-width: 1180px; }
+
+/* The arch. Oversized top radii resolve to a true half circle at any width. */
+.about-page .about-photo-pic {
+  position: relative;
+  isolation: isolate;
+  width: min(64vw, 290px);
+  max-width: none;
+  margin: 14px auto 0;
+  padding-top: 5%;
+  border-radius: 999px 999px 0 0;
+  background: linear-gradient(to bottom, var(--espresso-mid), var(--espresso-dark));
+  box-shadow:
+    0 44px 70px -36px color-mix(in srgb, var(--espresso-dark) 90%, transparent),
+    0 0 110px color-mix(in srgb, var(--gold) 9%, transparent);
+}
+/* thin gold outline, standing off the portrait */
+.about-page .about-photo-pic::before {
+  content: '';
+  position: absolute;
+  inset: -12px;
+  border: 1px solid color-mix(in srgb, var(--gold) 72%, transparent);
+  border-radius: inherit;
+  pointer-events: none;
+}
+/* warm light behind her (never over her: it sits under the image) */
+.about-page .about-photo-pic::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background:
+    radial-gradient(ellipse 78% 62% at 50% 36%,
+      color-mix(in srgb, var(--gold-light) 62%, transparent),
+      color-mix(in srgb, var(--gold) 34%, transparent) 46%,
+      transparent 78%);
+}
+.about-page .about-photo {
+  position: relative;
+  max-width: none;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.about-page .about-intro__grid { gap: 48px; }
+.about-page .about-intro__text { gap: 20px; }
+
+.about-page .about-heading {
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.about-page .about-intro .about-heading {
+  color: var(--cream);
+  font-size: clamp(31px, 3.7vw, 52px);
+  line-height: 1.14;
+  margin-bottom: 6px;
+}
+/* small gold line above the two left-aligned headings */
+.about-page :is(.about-intro, .about-phil) .about-heading::before {
+  content: '';
+  display: block;
+  width: 56px;
+  height: 1px;
+  margin-bottom: 26px;
+  background: var(--gold);
+}
+.about-page .about-body {
+  color: color-mix(in srgb, var(--cream) 84%, transparent);
+  line-height: 1.8;
+  max-width: 64ch;
+  text-wrap: pretty;
+}
+.about-page .about-pull {
+  margin: 22px 0 0;
+  padding: 4px 0 4px 26px;
+  border-left: 1px solid var(--gold);
+  color: var(--gold-light);
+  font-weight: 400;
+  font-size: clamp(21px, 2.1vw, 27px);
+  line-height: 1.45;
+  max-width: 27em;
+  text-wrap: balance;
+}
+
+/* ── 2. Philosophy (cream) ──────────────────────────────────────── */
+.about-page .about-phil {
+  background: var(--cream);
+  border-radius: 50% 50% 0 0 / clamp(22px, 3.4vw, 52px) clamp(22px, 3.4vw, 52px) 0 0;
+  padding-top: clamp(72px, 9vw, 112px);
+}
+.about-page .about-phil .about-section__inner { max-width: 1180px; gap: 22px; }
+.about-page .about-phil .about-heading {
+  color: var(--espresso-dark);
+  font-size: clamp(30px, 3.3vw, 46px);
+  line-height: 1.16;
+  margin-bottom: 10px;
+}
+.about-page .about-phil .about-body {
+  color: var(--espresso);
+  font-weight: 400;
+}
+.about-page .about-phil .about-body em {
+  font-family: var(--font-serif);
+  font-size: 1.06em;
+  color: var(--espresso-dark);
+}
+
+/* ── 3. Closing ─────────────────────────────────────────────────── */
+.about-page .about-close { padding-bottom: 40px; }
+.about-page .about-close .about-section__inner {
+  max-width: 660px;
+  align-items: center;
+  text-align: center;
+  gap: 22px;
+}
+/* the brand R (existing file, used as decoration) between two gold hairlines */
+.about-page .about-close .about-section__inner::before {
+  content: '';
+  width: min(250px, 72%);
+  height: 66px;
+  margin-bottom: 10px;
+  background:
+    url(/images/refynme-r-mark-v2.svg) center / auto 100% no-repeat,
+    linear-gradient(to right, transparent, color-mix(in srgb, var(--gold) 70%, transparent)) left center / 30% 1px no-repeat,
+    linear-gradient(to left, transparent, color-mix(in srgb, var(--gold) 70%, transparent)) right center / 30% 1px no-repeat;
+}
+.about-page .about-close .about-heading {
+  color: var(--cream);
+  font-size: clamp(29px, 3.3vw, 44px);
+  line-height: 1.18;
+}
+.about-page .about-close .about-body:last-child {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(19px, 1.8vw, 23px);
+  line-height: 1.5;
+  color: var(--gold-light);
+}
+
+/* ── 4. Credentials + booking ───────────────────────────────────── */
+.about-page .about-cta-section {
+  background: var(--espresso-dark);
+  padding-top: 8px;
+  padding-bottom: 96px;
+}
+.about-page .about-cta-inner { gap: 28px; }
+.about-page .about-cta-inner::before {
+  content: '';
+  width: 1px;
+  height: 52px;
+  background: linear-gradient(to bottom, transparent, var(--gold));
+}
+.about-page .about-credline {
+  color: var(--gold-light);
+  font-size: 14px;
+  letter-spacing: 0.07em;
+  line-height: 1.9;
+  max-width: none;
+}
+/* each credential stays whole; a line can only break after a dot */
+.about-page .about-credline__item { white-space: nowrap; }
+@media (max-width: 420px) {
+  .about-page .about-credline { font-size: 13px; letter-spacing: 0.05em; }
+}
+.about-page .about-cta-section .btn--rose {
+  min-height: 52px;
+  padding: 16px 34px;
+  transition: transform .2s ease-out, box-shadow .2s ease-out, background-color .2s ease-out;
+}
+@media (hover: hover) and (pointer: fine) {
+  .about-page .about-cta-section .btn--rose:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px -10px color-mix(in srgb, var(--rose) 70%, transparent);
+  }
+}
+.about-page .about-cta-section .btn--rose:active { transform: scale(0.97); }
+.about-page .about-cta-section .btn--rose:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 4px;
+}
+
+/* ── Phones ─────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .about-page .about-cta-section { padding-bottom: 64px; }
+  .about-page .about-close { padding-bottom: 32px; }
+  .about-page .about-pull { padding-left: 20px; }
+}
+
+/* ── Two columns ────────────────────────────────────────────────── */
+@media (min-width: 900px) {
+  .about-page .about-intro__grid,
+  .about-page .about-phil .about-section__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 40fr) minmax(0, 60fr);
+    column-gap: clamp(44px, 6vw, 92px);
+    align-items: start;
+  }
+  .about-page .about-intro__grid { row-gap: 0; }
+  .about-page .about-photo-pic {
+    width: min(100%, 400px);
+    margin-top: 30px;
+    justify-self: center;
+  }
+  .about-page .about-phil .about-heading { grid-column: 1; grid-row: 1 / span 4; }
+  .about-page .about-phil .about-body { grid-column: 2; }
+}
+/* She stays in view while her introduction is read; released at the end of
+   the section. Not on phones, not on short windows. */
+@media (min-width: 900px) and (min-height: 681px) {
+  .about-page .about-photo-pic { position: sticky; top: 124px; }
+  .about-page .about-phil .about-heading { position: sticky; top: 124px; }
+}
+
+/* ── Motion (only for visitors who have not asked for less) ─────── */
+@media (prefers-reduced-motion: no-preference) {
+  .about-page .about-photo-pic { animation: aboutRise .95s cubic-bezier(.23, 1, .32, 1) both; }
+  .about-page .about-photo-pic::after { animation: aboutGlow 5s ease-out both; }
+  .about-page .about-intro__text > * {
+    animation: aboutRise .8s cubic-bezier(.23, 1, .32, 1) both;
+    animation-delay: calc(140ms + var(--n, 0) * 100ms);
+  }
+  .about-page .about-intro__text > :nth-child(2) { --n: 1; }
+  .about-page .about-intro__text > :nth-child(3) { --n: 2; }
+  .about-page .about-intro__text > :nth-child(4) { --n: 3; }
+  .about-page .about-intro__text > :nth-child(5) { --n: 4; }
+
+  /* lower sections: hidden only once the script has confirmed it is running */
+  .about-page[data-js] [data-reveal] :is(.about-heading, .about-body, .about-credline, .btn) {
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity .7s ease-out, transform .7s cubic-bezier(.23, 1, .32, 1), box-shadow .2s ease-out, background-color .2s ease-out;
+    transition-delay: calc(var(--i, 0) * 100ms);
+  }
+  .about-page[data-js] [data-in] :is(.about-heading, .about-body, .about-credline, .btn) {
+    opacity: 1;
+    transform: none;
+  }
+  .about-page [data-reveal] :is(.about-section__inner, .about-cta-inner) > :nth-child(2) { --i: 1; }
+  .about-page [data-reveal] .about-section__inner > :nth-child(3) { --i: 2; }
+  .about-page [data-reveal] .about-section__inner > :nth-child(4) { --i: 3; }
+  .about-page [data-reveal] .about-section__inner > :nth-child(5) { --i: 4; }
+  .about-page[data-js] [data-in] .btn:is(:hover, :active) { transition-delay: 0s; }
+
+  /* a little depth on scroll: the gold outline drifts a few pixels against
+     the portrait. Driven by the scroll position itself, so nothing loops. */
+  @supports (animation-timeline: scroll()) {
+    .about-page .about-photo-pic::before {
+      animation: aboutDepth linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 1100px;
+    }
+  }
+}

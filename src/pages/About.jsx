@@ -1,14 +1,18 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Nav, Footer } from './PageShell'
 import { ZANDA_BOOKING_URL } from '../bookingUrl'
+import useReveal from '../hooks/useReveal'
+import './about.css'
 
 export default function About() {
   const { t } = useTranslation()
+  const root = useRef(null)
   useEffect(() => { window.scrollTo(0, 0) }, [])
+  useReveal(root, '[data-reveal]')
 
   return (
-    <div className="about-page">
+    <div className="about-page" ref={root}>
       <Nav />
 
       {/* Section 1 — Intro */}
@@ -54,7 +58,7 @@ export default function About() {
       </section>
 
       {/* Section 2 — The philosophy, practiced */}
-      <section className="about-section about-section--alt">
+      <section className="about-section about-section--alt about-phil" data-reveal>
         <div className="about-section__inner">
           <h2 className="about-heading">
             {t('about.philHeading')}
@@ -75,7 +79,7 @@ export default function About() {
       </section>
 
       {/* Section 3 — Closing */}
-      <section className="about-section">
+      <section className="about-section about-close" data-reveal>
         <div className="about-section__inner">
           <h2 className="about-heading">
             {t('about.closeHeading')}
@@ -90,10 +94,17 @@ export default function About() {
       </section>
 
       {/* Section 4 — Credentials + CTA */}
-      <section className="about-cta-section">
+      <section className="about-cta-section" data-reveal>
         <div className="about-cta-inner">
+          {/* Same string, same characters: only split at its own dots so a
+              credential never breaks in the middle on a narrow screen. */}
           <p className="about-credline">
-            {t('about.credline')}
+            {t('about.credline').split(' · ').map((item, k, all) => (
+              <span key={item}>
+                <span className="about-credline__item">{item}{k < all.length - 1 ? ' ·' : ''}</span>
+                {k < all.length - 1 ? ' ' : ''}
+              </span>
+            ))}
           </p>
           <a href={ZANDA_BOOKING_URL} target="_blank" rel="noopener noreferrer" className="btn btn--rose">{t('about.cta')}</a>
         </div>

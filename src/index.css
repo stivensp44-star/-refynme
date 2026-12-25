@@ -196,3 +196,17 @@ img {
   from { transform: scale(1.06); }
   to { transform: scale(1); }
 }
+/* About page: entrance (12px), one slow warm-up of the light behind the
+   portrait, and the outline's scroll-linked drift. */
+@keyframes aboutRise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes aboutGlow {
+  from { opacity: .5; transform: translateY(6%); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes aboutDepth {
+  from { translate: 0 0; }
+  to { translate: 0 10px; }
+}

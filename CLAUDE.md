@@ -4,6 +4,38 @@
 
 ---
 
+## STATUS @ 2026-12-24 — ABOUT PAGE "ESPRESSO GOLD" (branch design/about-espresso, PUSHED, NOT MERGED — waits for Stivo's visual approval)
+
+Owner brief (Stivo, 2026-12-24): design-only "founder editorial" redesign of
+/about. Zero wording changes. DO NOT MERGE until he approves in chat.
+WHERE IT LIVES: src/pages/about.css (new; every rule scoped to .about-page),
+src/pages/About.jsx, keyframes aboutRise / aboutGlow / aboutDepth in
+src/index.css. Reuses src/hooks/useReveal.js. No other file touched.
+NOT TOUCHED: wording (rendered text identical in EN/FR/ES), locale files, the
+portrait files + alt, links, booking (ZANDA_BOOKING_URL), title/meta/JSON-LD,
+Nav, Footer. 10 other pages pixel-identical at 1440 + 390.
+LOOK: section 1 espresso, her portrait (same v2 files, 525x640, not cropped,
+not filtered) in a gold-outlined arch with warm light BEHIND her; cream
+regular-weight Playfair h1 with a small gold line; the pull-line gold italic
+with a gold side line. Section 2 is CREAM (was espresso) with a curved top,
+heading left / four paragraphs right. Section 3 centred under the brand R
+(refynme-r-mark-v2.svg as a CSS background, decoration only). Section 4:
+credentials in light gold, the same rose button (2px lift on hover).
+CREDENTIALS LINE: the SAME string is split at its own " · " in About.jsx so a
+credential never breaks mid-phrase on phones. No key added or edited.
+MOTION: one entrance (12px rise) for the portrait and each text group, one
+5 s warm-up of the light behind her, sections fade up on scroll, and the
+gold outline drifts 10px with the scroll position (browsers that support
+scroll-driven CSS; others keep it still). Nothing loops, so no pause button.
+Her face and body are never animated or distorted. Reduced motion / no JS:
+everything visible and still. The portrait stays in view while its section
+scrolls (900px+ wide and 681px+ tall only).
+OPEN: [ ] Stivo: review + approve go-live  [ ] real iPhone check
+  [ ] full-size original portrait still owed (file is 525px wide; shown at
+      400px on computers, so slightly soft on retina screens)
+
+---
+
 ## STATUS @ 2026-12-24 — AESTHETICS PAGE "ESPRESSO GOLD" (approved by Stivo in chat 2026-12-24, "great let's go live with both"; merged to main)
 
 Stivo 2026-12-24, right after approving the weight-loss page: "apply the
