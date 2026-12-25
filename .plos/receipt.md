@@ -34,3 +34,9 @@ Checked: project CLAUDE.md, owner brief, RefynMe-Six.html (portrait extracted fr
 Design consultation: skipped - the owner supplied the approved design.
 Not used: GSAP (CSS only), security-audit (nothing but CSS and three images).
 QA: Playwright Chrome (10 widths x 3 languages) + WebKit (3), Lighthouse. Emulation only, no physical phone.
+
+## 2026-12-24 — CLAUDE.md update + lock zone (branch docs/claude-md-lock-zone)
+Checked: project CLAUDE.md (whole structure), plo-skills studio-build CLAUDE-template.md and starter tools/studio.mjs (lock format).
+Tiers: CLAUDE.md sections 0-4 (rulebook, Stivo asked), scripts/lock.mjs + scripts/tier1.lock.json (new, Tier 2 / registry), STATUS notes (Tier 3).
+Done: session-start steps, lock zone, tier table, 31-file Tier 1 registry (SHA-256), amendments log, current-state snapshot; three outdated GEO "not merged" notes corrected; file-structure note.
+Verified: node scripts/lock.mjs = 31 files, 0 FAIL; R mark and 4 results photos match the MD5s already on record; eslint clean; npm run build clean (14 pages). No site file changed.
