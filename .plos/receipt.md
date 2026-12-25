@@ -11,3 +11,7 @@ Design consultation: skipped - the owner supplied an approved mockup and patch.
 Not used: GSAP (native CSS was enough, no new dependency), Impeccable plugin (not installed here; manual polish pass instead),
 security-audit (no forms, logins or payments changed).
 QA: Playwright with Chrome + WebKit engines, Lighthouse. Emulation only, no physical phone.
+
+## 2026-12-24 — Aesthetics page "Espresso Gold" (branch design/aesthetics-espresso)
+Same checks and skills as the weight-loss entry above (resources read earlier the same session). Direction: the owner's approved Espresso Gold look, carried over at his request.
+QA: Playwright Chrome + WebKit, Lighthouse. Emulation only.

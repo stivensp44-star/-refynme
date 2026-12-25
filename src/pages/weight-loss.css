@@ -215,21 +215,6 @@
   justify-content: center;
   gap: clamp(16px, 3vw, 48px);
 }
-.wl-thread {
-  flex: 1 1 0;
-  min-width: 0;
-  max-width: 300px;
-  height: 44px;
-  stroke: var(--gold);
-  stroke-width: 1.2;
-  stroke-linecap: round;
-  overflow: visible;
-  opacity: .85;
-  -webkit-mask-image: linear-gradient(90deg, transparent, var(--espresso-dark) 22%, var(--espresso-dark) 78%, transparent);
-  mask-image: linear-gradient(90deg, transparent, var(--espresso-dark) 22%, var(--espresso-dark) 78%, transparent);
-}
-.wl-thread path + path { stroke-width: .8; opacity: .55; }
-.wl-thread--flip { transform: scaleX(-1); }
 .wl-espresso .dot-cards { grid-template-columns: repeat(4, 1fr); gap: 0; }
 .wl-espresso .dot-card {
   padding: 12px clamp(16px, 2.2vw, 36px);
@@ -356,22 +341,6 @@
   background: radial-gradient(ellipse 62% 95% at 50% 100%, var(--espresso-mid), var(--espresso-dark) 78%);
 }
 .wl-espresso .dot-cta-heading { font-style: normal; }
-.wl-sweep {
-  position: absolute;
-  z-index: -1;
-  left: 0;
-  bottom: 0;
-  width: 50%;
-  height: 82%;
-  stroke: var(--gold);
-  opacity: .55;
-  pointer-events: none;
-  -webkit-mask-image: linear-gradient(90deg, var(--espresso-dark) 62%, transparent 99%);
-  mask-image: linear-gradient(90deg, var(--espresso-dark) 62%, transparent 99%);
-}
-.wl-sweep path { stroke-width: 1; vector-effect: non-scaling-stroke; }
-.wl-sweep--flip { left: auto; right: 0; transform: scaleX(-1); }
-
 /* ── Tablet ───────────────────────────────── */
 @media (max-width: 1050px) {
   .wl-espresso .dot-cards { grid-template-columns: repeat(2, 1fr); row-gap: 40px; }
@@ -413,7 +382,6 @@
     width: 1px;
     background: color-mix(in srgb, var(--gold) 45%, transparent);
   }
-  .wl-sweep { height: 36%; opacity: .34; }
 }
 
 /* ── Phone: portrait first, then the words ── */
@@ -460,7 +428,6 @@
   .wl-motion { top: 84px; right: 12px; }
 }
 @media (max-width: 580px) {
-  .wl-thread { display: none; }
   .wl-espresso .dot-cards { grid-template-columns: 1fr; row-gap: 0; }
   .wl-espresso .dot-card { padding: 26px 0; }
   .wl-espresso .dot-card:first-child { padding-top: 0; }
