@@ -4,6 +4,35 @@
 
 ---
 
+## STATUS @ 2026-12-24 — ABOUT "SIX SILHOUETTES" (branch design/about-six-silhouettes, PUSHED, NOT MERGED — waits for Stivo's visual approval)
+
+Owner brief (Stivo, 2026-12-24) + reference RefynMe-Six.html: a visual
+enhancement of ONE section of /about, the closing one ("She built the
+practice she wanted to work in."). DO NOT MERGE until he approves in chat.
+WHERE IT LIVES: the block "SIX SILHOUETTES" at the end of src/pages/about.css
+(scoped .about-page .about-close). No JSX, no keyframes, no other file.
+IMAGES: public/images/about/regal-profiles.webp/.jpg (1100px) +
+regal-profiles-640.webp (phones), extracted from the reference file; source
+in assets-source/about-2026-12-24/. ONE picture of three profiles, drawn left
+and mirrored right as CSS backgrounds (screen blend, 63%, masked top and
+bottom). Rule 18 check: no brand marks.
+THEY ARE DECORATION: AI-made artistic profiles, outside the reading order.
+NOT patients, staff, testimonials or results. Never caption them, never give
+them alt text, never use them beside a claim.
+LAYOUT: 1051px and up: a group each side (30% wide), text column narrowed to
+min(37vw, 645px) so it never touches them. 1050px and below: both groups in a
+band above the R (49vw tall), text below.
+NOT TOUCHED: wording (rendered text identical EN/FR/ES), the R, the gold
+lines, the gold sentence, every other About section (top 1500px of the page
+pixel-identical), locale files, links, booking, Nav, Footer, other pages.
+MOTION (once, when the section arrives): groups rise out of the dark
+together (15% to 63%, 1.035 to 1, 3.2 s, mirroring kept), the R rises 8px
+while its two lines open outward, the words rise 10px 100 ms apart, gold
+sentence last. Reduced motion / no JS: everything in its final place.
+OPEN: [ ] Stivo: review + approve go-live  [ ] real iPhone check
+
+---
+
 ## STATUS @ 2026-12-24 — AESTHETICS "THE ART OF PRECISION" (approved by Stivo in chat 2026-12-24, "let's merge"; merged to main)
 
 Owner brief (Stivo, 2026-12-24) + reference RefynMe-Portrait.html: design and

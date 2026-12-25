@@ -28,3 +28,9 @@ Design consultation: skipped - the owner supplied the reference design.
 Hero photo: AI-edited version rejected after a face-by-face comparison (people redrawn). Wall recolour of the original: HSV blue mask (hue 106 +/-16..24, saturation > 22), kept only where connected to the frame edge, colour swapped in Lab with each pixel's own lightness kept; dark trim neutralised instead of tinted.
 Not used: GSAP (CSS only), security-audit (no forms, logins or payments changed).
 QA: Playwright Chrome (11 widths x 3 languages) + WebKit (3), Lighthouse. Emulation only, no physical phone.
+
+## 2026-12-24 — About "Six Silhouettes" (branch design/about-six-silhouettes)
+Checked: project CLAUDE.md, owner brief, RefynMe-Six.html (portrait extracted from the file), the two reference screenshots, the live About page. PLOS map, design list and plo-skills were read earlier this session (not re-opened).
+Design consultation: skipped - the owner supplied the approved design.
+Not used: GSAP (CSS only), security-audit (nothing but CSS and three images).
+QA: Playwright Chrome (10 widths x 3 languages) + WebKit (3), Lighthouse. Emulation only, no physical phone.
