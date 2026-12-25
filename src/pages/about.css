@@ -269,3 +269,110 @@
     }
   }
 }
+
+/* ════════════════════════════════════════════════════════════════════
+   SIX SILHOUETTES (owner brief 2026-12-24) — closing section only.
+   One portrait file, drawn on the left and mirrored on the right, as CSS
+   backgrounds: three profiles per side, facing the message, smallest next
+   to it. They are artistic decoration, outside the reading order. They are
+   NOT patients, staff, testimonials or results and must never be captioned
+   as such. The wording, the R, the lines and the gold sentence are unchanged.
+   ════════════════════════════════════════════════════════════════════ */
+.about-page .about-close {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--espresso-dark);
+}
+.about-page .about-close::before,
+.about-page .about-close::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  width: 49vw;
+  height: 49vw;
+  pointer-events: none;
+  background: url(/images/about/regal-profiles.jpg) center top / 100% auto no-repeat;
+  background-image: image-set(
+    url(/images/about/regal-profiles.webp) type('image/webp'),
+    url(/images/about/regal-profiles.jpg) type('image/jpeg'));
+  mix-blend-mode: screen;
+  opacity: .63;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 79%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 79%, transparent 100%);
+}
+/* the right-hand group is the same picture, mirrored */
+.about-page .about-close::after {
+  left: auto;
+  right: 0;
+  transform: scaleX(-1);
+}
+/* phones and tablets: both groups sit above the R and the text */
+.about-page .about-close { padding-top: calc(49vw + 6px); }
+.about-page .about-close .about-section__inner { width: min(100%, 610px); }
+@media (max-width: 600px) {
+  .about-page .about-close::before,
+  .about-page .about-close::after { background-image: url(/images/about/regal-profiles-640.webp); }
+}
+/* computers: a group on each side, the message in the middle */
+@media (min-width: 1051px) {
+  .about-page .about-close {
+    display: grid;
+    align-content: center;
+    min-height: 30vw;
+    padding-top: 96px;
+  }
+  .about-page .about-close .about-section__inner { width: auto; max-width: min(37vw, 645px); }
+  .about-page .about-close::before,
+  .about-page .about-close::after {
+    top: 36px;
+    bottom: -36px;
+    width: 30%;
+    height: 30vw;
+    margin-block: auto;
+    background-position: center;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 16%, #000 73%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 16%, #000 73%, transparent 100%);
+  }
+}
+/* browsers without masks would show the picture's edges: leave it out there */
+@supports not ((mask-image: linear-gradient(#000, #000)) or (-webkit-mask-image: linear-gradient(#000, #000))) {
+  .about-page .about-close::before,
+  .about-page .about-close::after { display: none; }
+  .about-page .about-close { padding-top: 96px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* both groups come up out of the dark together, once */
+  .about-page[data-js] .about-close::before,
+  .about-page[data-js] .about-close::after {
+    opacity: .15;
+    transition: opacity 3.2s cubic-bezier(.22, 1, .36, 1), transform 3.2s cubic-bezier(.22, 1, .36, 1);
+  }
+  .about-page[data-js] .about-close::before { transform: scale(1.035); }
+  .about-page[data-js] .about-close::after { transform: scaleX(-1) scale(1.035); }
+  .about-page[data-js] .about-close[data-in]::before { opacity: .63; transform: none; }
+  .about-page[data-js] .about-close[data-in]::after { opacity: .63; transform: scaleX(-1); }
+
+  /* the R rises 8px; the two gold lines open outward from it */
+  .about-page[data-js] .about-close .about-section__inner::before {
+    opacity: 0;
+    transform: translateY(8px);
+    clip-path: inset(0 37%);
+    transition: opacity .9s ease-out, transform .9s cubic-bezier(.22, 1, .36, 1), clip-path 1.1s cubic-bezier(.22, 1, .36, 1) .15s;
+  }
+  .about-page[data-js] .about-close[data-in] .about-section__inner::before {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(0 0);
+  }
+  /* the words: 10px at most, 100ms apart, the gold sentence last */
+  .about-page[data-js] .about-close :is(.about-heading, .about-body) {
+    transform: translateY(10px);
+    transition-delay: calc(.25s + var(--i, 0) * 100ms);
+  }
+  .about-page[data-js] .about-close[data-in] :is(.about-heading, .about-body) { transform: none; }
+  .about-page[data-js] .about-close .about-body:last-child { transition-duration: 1.1s; transition-delay: .6s; }
+}
