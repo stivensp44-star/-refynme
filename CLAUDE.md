@@ -4,6 +4,141 @@
 
 ---
 
+## 0. SESSION START (every session, before any edit)
+
+1. Read this whole file: lock zone, tier table, Tier 1 registry, absolute rules.
+2. Run `node scripts/lock.mjs`. Any FAIL means a locked file changed or is
+   missing. STOP and tell Stivo before doing anything else.
+3. In your plan, name the tier of every file you will edit, before editing it.
+4. Work on a branch. Stivo approves in chat before anything reaches main
+   (main = live site, every push deploys).
+5. End the session: add a dated STATUS block, update "CURRENT STATE" below,
+   run `node scripts/lock.mjs` again.
+
+---
+
+## 1. LOCK ZONE (added 2026-12-24, Stivo: "let's update claude.md and the lock zone")
+
+Nothing in this list changes without Stivo's explicit yes IN THAT SESSION and a
+line in the Amendments log (section 4):
+
+A. TIER 1 FILES: every file in `scripts/tier1.lock.json` (listed in section 3).
+B. THIS RULEBOOK: sections 0 to 4 of this file and "ABSOLUTE RULES" at the end.
+   (Adding a dated STATUS block or updating CURRENT STATE is normal work.)
+C. THE DEPLOY PATH: `.github/workflows/deploy.yml`, `public/.htaccess`,
+   `base: '/'` in vite.config.js, dist/ staying tracked in git, the Hostinger
+   server, DNS, the domain.
+D. OUTSIDE CONNECTIONS in index.html and the pages: the Mydou script tag
+   (one line, config lives on stivens.io), Google Analytics G-5Y6VK96Y1K, the
+   JSON-LD business data, the language guard scripts, the Formspree endpoint
+   xkoaekjo on /contact, the Zanda booking address (src/bookingUrl.js).
+E. WORDING: the text a visitor reads stays identical unless the task is a
+   wording task. Design work proves it (rendered text compared EN / FR / ES).
+F. PEOPLE IN PICTURES: patient photos and the provider's photos are never
+   retouched, graded, cropped, redrawn or animated. AI-made decorative images
+   (weight-loss model, bronze portrait, six profiles) are never captioned,
+   given alt text, or shown as patients, staff or results.
+G. PACKAGES: no new dependency, no paid service, no outside AI service fed
+   with patient photos.
+
+---
+
+## 2. TIER TABLE
+
+| Tier | Files | Rule |
+|---|---|---|
+| 1 Locked | Files in `scripts/tier1.lock.json` | Change only with Stivo's yes for that change, then `node scripts/lock.mjs --update <file>` and a line in section 4 |
+| 2 Careful | Everything else that ships: `src/**` (pages, CSS, components, hooks, home), `index.html`, `scripts/prerender.mjs`, `scripts/lock.mjs`, `src/pageTitles.js`, `public/robots.txt`, `public/llms.txt`, `package.json`, `package-lock.json`, `vite.config.js`, images not in Tier 1 | Say what and why in the plan; branch; lint + build; rendered text identical; other pages pixel-compared; Stivo approves before main |
+| 2 Shared (extra care) | `src/components/Nav.jsx`, `src/pages/PageShell.jsx`, `src/index.css`, `src/App.css`, `src/App.jsx`, `src/main.jsx`, `src/i18n/config.js` | Same as Tier 2, plus: these touch every page, so check all pages at 1440 + 390 |
+| 3 Free | STATUS blocks and CURRENT STATE in this file, `.plos/receipt.md`, `assets-source/**`, `README.md` | Change as needed (still on a branch) |
+
+dist/ is build output: never edit it by hand; CI rebuilds and commits it.
+
+---
+
+## 3. TIER 1 REGISTRY (hash-locked, SHA-256 in `scripts/tier1.lock.json`)
+
+Check: `node scripts/lock.mjs` (must end "0 FAIL"). 31 files:
+
+WORDING AND LEGAL TEXT
+- src/i18n/locales/en.json, fr.json, es.json, kea.json (keys frozen; values
+  change only for an approved wording task or the native review)
+- src/pages/PrivacyPolicy.jsx, src/pages/TermsAndConditions.jsx
+- src/home/faq.js (home FAQ, English only, feeds the FAQ data for search)
+- src/content/blog/feel-like-myself-again.md,
+  src/content/blog/why-you-kept-gaining-weight-back.md
+BOOKING
+- src/bookingUrl.js (the one Zanda address every booking button uses)
+BRAND MARKS
+- public/images/refynme-logo-gold.png
+- public/images/refynme-r-mark-v2.svg (MD5 5c0dff8b… as recorded 2026-07-17)
+PATIENT PHOTOS (release held by the practice)
+- public/images/results/weightloss-set1-before.jpg, -set1-after.jpg,
+  -set2-before.jpg, -set2-after.jpg (same files as the MD5s of 2026-10-17)
+- public/images/aesthetics/botox-room-1..4 (.webp + .jpg)
+- public/images/aesthetics/treatment-beige.webp, .jpg, -640.webp (the
+  ORIGINAL photo, wall recoloured only; never swap in an AI-redrawn one)
+- public/images/botox-treatment3.png, .webp (training photo)
+PROVIDER PHOTO
+- public/images/provider-about-v2.webp, .jpg (interim; when the full-size
+  original arrives: Rule 18 check, replace, then `--update` + amendment)
+
+NOT hash-locked but still in the lock zone: deploy.yml, public/.htaccess,
+index.html (see section 1 C and D). They change with ordinary approved work
+more often than Tier 1 files, so a hash would only cause false alarms.
+
+---
+
+## 4. AMENDMENTS LOG
+
+| Date | Change | Tier | Approved by |
+|---|---|---|---|
+| 2026-12-24 | Lock zone, tier table and Tier 1 registry created; 31 files registered at their live state (main c5fd193); scripts/lock.mjs added (no packages) | rulebook | Stivo ("let's update claude.md and the lock zone") |
+
+---
+
+## CURRENT STATE @ 2026-12-24 (session close; newest truth, wins over older blocks)
+
+LIVE ON refynme.com (all approved by Stivo in chat and merged 2026-12-24):
+- Home: full redesign, flowing water in the hero and closing section.
+- /weight-loss, /aesthetics, /about: "Espresso Gold" look. Aesthetics also has
+  "The Art of Precision" (beige hero photo, bronze portrait, 4 Botox photos
+  with hover lift). About also has the six silhouettes in its closing section.
+- Security update (react-router-dom 7.18.8, build tools): npm audit 0 open.
+- GEO work of 2026-12-16 (prerendered pages, robots, sitemap, llms.txt,
+  structured data) IS merged and live (PR #4, merge f5884ea).
+- Mydou assistant, Zanda booking, Formspree contact form, GA4: unchanged.
+- Languages: EN / FR / ES. KEA stays dark (Absolute Rule 15).
+
+WHERE THE NEW WORK LIVES: src/home/ (home), src/pages/weight-loss.css,
+aesthetics.css, about.css (each scoped to its own page), shared
+src/components/GoldLines.jsx + gold-lines.css, src/hooks/useReveal.js.
+The "FILE STRUCTURE" section further down describes the older layout too.
+
+OPEN, WAITING ON STIVO
+- [ ] Real iPhone look at Home (water), /weight-loss, /aesthetics, /about
+- [ ] Mydou bubble position on the redesigned pages (on a computer its welcome
+      bubble sits over the lower right silhouettes on /about until closed)
+- [ ] /aesthetics on short phones: booking button starts just below the first
+      screen; training photo still has its blue wall (offer made to recolour)
+- [ ] Rose booking button text contrast 3.66:1, sitewide (needs 4.5:1): decision
+- [ ] Weight-loss pause button label is English only
+- [ ] Old unused home CSS still in App.css: remove in its own pass
+- [ ] 1200x630 share card; 2x nav logo; two footers still duplicated
+- [ ] Merged branches still on GitHub can be deleted
+OPEN, WAITING ON MYDWINE
+- [ ] Full-size original portrait for /about (current file 525px wide)
+- [ ] Yes/no on the 6 comparison-style strings (see 2026-10-16 block)
+- [ ] Real clinic photo for the old Trust frame, if that section returns
+OPEN, WAITING ON A NATIVE SPEAKER
+- [ ] FR / ES review of all draft strings, including the home strings added
+      2026-12-24. Home FAQ stays English only until then.
+OPEN, COMPLIANCE (outranks all site work; not website tasks)
+- [ ] Malpractice coverage  [ ] Attorney review of the consent forms
+- [ ] Zanda agreement (BAA)  [ ] Attorney review of before/after advertising
+
+---
+
 ## STATUS @ 2026-12-24 — ABOUT "SIX SILHOUETTES" (approved by Stivo in chat 2026-12-24, "please merge them"; merged to main)
 
 Owner brief (Stivo, 2026-12-24) + reference RefynMe-Six.html: a visual
@@ -300,7 +435,7 @@ OPEN: [x] Stivo: approve + merge
 
 ---
 
-## STATUS @ 2026-12-16 — GEO FIX (branch geo-crawlable, PR open, NOT merged)
+## STATUS @ 2026-12-16 — GEO FIX (MERGED and live: PR #4, merge f5884ea)
 
 Brief: make refynme.com readable by search + AI crawlers. Owner (Stivo)
 rulings 2026-12-16: (1) CTA stays "Book a Consultation", never "free";
@@ -735,10 +870,9 @@ Primary CTA is 'Book a Consultation' — never use 'free' language anywhere on t
 - RISK: the prune (`rm -rf images assets`) runs BEFORE the SCP copy. If prune
   succeeds and SCP then fails, the live site serves no assets until a rerun
   completes. Hardening candidate: prune after a successful copy.
-- [CHANGED by the GEO branch, live only after its merge] .htaccess now
-  answers a REAL 404 (body = /404.html) for a missing path. Until then
-  the old rule holds: 200 + index.html for ANY missing path — check
-  Content-Type (text/html = not there), never just the status code.
+- [LIVE since the GEO merge f5884ea] .htaccess now
+  answers a REAL 404 (body = /404.html) for a missing path. (Before that
+  merge it answered 200 + index.html for ANY missing path.)
 
 ### WHITE-SCREEN PATTERN — relative asset base (FIXED 2026-07-11, keep '/')
 - Symptom: a NESTED route (/services/dot-exams, /blog/:slug) renders a blank
@@ -771,6 +905,14 @@ Primary CTA is 'Book a Consultation' — never use 'free' language anywhere on t
 ---
 
 ## FILE STRUCTURE
+
+ADDED SINCE THIS SECTION WAS WRITTEN (2026-12): src/home/ (Home.jsx, home.css,
+Water.jsx, faq.js, shards.js: the whole home page), src/pages/weight-loss.css,
+aesthetics.css, about.css (page-scoped styles), src/components/GoldLines.jsx +
+gold-lines.css, ResultsGallery.jsx, src/hooks/useReveal.js, src/pageTitles.js,
+src/bookingUrl.js, src/entry-server.jsx, scripts/prerender.mjs,
+scripts/lock.mjs + tier1.lock.json. So "App.css = ALL component styles" and
+"homepage components inside App.jsx" below are no longer the whole picture.
 
 src/
   index.css     ← CSS variables + resets + keyframes ONLY. No component styles here.
