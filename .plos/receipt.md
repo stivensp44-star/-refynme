@@ -15,3 +15,9 @@ QA: Playwright with Chrome + WebKit engines, Lighthouse. Emulation only, no phys
 ## 2026-12-24 — Aesthetics page "Espresso Gold" (branch design/aesthetics-espresso)
 Same checks and skills as the weight-loss entry above (resources read earlier the same session). Direction: the owner's approved Espresso Gold look, carried over at his request.
 QA: Playwright Chrome + WebKit, Lighthouse. Emulation only.
+
+## 2026-12-24 — About page "Espresso Gold" (branch design/about-espresso)
+Checked: project CLAUDE.md, owner brief + RefynMe-About.html reference, the live About page, weight-loss.css / aesthetics.css. PLOS map, design list and plo-skills were read earlier this session (not re-opened).
+Design consultation: skipped - the owner supplied the reference design. The .patch named in the brief was not attached; built from the HTML reference.
+Not used: GSAP (CSS only, no new dependency), security-audit (no forms, logins or payments changed).
+QA: Playwright Chrome + WebKit, Lighthouse. Emulation only, no physical phone.
