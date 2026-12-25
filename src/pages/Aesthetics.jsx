@@ -1,8 +1,12 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Nav, Footer } from './PageShell'
 import { ZANDA_BOOKING_URL } from '../bookingUrl'
+import { Sweep } from '../components/GoldLines'
+import useReveal from '../hooks/useReveal'
+
+import './aesthetics.css'
 
 const TREATMENT_KEYS = ['botox', 'lip', 'consult']
 const FAQ_KEYS = ['hurt', 'time', 'results', 'consult']
@@ -15,8 +19,19 @@ const BOTOX_SHOTS = [
   'Marking the treatment area before an injection at RefynMe',
 ]
 
+/* Colour change inside a two-sentence heading. The characters and their
+   order stay exactly as written, in every language. */
+function splitSentence(text) {
+  const i = text.indexOf('. ')
+  return i < 1 ? [text, ''] : [text.slice(0, i + 1), text.slice(i + 1)]
+}
+const REVEAL = '[data-reveal]'
+
 export default function Aesthetics() {
   const { t } = useTranslation()
+  const root = useRef(null)
+  useReveal(root, REVEAL)
+  const [credsLead, credsRest] = splitSentence(t('aesthetics.credsHeading'))
   const { hash } = useLocation()
   /* Hash-aware scroll (2026-10-16, amended for the data router): the data
      router syncs same-page fragment navigations into location state, so the
@@ -34,7 +49,7 @@ export default function Aesthetics() {
   }, [hash])
 
   return (
-    <div className="aes-page">
+    <div className="aes-page aes-espresso" ref={root}>
       <Nav />
 
       {/* ── 1. Hero ───────────────────────────────── */}
@@ -42,7 +57,7 @@ export default function Aesthetics() {
         <div className="aes-hero__left">
           <p className="label label--gold">{t('aesthetics.heroLabel')}</p>
           {/* Locked brand tagline — stays English in every language */}
-          <h1 className="aes-hero__heading">Results you see. Confidence you own.</h1>
+          <h1 className="aes-hero__heading"><span className="aes-two__a">Results you see.</span><em className="aes-two__b"> Confidence you own.</em></h1>
           <p className="aes-hero__body">
             {t('aesthetics.heroBody')}
           </p>
@@ -73,7 +88,7 @@ export default function Aesthetics() {
       <div className="aes-divider" role="presentation" />
 
       {/* ── 3. Treatments ─────────────────────────── */}
-      <section className="aes-treatments" id="treatments">
+      <section className="aes-treatments" id="treatments" data-reveal>
         <div className="aes-treatments__inner">
           <div className="aes-section-header">
             <p className="label label--rose">{t('aesthetics.treatmentsLabel')}</p>
@@ -92,8 +107,8 @@ export default function Aesthetics() {
             role="group"
             aria-label="Aesthetic treatments"
           >
-            {TREATMENT_KEYS.map((key) => (
-              <div key={key} className="aes-card">
+            {TREATMENT_KEYS.map((key, i) => (
+              <div key={key} className="aes-card" style={{ '--i': i }}>
                 <div className="aes-card__placeholder" />
                 <div className="aes-card__content">
                   <span className="aes-card__tag">{t(`aesthetics.treatments.${key}.tag`)}</span>
@@ -103,7 +118,7 @@ export default function Aesthetics() {
               </div>
             ))}
           </div>
-          <div className="aes-shots">
+          <div className="aes-shots" data-reveal>
             <div className="aes-shots__head">
               <span className="aes-card__tag">{t('aesthetics.treatments.botox.tag')}</span>
               <h3 className="aes-shots__title">{t('aesthetics.treatments.botox.title')}</h3>
@@ -129,11 +144,11 @@ export default function Aesthetics() {
       </section>
 
       {/* ── 4. Credentials ────────────────────────── */}
-      <section className="aes-creds">
+      <section className="aes-creds" data-reveal>
         <div className="aes-creds__inner">
           <div className="aes-section-header aes-section-header--dark">
             <p className="label label--gold">{t('aesthetics.credsLabel')}</p>
-            <h2 className="aes-creds__heading">{t('aesthetics.credsHeading')}</h2>
+            <h2 className="aes-creds__heading"><span className="aes-two__a">{credsLead}</span>{credsRest && <em className="aes-two__b">{credsRest}</em>}</h2>
           </div>
           <div className="aes-creds__grid">
             <picture>
@@ -161,15 +176,15 @@ export default function Aesthetics() {
       </section>
 
       {/* ── 5. FAQ ────────────────────────────────── */}
-      <section className="aes-faq" id="faq">
+      <section className="aes-faq" id="faq" data-reveal>
         <div className="aes-faq__inner">
           <div className="aes-section-header">
             <p className="label label--rose">{t('aesthetics.faqLabel')}</p>
             <h2 className="aes-h2">{t('aesthetics.faqHeading')}</h2>
           </div>
           <div className="aes-faq__list">
-            {FAQ_KEYS.map((key) => (
-              <div key={key} className="aes-faq__item">
+            {FAQ_KEYS.map((key, i) => (
+              <div key={key} className="aes-faq__item" style={{ '--i': i }}>
                 <h3 className="aes-faq__q">{t(`aesthetics.faqs.${key}.q`)}</h3>
                 <p className="aes-faq__a">{t(`aesthetics.faqs.${key}.a`)}</p>
               </div>
@@ -179,7 +194,9 @@ export default function Aesthetics() {
       </section>
 
       {/* ── 6. CTA Strip ──────────────────────────── */}
-      <section className="aes-cta-strip">
+      <section className="aes-cta-strip" data-reveal>
+        <Sweep />
+        <Sweep flip />
         <h2 className="aes-cta-strip__heading">{t('aesthetics.ctaHeading')}</h2>
         <p className="aes-cta-strip__sub">{t('aesthetics.ctaSub')}</p>
         <a href={ZANDA_BOOKING_URL} target="_blank" rel="noopener noreferrer" className="btn btn--cream-espresso">{t('aesthetics.cta')}</a>

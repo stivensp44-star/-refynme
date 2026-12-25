@@ -1,0 +1,277 @@
+/* ════════════════════════════════════════════
+   AESTHETIC SERVICES — Espresso Gold
+   Same family as the weight-loss page. Every rule is scoped to
+   .aes-espresso; brand variables only; keyframes live in index.css.
+   Wording, links, the photographs and the shared nav and footer are
+   unchanged. The photographs are shown as they are: no filter, no grade.
+════════════════════════════════════════════ */
+.aes-espresso { background: var(--espresso-dark); }
+.aes-espresso .label { color: var(--gold-light); }
+
+/* ── Hero ─────────────────────────────────── */
+.aes-espresso .aes-hero {
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
+  align-items: center;
+  column-gap: clamp(32px, 5vw, 88px);
+  min-height: clamp(640px, 56vw, 900px);
+  padding: 132px max(6%, calc((100% - 1280px) / 2)) 80px;
+  background:
+    radial-gradient(ellipse 42% 62% at 76% 54%, color-mix(in srgb, var(--espresso-mid) 85%, transparent), transparent),
+    var(--espresso-dark);
+}
+.aes-espresso .aes-hero__left { padding: 0; gap: 22px; }
+.aes-espresso .aes-hero__heading {
+  font-size: clamp(2.6rem, 4.6vw, 4.7rem);
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -0.01em;
+  color: var(--white);
+}
+.aes-espresso .aes-two__a { display: block; }
+.aes-espresso .aes-two__b {
+  display: block;
+  font-style: italic;
+  color: var(--gold-light);
+}
+.aes-espresso .aes-hero__body {
+  max-width: 50ch;
+  font-size: clamp(1.0625rem, 1.3vw, 1.2rem);
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: 0.01em;
+  color: var(--cream);
+}
+.aes-espresso :is(.aes-hero, .aes-cta-strip) .btn {
+  border-radius: 999px;
+  padding: 16px 32px;
+  font-size: 15px;
+}
+.aes-espresso :is(.aes-hero, .aes-cta-strip) .btn:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 3px;
+}
+.aes-espresso .aes-hero__right {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  padding: 0;
+}
+/* The photo keeps its own 3:4 shape and its own colours. */
+.aes-espresso .aes-hero__right picture {
+  display: block;
+  width: min(100%, 470px);
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 4px;
+  border: 1px solid color-mix(in srgb, var(--gold) 55%, transparent);
+  box-shadow: 0 32px 70px -24px color-mix(in srgb, var(--espresso-dark) 20%, transparent),
+    0 0 110px color-mix(in srgb, var(--gold) 9%, transparent);
+}
+.aes-espresso .aes-hero__photo,
+.aes-espresso .aes-hero__photo:hover {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  transform: none;
+}
+.aes-espresso .aes-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--gold) 60%, transparent), transparent);
+}
+
+/* ── Sections (shared look) ───────────────── */
+.aes-espresso :is(.aes-treatments, .aes-creds, .aes-faq, .aes-cta-strip) { padding: 96px 6%; }
+.aes-espresso :is(.aes-treatments, .aes-faq) { background: var(--espresso-dark); }
+.aes-espresso .aes-creds { background: var(--espresso); }
+.aes-espresso :is(.aes-h2, .aes-creds__heading, .aes-cta-strip__heading) {
+  font: 400 clamp(2.1rem, 3.8vw, 3.8rem)/1.15 var(--font-serif);
+  letter-spacing: -0.01em;
+  color: var(--cream);
+  text-wrap: balance;
+}
+.aes-espresso :is(.aes-subtext, .aes-card__desc, .aes-creds__body, .aes-faq__a, .aes-cta-strip__sub) {
+  color: color-mix(in srgb, var(--cream) 86%, transparent);
+  font-size: 1.0625rem;
+  font-weight: 400;
+  line-height: 1.7;
+  letter-spacing: 0.01em;
+}
+
+/* ── Treatments ───────────────────────────── */
+.aes-espresso .aes-treatments__inner { max-width: 1280px; gap: 56px; }
+.aes-espresso .aes-treatments .aes-section-header { align-items: center; text-align: center; }
+.aes-espresso .aes-subtext { max-width: 60ch; }
+.aes-espresso .aes-cards { grid-template-columns: repeat(3, 1fr); gap: 0; }
+.aes-espresso .aes-card {
+  background-color: transparent;
+  border: 0;
+  text-align: center;
+  overflow: visible;
+}
+.aes-espresso .aes-card + .aes-card {
+  border-left: 1px solid color-mix(in srgb, var(--gold) 38%, transparent);
+}
+.aes-espresso .aes-card__placeholder { display: none; }
+.aes-espresso .aes-card__content { padding: 12px clamp(16px, 2.4vw, 40px); gap: 12px; }
+.aes-espresso .aes-card__tag { color: var(--gold); font-size: 11px; }
+.aes-espresso :is(.aes-card__title, .aes-shots__title) {
+  font: 400 clamp(1.35rem, 1.8vw, 1.75rem)/1.3 var(--font-serif);
+  color: var(--gold-light);
+}
+@media (hover: hover) {
+  .aes-espresso .aes-card:hover { background-color: color-mix(in srgb, var(--espresso-mid) 55%, transparent); }
+}
+.aes-espresso .aes-shots { gap: 24px; padding-top: 8px; }
+.aes-espresso .aes-shots__head { text-align: center; }
+.aes-espresso .aes-shots__title { color: var(--cream); }
+.aes-espresso .aes-shots__grid { gap: clamp(10px, 1.4vw, 20px); }
+.aes-espresso .aes-shots__photo {
+  border: 1px solid color-mix(in srgb, var(--gold) 30%, transparent);
+  border-radius: 4px;
+}
+
+/* ── Who holds the needle ─────────────────── */
+.aes-espresso .aes-creds__inner { max-width: 1180px; gap: 52px; }
+.aes-espresso .aes-creds__heading .aes-two__a { display: inline; }
+.aes-espresso .aes-creds__heading .aes-two__b { display: inline; }
+.aes-espresso .aes-creds__grid { grid-template-columns: minmax(240px, 340px) 1fr; gap: clamp(32px, 6vw, 88px); align-items: center; }
+.aes-espresso .aes-creds__photo,
+.aes-espresso .aes-creds__photo:hover {
+  border-radius: 4px;
+  border: 1px solid color-mix(in srgb, var(--gold) 55%, transparent);
+  box-shadow: 0 28px 60px -24px color-mix(in srgb, var(--espresso-dark) 30%, transparent);
+  transform: none;
+}
+.aes-espresso .aes-creds__content {
+  position: relative;
+  gap: 22px;
+  padding-left: clamp(24px, 4vw, 64px);
+}
+.aes-espresso .aes-creds__content::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: color-mix(in srgb, var(--gold) 70%, transparent);
+  transform-origin: top;
+}
+.aes-espresso .aes-creds__body { font-size: clamp(1.0625rem, 1.3vw, 1.2rem); }
+.aes-espresso .aes-creds__pill { color: var(--gold-light); border-color: color-mix(in srgb, var(--gold) 70%, transparent); }
+
+/* ── Questions ────────────────────────────── */
+.aes-espresso .aes-faq__inner { max-width: 880px; gap: 44px; }
+.aes-espresso .aes-faq .aes-section-header { align-items: center; text-align: center; }
+.aes-espresso .aes-faq__item,
+.aes-espresso .aes-faq__item:first-child { border-color: color-mix(in srgb, var(--gold) 30%, transparent); }
+.aes-espresso .aes-faq__q {
+  font: 400 clamp(1.3rem, 1.7vw, 1.6rem)/1.3 var(--font-serif);
+  color: var(--gold-light);
+}
+.aes-espresso .aes-faq__a a { color: var(--gold-light); text-decoration-color: var(--gold); }
+
+/* ── Closing ──────────────────────────────── */
+.aes-espresso .aes-cta-strip {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  gap: 18px;
+  padding-block: 120px;
+  background: radial-gradient(ellipse 62% 95% at 50% 100%, var(--espresso-mid), var(--espresso-dark) 78%);
+}
+.aes-espresso .aes-cta-strip .btn,
+.aes-espresso .aes-cta-strip .btn:hover {
+  margin-top: 14px;
+  background: var(--rose);
+  color: var(--white);
+  box-shadow: 0 2px 12px color-mix(in srgb, var(--rose) 35%, transparent);
+}
+@media (hover: hover) {
+  .aes-espresso .aes-cta-strip .btn:hover { background: var(--rose-light); }
+}
+
+/* ── Tablet and phone ─────────────────────── */
+@media (max-width: 900px) {
+  .aes-espresso .aes-cards,
+  .aes-espresso .aes-cards.snap-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+  .aes-espresso .aes-cards.snap-row > * { flex: none; }
+  .aes-espresso .aes-card__content { padding: 26px 0; }
+  .aes-espresso .aes-card:first-child .aes-card__content { padding-top: 0; }
+  .aes-espresso .aes-card + .aes-card {
+    border-left: 0;
+    border-top: 1px solid color-mix(in srgb, var(--gold) 28%, transparent);
+  }
+}
+@media (max-width: 768px) {
+  .aes-espresso .aes-hero {
+    grid-template-columns: 1fr;
+    row-gap: 40px;
+    min-height: 0;
+    padding: 116px 6% 64px;
+  }
+  .aes-espresso .aes-hero__heading { font-size: clamp(2rem, 9.2vw, 3.6rem); }
+  .aes-espresso .aes-hero__right { height: auto; }
+  .aes-espresso .aes-hero__right picture { width: min(100%, 420px); }
+  .aes-espresso :is(.aes-treatments, .aes-creds, .aes-faq, .aes-cta-strip) { padding: 64px 6%; }
+  .aes-espresso .aes-cta-strip { padding-block: 80px; }
+  .aes-espresso .aes-treatments__inner,
+  .aes-espresso .aes-creds__inner,
+  .aes-espresso .aes-faq__inner { gap: 36px; }
+  .aes-espresso .aes-creds__grid { grid-template-columns: 1fr; gap: 32px; }
+  .aes-espresso .aes-creds__photo { max-width: 340px; }
+  .aes-espresso .aes-creds__content { padding: 28px 0 0; }
+  .aes-espresso .aes-creds__content::before { bottom: auto; width: 56px; height: 1px; transform-origin: left; }
+}
+
+/* ── Motion ───────────────────────────────────
+   One entrance each, nothing loops. Runs only for visitors who have not
+   asked for reduced motion; without JavaScript everything is visible. */
+@media (prefers-reduced-motion: no-preference) {
+  .aes-espresso .aes-hero__left > * { animation: wlRise .7s cubic-bezier(.23, 1, .32, 1) both; }
+  .aes-espresso .aes-hero__left > :nth-child(2) { animation-delay: .07s; }
+  .aes-espresso .aes-hero__left > :nth-child(3) { animation-delay: .14s; }
+  .aes-espresso .aes-hero__left > :nth-child(4) { animation-delay: .21s; }
+  .aes-espresso .aes-hero__right picture { animation: wlRise .9s cubic-bezier(.23, 1, .32, 1) .1s both; }
+  .aes-espresso .aes-hero__photo { animation: aesSettle 5s cubic-bezier(.22, .61, .36, 1) both; }
+  .aes-espresso .aes-card { transition: background-color .35s ease-out; }
+
+  .aes-espresso[data-js] [data-reveal] > :is(.aes-treatments__inner, .aes-creds__inner, .aes-faq__inner) > .aes-section-header,
+  .aes-espresso[data-js] [data-reveal] :is(.aes-card, .aes-faq__item, .aes-creds__photo, .aes-creds__content > *),
+  .aes-espresso[data-js] .aes-shots[data-reveal] .aes-shots__head,
+  .aes-espresso[data-js] .aes-cta-strip > :not(svg) {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity .7s ease-out, transform .7s cubic-bezier(.23, 1, .32, 1), background-color .35s ease-out;
+    transition-delay: calc(var(--i, 0) * 110ms);
+  }
+  .aes-espresso[data-js] [data-in] > :is(.aes-treatments__inner, .aes-creds__inner, .aes-faq__inner) > .aes-section-header,
+  .aes-espresso[data-js] [data-in] :is(.aes-card, .aes-faq__item, .aes-creds__photo, .aes-creds__content > *),
+  .aes-espresso[data-js] .aes-shots[data-in] .aes-shots__head,
+  .aes-espresso[data-js] .aes-cta-strip[data-in] > :not(svg) {
+    opacity: 1;
+    transform: none;
+  }
+  .aes-espresso[data-js] .aes-creds__content > * { transition-delay: .18s; }
+  .aes-espresso[data-js] .aes-creds__content::before { transform: scaleY(0); transition: transform .9s cubic-bezier(.23, 1, .32, 1) .2s; }
+  .aes-espresso[data-js] .aes-creds[data-in] .aes-creds__content::before { transform: none; }
+  .aes-espresso[data-js] .wl-sweep path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 1.5s cubic-bezier(.4, 0, .2, 1);
+    transition-delay: calc(.1s + var(--i, 0) * 90ms);
+  }
+  .aes-espresso[data-js] [data-in] .wl-sweep path { stroke-dashoffset: 0; }
+}
+@media (max-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .aes-espresso[data-js] .aes-creds__content::before { transform: scaleX(0); }
+}

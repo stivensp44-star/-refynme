@@ -4,6 +4,34 @@
 
 ---
 
+## STATUS @ 2026-12-24 — AESTHETICS PAGE "ESPRESSO GOLD" (branch design/aesthetics-espresso, pushed, NOT merged, NOT live)
+
+Stivo 2026-12-24, right after approving the weight-loss page: "apply the
+design update to Aesthetics". Design only; go-live needs his approval after
+he sees it.
+WHERE IT LIVES: src/pages/aesthetics.css (new; every rule scoped to
+.aes-espresso, a class added beside .aes-page), src/pages/Aesthetics.jsx,
+keyframe aesSettle in src/index.css.
+SHARED PIECES (moved, not changed): the gold threads/sweeps now live in
+src/components/GoldLines.jsx + gold-lines.css (were inside WeightLoss.jsx /
+weight-loss.css); src/hooks/useReveal.js is the section-entrance hook for
+this page. /weight-loss and 9 other pages pixel-identical at 1440 + 390.
+NOT TOUCHED: wording (rendered text identical in EN/FR/ES), locale files, the
+6 photographs and their alts (shown whole 3:4, no filter, no grade), links,
+#faq / #treatments jumps (still land 88px clear), booking, titles/meta.
+LOOK: all sections espresso (was cream / rose); regular-weight Playfair
+headings; the locked tagline and "Medical training. Aesthetic eye." are
+two-tone (second sentence gold italic, same characters); the 3 treatments
+are columns with gold hairlines; the 3 EMPTY grey placeholder boxes above
+the treatment names are hidden (display:none, markup kept); phones show the
+treatments stacked instead of a sideways swipe row; closing section is
+espresso with gold sweeps and a ROSE pill button (was cream on rose).
+MOTION: one entrance per section and one 5 s settle on the hero photo.
+Nothing loops, so no pause button. Reduced motion / no JS: all visible.
+OPEN: [ ] Stivo: review + approve go-live  [ ] real iPhone check
+
+---
+
 ## STATUS @ 2026-12-24 — WEIGHT LOSS PAGE "ESPRESSO GOLD" (approved by Stivo in chat 2026-12-24, "Please do"; merged to main)
 
 Owner brief (Stivo, 2026-12-24): design-only redesign of /weight-loss to his
