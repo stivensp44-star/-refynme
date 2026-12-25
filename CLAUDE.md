@@ -28,6 +28,10 @@ treatments stacked instead of a sideways swipe row; closing section is
 espresso with gold sweeps and a ROSE pill button (was cream on rose).
 MOTION: one entrance per section and one 5 s settle on the hero photo.
 Nothing loops, so no pause button. Reduced motion / no JS: all visible.
+PHOTO HOVER (Stivo 2026-12-24, "popup effect when hover on these photos";
+kept by Stivo: "let's keep what you have built"; merged to main): the 4 Botox
+photos lift 8px and grow 7% with a gold edge under a mouse pointer. Mouse
+devices only (phones have no hover); the photo is not cropped or filtered.
 OPEN: [x] Stivo: review + approve go-live  [ ] real iPhone check
 
 ---
